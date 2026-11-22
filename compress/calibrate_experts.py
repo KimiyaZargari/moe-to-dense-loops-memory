@@ -14,7 +14,7 @@ forward pass of the *unmodified* teacher over calibration text:
               expert, whether or not the router picked it)
   freq[l, e]  selection frequency (for reference / ablations)
 
-Output: a torch file consumed by scripts/moe_to_dense.py.
+Output: a torch file consumed by compress/moe_to_dense.py.
 
 Output file layout (``torch.save`` of a dict; L = #MoE layers, E = #experts):
 
@@ -35,7 +35,7 @@ How the pieces fit together:
   3. After the calibration tokens are consumed, per-layer results are stacked and saved.
 
 Usage:
-  python scripts/calibrate_experts.py --tokens 1000000 --out models/granite_calib_stats.pt
+  python compress/calibrate_experts.py --tokens 1000000 --out models/granite_calib_stats.pt
 
 Notes:
   * All accumulators live on CPU in float64 to avoid precision loss when summing

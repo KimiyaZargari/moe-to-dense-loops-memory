@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "moe-to-dense-loops-memory"
+version = "0.1.0"
+description = "MoE -> dense -> loops -> memory"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+include = ["compress*", "loops*", "memory*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

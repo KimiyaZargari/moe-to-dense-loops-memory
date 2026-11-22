@@ -2,7 +2,7 @@
 """Distill the original Granite MoE (teacher) into the pruned dense model (student).
 
 Follows the recovery step of Kim et al. (arXiv 2605.28207): the dense student
-produced by scripts/moe_to_dense.py is trained to match the frozen MoE teacher.
+produced by compress/moe_to_dense.py is trained to match the frozen MoE teacher.
 
 Loss = kl_weight * T^2 * KL(teacher || student)         (logit distillation)
      + ce_weight * CE(student, next token)               (hard labels)
@@ -12,15 +12,15 @@ Hidden-state matching works because the student keeps the teacher's hidden size
 and layer count, so layer l of the student maps onto layer l of the teacher.
 
 Control run (no teacher signal, same token budget):
-  python scripts/distill.py --kl-weight 0 --hidden-weight 0 --ce-weight 1 --out models/dense-ce-only
+  python compress/distill.py --kl-weight 0 --hidden-weight 0 --ce-weight 1 --out models/dense-ce-only
 
 Usage:
-  python scripts/distill.py --student models/granite-1b-dense-doacp-k8 \
+  python compress/distill.py --student models/granite-1b-dense-doacp-k8 \
       --tokens 100_000_000 --out models/granite-1b-dense-doacp-k8-distilled
   # pilot
-  python scripts/distill.py --tokens 50_000_000 --out models/distill_pilot
+  python compress/distill.py --tokens 50_000_000 --out models/distill_pilot
   # resume after interruption (same args + --resume)
-  python scripts/distill.py --tokens 100_000_000 --out ... --resume
+  python compress/distill.py --tokens 100_000_000 --out ... --resume
 
 Training setup:
   * Student weights are kept in fp32 and run under bf16 autocast; the frozen

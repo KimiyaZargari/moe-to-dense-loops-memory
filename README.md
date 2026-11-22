@@ -14,6 +14,7 @@ Base model: `ibm-granite/granite-3.1-1b-a400m-base`.
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+pip install -e .          # makes compress/ loops/ memory/ importable
 ```
 
 ## Usage
@@ -34,6 +35,9 @@ python scripts/run_eval.py --config configs/generated/baseline_knowledge_quick.y
 
 # compare runs side by side (reasoning vs knowledge)
 python scripts/summarize_results.py results/
+
+# bar chart of any runs; repeat --series for grouped bars (see the script's docstring)
+python scripts/plot_results.py --series "Baseline=results/baseline_knowledge_*,results/baseline_reasoning_*" --out figures/baseline
 ```
 
 CLI flags (`--model`, `--tasks`, `--limit`, `--device`, ...) override the YAML.
@@ -65,11 +69,12 @@ configs/
   compress/    compression configs        (stage 2)
   loop/        improvement-loop configs   (stage 3)
   memory/      memory configs             (stage 4)
-scripts/       command-line entry points
-  smoke_test.py         load model, generate once
-  make_config.py        template -> configs/generated/<name>.yaml
-  run_eval.py           lm_eval runner; saves to results/<run_name>_<timestamp>/
-  summarize_results.py  comparison table across runs
+scripts/       stage-independent CLIs: run_eval, make_config, summarize_results, plot_results, smoke_test
+compress/      stage 2: calibrate_experts.py, moe_to_dense.py (+ selection.py, convert.py), distill.py (recovery distillation)
+loops/         stage 3: looped-FFN model, gates, counters (+ training CLIs)
+memory/        stage 4: (planned)
+tests/         tests for the stage packages
+docs/          design notes (loop_stage_plan.md)
 models/        compressed/converted checkpoints (git-ignored)
 results/       one folder per run: results.json, config.yaml, environment.json, samples_*.jsonl
 ```
