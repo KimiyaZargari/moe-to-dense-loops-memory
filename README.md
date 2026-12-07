@@ -20,9 +20,6 @@ pip install -e .          # makes compress/ loops/ memory/ importable
 ## Usage
 
 ```bash
-# sanity check: load the model and generate once
-python scripts/smoke_test.py
-
 # create a runnable config from a template (written to configs/generated/, git-ignored)
 python scripts/make_config.py --list
 python scripts/make_config.py knowledge --size quick --name baseline_knowledge_quick
@@ -69,7 +66,7 @@ configs/
   compress/    compression configs        (stage 2)
   loop/        improvement-loop configs   (stage 3)
   memory/      memory configs             (stage 4)
-scripts/       stage-independent CLIs: run_eval, make_config, summarize_results, plot_results, smoke_test
+scripts/       stage-independent CLIs: run_eval, make_config, summarize_results, plot_results
 compress/      stage 2: calibrate_experts.py, moe_to_dense.py (+ selection.py, convert.py), distill.py (recovery distillation)
 loops/         stage 3: looped-FFN model, gates, counters (+ training CLIs)
 memory/        stage 4: (planned)
