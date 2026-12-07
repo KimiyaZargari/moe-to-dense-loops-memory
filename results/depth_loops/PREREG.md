@@ -56,3 +56,5 @@ check. Found while checking the data code (2026-12-06, no model run); decisions:
   19,520 finemath sequences. All trained depths >= 21,691 examples; ProofWriter depth 2 has 7,117 distinct questions
   (about 3 repeats).
 2026-12-07: wording only — reference to the project notes file renamed; rules unchanged; pre-edit SHA-256 3c4e6fd9c32ae6d545dbbd3c09dfceefdd286142cb4366abf064ac38162e3737, modified 2026-12-07 11:14:02.
+
+2026-12-07 13:06 CET: amendment after C1 seed 0 only (no loop-arm results seen). Reason: C1 s0 reaches 99.6% (chains, D) and 96.6% (ProofWriter, D), so a gain on D is not measurable. New rule per task and arm: (a) D non-inferiority — mean over the arm's seeds ≥ mean over C1's seeds − 1.0 pp; (b) O as originally specified: gain > 2× |C1 s1 − C1 s0|, paired bootstrap 95% CI excludes 0, both arm seeds beat both C1 seeds, above the floor by 2 SE.
