@@ -1,0 +1,12 @@
+# arithmetic (all 10 subtasks), same settings as the reasoning_eval runs (5-shot, bf16, full sets, per-sample logs
+# for the gold-answer NLL). `model` is overridden on the command line (--model ...).
+model: models/distill_1B
+dtype: bfloat16
+max_length: 4096
+device: auto
+tasks:
+  - {name: arithmetic, num_fewshot: 5}
+batch_size: 16
+seed: 0
+log_samples: true
+output_dir: results/math_distill/lm_eval

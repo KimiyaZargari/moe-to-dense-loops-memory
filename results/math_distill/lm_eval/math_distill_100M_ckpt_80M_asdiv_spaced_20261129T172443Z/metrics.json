@@ -1,0 +1,1 @@
+{"source":"results.json","model":"hf","limit":null,"tasks":{"asdiv_spaced":{"sample_len":2305,"acc":0.0472885032537961,"acc_stderr":0.004421984844229108,"n":2305,"n_shot":5}}}

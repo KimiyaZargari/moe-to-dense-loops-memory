@@ -1,0 +1,15 @@
+{
+ "model": "models/math_distill_100M",
+ "type": "GraniteForCausalLM",
+ "set": "gsm8k",
+ "kl": 0.7304022256742215,
+ "nll": 1.359914922378557,
+ "ppl": 3.895861837036732,
+ "kl_seqmean": 0.7847900227040564,
+ "nll_seqmean": 1.443306445628652,
+ "kl_se": 0.0050951338664608605,
+ "n_seq": 1319,
+ "n_scored_tokens": 175648,
+ "set_sha256": "98ddeb8e9170de775986ebf4afae31ac899b0e99adb9257cbc2af09fe041e06f",
+ "looped_check": null
+}
