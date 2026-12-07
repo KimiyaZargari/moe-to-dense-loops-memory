@@ -55,3 +55,4 @@ check. Found while checking the data code (2026-12-06, no model run); decisions:
 - At a 20% task share, 6 of 7 trained depths get < 20,000 examples. Share chosen: 0.5 within 39,976,960 tokens (2026-12-07): 19,520 task +
   19,520 finemath sequences. All trained depths >= 21,691 examples; ProofWriter depth 2 has 7,117 distinct questions
   (about 3 repeats).
+2026-12-07: wording only — reference to the project notes file renamed; rules unchanged; pre-edit SHA-256 3c4e6fd9c32ae6d545dbbd3c09dfceefdd286142cb4366abf064ac38162e3737, modified 2026-12-07 11:14:02.
