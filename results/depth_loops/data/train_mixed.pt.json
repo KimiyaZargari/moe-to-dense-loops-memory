@@ -1,0 +1,95 @@
+{
+ "pw_balance": "strict",
+ "n_seq": 39040,
+ "seq_len": 1024,
+ "n_tokens": 39976960,
+ "task_share": 0.5,
+ "n_task": 19520,
+ "n_distill": 19520,
+ "finemath_file": "/home/iailab71/zargarik1/moe-to-dense-loops-memory/results/core_loop/data/train_finemath_100M_b.pt",
+ "finemath_source_sha256": "f3cbd2df40627b8150fd078b216873e48ef413375b42d2fffcf4809e0a80db7f",
+ "counts": [
+  {
+   "task": "chains",
+   "depth": 1,
+   "sequences": 2440,
+   "examples": 65880,
+   "distinct": 65880,
+   "examples_per_seq": 27.0,
+   "fill": 1.0,
+   "sequences_needed_for_min": 741
+  },
+  {
+   "task": "chains",
+   "depth": 2,
+   "sequences": 2440,
+   "examples": 46360,
+   "distinct": 46360,
+   "examples_per_seq": 19.0,
+   "fill": 1.0,
+   "sequences_needed_for_min": 1053
+  },
+  {
+   "task": "chains",
+   "depth": 3,
+   "sequences": 2440,
+   "examples": 34160,
+   "distinct": 34160,
+   "examples_per_seq": 14.0,
+   "fill": 0.955078125,
+   "sequences_needed_for_min": 1429
+  },
+  {
+   "task": "chains",
+   "depth": 4,
+   "sequences": 2440,
+   "examples": 26840,
+   "distinct": 26840,
+   "examples_per_seq": 11.0,
+   "fill": 0.921875,
+   "sequences_needed_for_min": 1819
+  },
+  {
+   "task": "proofwriter",
+   "depth": 0,
+   "sequences": 3254,
+   "examples": 23123,
+   "distinct": 16926,
+   "examples_per_seq": 7.106023355869699,
+   "fill": 0.9233410441956054,
+   "sequences_needed_for_min": 2815
+  },
+  {
+   "task": "proofwriter",
+   "depth": 1,
+   "sequences": 3253,
+   "examples": 22529,
+   "distinct": 10606,
+   "examples_per_seq": 6.925607131878266,
+   "fill": 0.9217411091684599,
+   "sequences_needed_for_min": 2888
+  },
+  {
+   "task": "proofwriter",
+   "depth": 2,
+   "sequences": 3253,
+   "examples": 21691,
+   "distinct": 7117,
+   "examples_per_seq": 6.667998770365816,
+   "fill": 0.920854007358592,
+   "sequences_needed_for_min": 3000
+  }
+ ],
+ "min_examples": 20000,
+ "short_depths": [],
+ "equal_split_share_needed": 0.4610655737704918,
+ "by_need_task_sequences": 13745,
+ "eval_chain_questions_excluded": 5600,
+ "pw_train_rows_dropped_theory_in_eval": 0,
+ "separator_ids": [
+  203,
+  203
+ ],
+ "eval_manifest_sha256": "f2d91895e1871d97cfc1ae8d67f9bb7ce5342389dcdee19e1c9e533692a29360",
+ "sha256": "f03a08faa5d6c441b97cc57cc67e2bc9d581de382d07a31c9991566c80bf4ab8"
+}
