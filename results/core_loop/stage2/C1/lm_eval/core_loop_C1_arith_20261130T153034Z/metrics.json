@@ -1,0 +1,10 @@
+{"source":"results.json","model":"hf","limit":null,"tasks":{"arithmetic_1dc":{"sample_len":2000,"acc":0.0695,"acc_stderr":0.005687798389997894,"n":2000,"n_shot":5},
+"arithmetic_2da":{"sample_len":2000,"acc":0.057,"acc_stderr":0.0051854550882479075,"n":2000,"n_shot":5},
+"arithmetic_2dm":{"sample_len":2000,"acc":0.102,"acc_stderr":0.006769114451331696,"n":2000,"n_shot":5},
+"arithmetic_2ds":{"sample_len":2000,"acc":0.05,"acc_stderr":0.004874615978769019,"n":2000,"n_shot":5},
+"arithmetic_3da":{"sample_len":2000,"acc":0.0065,"acc_stderr":0.0017973564602277873,"n":2000,"n_shot":5},
+"arithmetic_3ds":{"sample_len":2000,"acc":0.008,"acc_stderr":0.0019924821184884567,"n":2000,"n_shot":5},
+"arithmetic_4da":{"sample_len":2000,"acc":0.002,"acc_stderr":0.0009992493430694925,"n":2000,"n_shot":5},
+"arithmetic_4ds":{"sample_len":2000,"acc":0.0005,"acc_stderr":0.0005,"n":2000,"n_shot":5},
+"arithmetic_5da":{"sample_len":2000,"acc":0.0,"acc_stderr":0.0,"n":2000,"n_shot":5},
+"arithmetic_5ds":{"sample_len":2000,"acc":0.0,"acc_stderr":0.0,"n":2000,"n_shot":5}}}

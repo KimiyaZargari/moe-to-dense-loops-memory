@@ -1,0 +1,9 @@
+batch_size: 16
+dtype: bfloat16
+limit: null
+model: models/core_loop_C1_s1/ckpt_80M
+name: core_loop_C1_s1_ckpt_80M
+num_fewshot: 5
+out_dir: results/core_loop/stage2/C1_s1/lm_eval
+seed: 0
+task: asdiv_spaced

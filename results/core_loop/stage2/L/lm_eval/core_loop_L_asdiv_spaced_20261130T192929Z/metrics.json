@@ -1,0 +1,1 @@
+{"source":"results.json","model":"models/core_loop_L","limit":null,"tasks":{"asdiv_spaced":{"sample_len":2305,"acc":0.049891540130151846,"acc_stderr":0.004535851320543964,"n":2305,"n_shot":5}}}

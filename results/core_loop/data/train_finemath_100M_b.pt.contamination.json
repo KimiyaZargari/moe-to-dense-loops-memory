@@ -1,0 +1,20 @@
+{
+ "dataset": "HuggingFaceTB/finemath",
+ "config": "finemath-4plus",
+ "split": "train",
+ "tokenizer": "ibm-granite/granite-3.1-1b-a400m-base",
+ "dataset_num_docs": 6699493,
+ "n_seq": 97632,
+ "seq_len": 1024,
+ "n_tokens": 99975168,
+ "gsm8k_test_questions": 1319,
+ "gsm8k_13gram_filter": true,
+ "docs_read": 59887,
+ "docs_kept": 59853,
+ "docs_dropped_gsm8k_overlap": 34,
+ "ngram_hits_in_dropped_docs": 209,
+ "docs_first": 2200000,
+ "docs_end": 2259887,
+ "ngram_hits_after_filter": 0,
+ "sha256": "f3cbd2df40627b8150fd078b216873e48ef413375b42d2fffcf4809e0a80db7f"
+}

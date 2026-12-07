@@ -1,0 +1,14 @@
+model: models/core_loop_L4/ckpt_40M
+dtype: bfloat16
+max_length: 4096
+device: cuda
+tasks:
+- name: arithmetic
+  num_fewshot: 5
+  limit: null
+batch_size: 16
+seed: 0
+log_samples: true
+output_dir: results/core_loop/stage2/L4/lm_eval
+run_name: core_loop_L4_ckpt_40M_arith
+limit: null

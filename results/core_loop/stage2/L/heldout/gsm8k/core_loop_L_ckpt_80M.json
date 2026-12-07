@@ -1,0 +1,21 @@
+{
+ "model": "models/core_loop_L/ckpt_80M",
+ "type": "LoopedGraniteForCausalLM",
+ "set": "gsm8k",
+ "kl": 0.6608461548473654,
+ "nll": 1.290799553506246,
+ "ppl": 3.635692324484892,
+ "kl_seqmean": 0.7131197605496276,
+ "nll_seqmean": 1.372410568280442,
+ "kl_se": 0.004863218319740277,
+ "n_seq": 1319,
+ "n_scored_tokens": 175648,
+ "set_sha256": "98ddeb8e9170de775986ebf4afae31ac899b0e99adb9257cbc2af09fe041e06f",
+ "looped_check": {
+  "type": "LoopedGraniteForCausalLM",
+  "looped_layers": 8,
+  "max_abs_logit_diff_vs_training_side": 0.0,
+  "max_abs_logit_change_if_gates_zeroed": 7.477063179016113,
+  "max_gate": 0.0
+ }
+}

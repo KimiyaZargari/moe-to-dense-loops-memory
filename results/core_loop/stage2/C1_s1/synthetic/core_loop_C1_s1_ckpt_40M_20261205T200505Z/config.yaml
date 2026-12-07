@@ -1,0 +1,58 @@
+batch_size: 16
+data_manifest:
+  files:
+    addition_n2.jsonl:
+      n: 500
+      sha256: 1128b853080935e51b9a7b98dca140600288bb7cc3253f897a398b28cba73a3e
+    addition_n3.jsonl:
+      n: 500
+      sha256: bec35aefc6cedab4ed6ed3b7e4e06dec177a35f38d94f40d480372fa3d245fa7
+    addition_n4.jsonl:
+      n: 500
+      sha256: e7854c6bcd3fee70444eee04c582971f96bea93f19da038eedbfe6ee46bee964
+    addition_n6.jsonl:
+      n: 500
+      sha256: 1d79c3d2a92953639c17e5feedba2d5e81a218271200ac4b8aac334b93ff499b
+    addition_n8.jsonl:
+      n: 500
+      sha256: 1ca8079622bc11040479982dd18e2c721a58bce76a518a87ea3819be7a6dcde2
+    varassign_depth0.jsonl:
+      n: 500
+      sha256: b219fa8e8a1aff4439f33ad59d70d591e1eb18f1119742984b872505e3185b88
+    varassign_depth1.jsonl:
+      n: 500
+      sha256: 4fbf07324f64896563016272a61321060fe9f4043091bd64577dab01c7530b3e
+    varassign_depth2.jsonl:
+      n: 500
+      sha256: 29dfd24114ec6f3ba26379a2e0483b7412de84859a0234b0f18e69fedc053989
+    varassign_depth3.jsonl:
+      n: 500
+      sha256: 38266717e9197d13354968adf3cbff0223ac3d6558e4f01680115d0038163e9f
+    varassign_depth4.jsonl:
+      n: 500
+      sha256: 795314f2bd06e8156a5383c5a9583fbec1f388e9b3de387a512704de3923693c
+    varassign_depth5.jsonl:
+      n: 500
+      sha256: 31f406f3bb1fce9664fe908420c5a79cb88704af03f5b9786c4b4a850befe5d6
+    varassign_depth6.jsonl:
+      n: 500
+      sha256: 10443f84b48f31e34bb8d70e15bc4e12bf3e6b90cd9771aea94ff368a8feb294
+  n_items: 500
+  n_shot: 5
+  seed: 20261129
+dtype: bfloat16
+limit: null
+model: models/core_loop_C1_s1/ckpt_40M
+model_class: GraniteForCausalLM
+name: core_loop_C1_s1_ckpt_40M
+protocol: "Evaluation-only diagnostic: variable-assignment chains + multi-number addition.\n\
+  \nProtocol (fixed):\n  varassign  primary  : append token id 225 (the '\u0120' space\
+  \ token) to the prompt, read logits at the\n                        last real position,\
+  \ argmax over the 10 digit ids 34..43.\n             secondary: greedy generation,\
+  \ exact match of the first line of the continuation.\n  addition   primary  : greedy\
+  \ generation, exact match of the first line of the continuation.\n  both       NLL\
+  \      : summed NLL of the gold answer tokens ['\u0120', digit, ...] (teacher forcing,\n\
+  \                        full-vocabulary softmax).\nBatched, LEFT padded, explicit\
+  \ position_ids (cumsum of the attention mask) so padding never shifts\nRoPE positions.\
+  \ bfloat16 weights. Looped checkpoints (granite_loop) are loaded as looped and the\
+  \ class is asserted.\n"

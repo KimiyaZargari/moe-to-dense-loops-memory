@@ -1,0 +1,1 @@
+{"source":"results.json","model":"models/core_loop_L/ckpt_60M","limit":null,"tasks":{"asdiv_spaced":{"sample_len":2305,"acc":0.049023861171366596,"acc_stderr":0.004498288747116842,"n":2305,"n_shot":5}}}

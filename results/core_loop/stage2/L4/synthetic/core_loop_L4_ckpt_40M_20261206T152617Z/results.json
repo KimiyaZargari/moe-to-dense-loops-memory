@@ -1,0 +1,95 @@
+{
+ "varassign_depth0": {
+  "n": 500,
+  "greedy_acc": 0.31,
+  "nll_mean": 1.8982034731581807,
+  "greedy_se": 0.02068332661831747,
+  "argmax_acc": 0.31,
+  "argmax_se": 0.02068332661831747,
+  "digit_mass_mean": 0.9993757833242416
+ },
+ "varassign_depth1": {
+  "n": 500,
+  "greedy_acc": 0.192,
+  "nll_mean": 2.3026678613051774,
+  "greedy_se": 0.017614539448989292,
+  "argmax_acc": 0.198,
+  "argmax_se": 0.01782111107647332,
+  "digit_mass_mean": 0.9992118337154389
+ },
+ "varassign_depth2": {
+  "n": 500,
+  "greedy_acc": 0.122,
+  "nll_mean": 2.4637167831361295,
+  "greedy_se": 0.014636666287102402,
+  "argmax_acc": 0.126,
+  "argmax_se": 0.01484075469779081,
+  "digit_mass_mean": 0.999064022898674
+ },
+ "varassign_depth3": {
+  "n": 500,
+  "greedy_acc": 0.102,
+  "nll_mean": 2.534517133627087,
+  "greedy_se": 0.013534843922262273,
+  "argmax_acc": 0.106,
+  "argmax_se": 0.013766916866168693,
+  "digit_mass_mean": 0.9991099534034729
+ },
+ "varassign_depth4": {
+  "n": 500,
+  "greedy_acc": 0.09,
+  "nll_mean": 2.6994848768524826,
+  "greedy_se": 0.012798437404620925,
+  "argmax_acc": 0.1,
+  "argmax_se": 0.01341640786499874,
+  "digit_mass_mean": 0.9988759936094284
+ },
+ "varassign_depth5": {
+  "n": 500,
+  "greedy_acc": 0.098,
+  "nll_mean": 2.6548652672432365,
+  "greedy_se": 0.013296315279053818,
+  "argmax_acc": 0.108,
+  "argmax_se": 0.013880633991284405,
+  "digit_mass_mean": 0.9989565223455429
+ },
+ "varassign_depth6": {
+  "n": 500,
+  "greedy_acc": 0.096,
+  "nll_mean": 2.643973775397986,
+  "greedy_se": 0.013174520864152897,
+  "argmax_acc": 0.104,
+  "argmax_se": 0.013651666564928987,
+  "digit_mass_mean": 0.9989671214818955
+ },
+ "addition_n2": {
+  "n": 500,
+  "greedy_acc": 0.006,
+  "nll_mean": 7.016671019499656,
+  "greedy_se": 0.0034536936748935914
+ },
+ "addition_n3": {
+  "n": 500,
+  "greedy_acc": 0.0,
+  "nll_mean": 7.855516941945068,
+  "greedy_se": 0.0
+ },
+ "addition_n4": {
+  "n": 500,
+  "greedy_acc": 0.0,
+  "nll_mean": 8.147006344930967,
+  "greedy_se": 0.0
+ },
+ "addition_n6": {
+  "n": 500,
+  "greedy_acc": 0.0,
+  "nll_mean": 8.472611726065864,
+  "greedy_se": 0.0
+ },
+ "addition_n8": {
+  "n": 500,
+  "greedy_acc": 0.0,
+  "nll_mean": 8.666729292427423,
+  "greedy_se": 0.0
+ }
+}

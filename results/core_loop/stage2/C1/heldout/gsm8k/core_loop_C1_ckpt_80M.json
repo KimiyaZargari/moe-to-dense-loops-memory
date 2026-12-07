@@ -1,0 +1,15 @@
+{
+ "model": "models/core_loop_C1/ckpt_80M",
+ "type": "GraniteForCausalLM",
+ "set": "gsm8k",
+ "kl": 0.681441318241706,
+ "nll": 1.3119403981976279,
+ "ppl": 3.713372146657485,
+ "kl_seqmean": 0.7331110391709428,
+ "nll_seqmean": 1.392889707563563,
+ "kl_se": 0.004887901446336315,
+ "n_seq": 1319,
+ "n_scored_tokens": 175648,
+ "set_sha256": "98ddeb8e9170de775986ebf4afae31ac899b0e99adb9257cbc2af09fe041e06f",
+ "looped_check": null
+}
