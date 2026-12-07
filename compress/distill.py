@@ -40,6 +40,13 @@ loss, kl, ce, hid, lr, gnorm, throughput, docs consumed).
 Data: streamed FineWeb-Edu, skipping the first --skip-docs documents so the
 distillation text does not overlap the calibration text used for expert
 selection (calibrate_experts.py reads from the start of the same stream).
+
+Optional (default off, so earlier runs are reproduced unchanged):
+  --train-ids FILE        train from a pre-tokenised [N, seq_len] file (see scripts/build_pilot_data.py) read in order;
+                          the stream position (next sequence index) is stored in train_state.pt like docs_consumed.
+  --ckpt-every-tokens N   additionally write a bf16 HF snapshot to <out>/ckpt_<k*N/1e6>M after every N tokens
+                          (the last one is the final model in <out>). Snapshots are cast to bf16 on the CPU copy
+                          of the state dict; the fp32 training weights are not touched.
 """
 import argparse
 import json
@@ -105,6 +112,25 @@ class PackedStream:
     def next_batch(self, n):
         """Return a LongTensor [n, seq_len] of consecutive packed sequences."""
         return torch.tensor([self.next_seq() for _ in range(n)])
+
+
+class FileStream:
+    """Reads a pre-tokenised [N, seq_len] file in order (same interface as PackedStream).
+    ``docs_consumed`` is the index of the next sequence (checkpoint/resume position)."""
+
+    def __init__(self, path, seq_len, start=0):
+        blob = torch.load(path)
+        self.meta, self.ids = blob["meta"], blob["ids"].long()
+        assert self.ids.shape[1] == seq_len, (tuple(self.ids.shape), seq_len)
+        self.docs_consumed = start
+
+    def next_batch(self, n):
+        """Return a LongTensor [n, seq_len] of the next n sequences."""
+        if self.docs_consumed + n > len(self.ids):
+            raise RuntimeError("train-ids file exhausted")
+        b = self.ids[self.docs_consumed:self.docs_consumed + n]
+        self.docs_consumed += n
+        return b
 
 
 # ------------------------------------------------------------------- loss ---
@@ -207,6 +233,33 @@ def save_student(student, tokenizer, out_dir, src_dir, dtype):
         shutil.copy(sel, os.path.join(out_dir, "selection.json"))
 
 
+def save_snapshot(student, tokenizer, out_dir, src_dir, dtype, info):
+    """Write a bf16 HF snapshot of the CURRENT student without modifying it (training continues).
+
+    The state dict is cast tensor by tensor on the CPU; tensors that share storage (tied embeddings) stay shared so
+    save_pretrained writes them once. ``snapshot.json`` is written last and marks the snapshot as complete.
+    """
+    os.makedirs(out_dir, exist_ok=True)
+    cache, sd = {}, {}
+    for k, v in student.state_dict().items():
+        key = (v.data_ptr(), v.device)
+        if key not in cache:
+            cache[key] = v.detach().to("cpu", dtype=dtype)
+        sd[k] = cache[key]
+    cfg, old = student.config, getattr(student.config, "dtype", None)
+    cfg.dtype = dtype
+    try:
+        student.save_pretrained(out_dir, state_dict=sd)
+    finally:
+        cfg.dtype = old
+    tokenizer.save_pretrained(out_dir)
+    sel = os.path.join(src_dir, "selection.json")
+    if os.path.exists(sel):
+        shutil.copy(sel, os.path.join(out_dir, "selection.json"))
+    with open(os.path.join(out_dir, "snapshot.json"), "w") as f:
+        json.dump(info, f, indent=1)
+
+
 def main():
     """CLI entry point: set up models/optimizer/data, run the training loop, save."""
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -221,6 +274,8 @@ def main():
     p.add_argument("--skip-docs", type=int_arg, default=20_000,
                    help="docs to skip so we don't reuse the calibration text")
     p.add_argument("--seq-len", type=int, default=1024)
+    p.add_argument("--train-ids", default=None,
+                   help="pre-tokenised [N, seq_len] file (overrides the streamed dataset and --skip-docs)")
     # budget / optimisation
     p.add_argument("--tokens", type=int_arg, default=100_000_000, help="total training tokens")
     p.add_argument("--micro-batch", type=int, default=2)
@@ -239,6 +294,8 @@ def main():
     p.add_argument("--temperature", type=float, default=1.0)
     # io
     p.add_argument("--save-every", type=int, default=500, help="optimizer steps between checkpoints")
+    p.add_argument("--ckpt-every-tokens", type=int_arg, default=0,
+                   help="also save a bf16 snapshot <out>/ckpt_<k*N/1e6>M every N tokens (0 = off)")
     p.add_argument("--log-every", type=int, default=10)
     p.add_argument("--resume", action="store_true")
     p.add_argument("--device", default="auto")
@@ -288,7 +345,7 @@ def main():
     total_steps = max(1, args.tokens // toks_per_step)
 
     # Resume restores weights, optimizer state, step counter, and stream position.
-    step, docs_consumed = 0, args.skip_docs
+    step, docs_consumed = 0, (0 if args.train_ids else args.skip_docs)
     if args.resume and os.path.exists(ckpt_path):
         st = torch.load(ckpt_path, map_location="cpu")
         student.load_state_dict(st["student"])
@@ -296,8 +353,21 @@ def main():
         step, docs_consumed = st["step"], st["docs_consumed"]
         print(f"resumed from step {step} (docs consumed {docs_consumed})")
 
-    stream = PackedStream(tokenizer, args.dataset, args.dataset_config, args.split,
-                          args.text_field, args.seq_len, docs_consumed)
+    if args.train_ids:
+        stream = FileStream(args.train_ids, args.seq_len, docs_consumed)
+        args.train_ids_sha256 = stream.meta["sha256"]
+        need = total_steps * args.micro_batch * args.accum
+        assert len(stream.ids) >= need, f"--train-ids has {len(stream.ids)} sequences, run needs {need}"
+    else:
+        stream = PackedStream(tokenizer, args.dataset, args.dataset_config, args.split,
+                              args.text_field, args.seq_len, docs_consumed)
+    # optimizer steps (< total_steps) after which a bf16 snapshot is written; the final model goes to --out
+    snap_at = {}
+    if args.ckpt_every_tokens:
+        k = 1
+        while k * args.ckpt_every_tokens // toks_per_step < total_steps:
+            snap_at[k * args.ckpt_every_tokens // toks_per_step] = k * args.ckpt_every_tokens
+            k += 1
 
     n_params = sum(q.numel() for q in student.parameters())
     print(f"student {n_params/1e6:.1f}M params | teacher: {'yes' if use_teacher else 'none (CE-only control)'} | "
@@ -364,6 +434,13 @@ def main():
                   f"hid {rec['hid']:.4f} lr {lr:.2e} |g| {gnorm:.2f} {rec['tok_per_s']:.0f} tok/s", flush=True)
             log_f.write(json.dumps(rec) + "\n")
             log_f.flush()
+
+        if step in snap_at:
+            nominal = snap_at[step]
+            save_snapshot(student, tokenizer, os.path.join(args.out, f"ckpt_{nominal // 1_000_000}M"), args.student, dtype,
+                          {"step": step, "tokens": step * toks_per_step, "nominal_tokens": nominal,
+                           "sequences_consumed": stream.docs_consumed, "train_ids_sha256": getattr(args, "train_ids_sha256", None)})
+            print(f"snapshot ckpt_{nominal // 1_000_000}M at step {step} ({step * toks_per_step:,} tokens)", flush=True)
 
         if step % args.save_every == 0 and step < total_steps:
             checkpoint()
