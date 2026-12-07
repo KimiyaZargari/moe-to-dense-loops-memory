@@ -3,16 +3,25 @@ __pycache__/
 *.pyc
 .venv/
 .vscode/
+.claude/
+# local notes, not versioned
+CLAUDE.md
 # model checkpoints (compressed / converted models)
 models/
-# results: commit only deliberately named stage runs; never the large per-sample files
-results/*
-!results/baseline_*
-!results/distill_*
-results/distill_pilot*
-!results/loop_*
-!results/memory_*
-results/**/samples_*.jsonl
+# results: keep configs, metrics, reports and plots; never data, per-sample files or logs
+results/**
+!results/**/
+!results/**/*.md
+!results/**/*.png
+!results/**/*.json
+!results/**/*.yaml
+!results/**/*.npz
+!results/loop_lora_pilot/*/train_log.jsonl
+!results/reasoning_eval/data_check.txt
+results/distill_pilot*/**
+# full lm_eval dumps (13-40 MB each)
+results/*/results.json
+results/**/lm_eval/**/results*.json
 
 # generated configs (made from configs/templates/ by scripts/make_config.py)
 configs/generated/
