@@ -225,6 +225,40 @@ def test_verdict_rule():
     assert not v["helps"] and v["D"]["ok_margin"] and not v["D"]["ok_above_floor"]
 
 
+def test_amended_verdict_rule():
+    """Amended rule: D only non-inferior (-1.0 pp on the seed means), O as originally specified."""
+    man = {f"chains_{d}": {"floor": 0.25, "n": 1000} for d in D.CHAIN_EVAL_DEPTHS}
+    ood = [f"chains_{d}" for d in (5, 6, 7, 8)]
+    rng = np.random.default_rng(1)
+
+    def arm(d0, d1, o0, o1):
+        exact = [(np.arange(1000) < round(1000 * r)).astype(float) for r in (d0, d1)]   # D needs exact counts
+        return [{"chains_4": x, **o} for x, o in zip(exact, seeds(o0, o1, ood, 1000))]
+
+    c1 = arm(0.996, 0.996, 0.40, 0.42)
+    for d_rate, noninferior in ((0.996, True), (0.986, True), (0.985, False), (0.90, False)):   # 0.986 = exactly -1.0 pp
+        v = C.verdict(arm(d_rate, d_rate, 0.60, 0.62), c1, "chains", man, rng)
+        assert not v["helps"] and v["O"]["ok"], d_rate          # original rule: no gain on a saturated D
+        assert v["D_noninferior"] == v["helps_amended"] == noninferior, d_rate
+    v = C.verdict(arm(0.996, 0.996, 0.41, 0.43), c1, "chains", man, rng)       # D fine, O gain too small
+    assert v["D_noninferior"] and not v["helps_amended"]
+
+
+def test_D_noninferiority_boundary():
+    """Seed-mean D 1.1 pp below C1 is blocked, 0.9 pp below is allowed (margin 1.0 pp); O passes in both."""
+    man = {f"chains_{d}": {"floor": 0.25, "n": 1000} for d in D.CHAIN_EVAL_DEPTHS}
+    ood = [f"chains_{d}" for d in (5, 6, 7, 8)]
+
+    def arm(d_correct, o0, o1):
+        x = (np.arange(1000) < d_correct).astype(float)
+        return [{"chains_4": x, **o} for o in seeds(o0, o1, ood, 1000)]
+
+    for drop_items, allowed in ((11, False), (9, True)):          # of 1000 items: -1.1 pp, -0.9 pp
+        v = C.verdict(arm(996 - drop_items, 0.60, 0.62), arm(996, 0.40, 0.42), "chains", man, np.random.default_rng(1))
+        assert abs(v["D"]["gain"] + drop_items / 1000) < 1e-9 and v["O"]["ok"]
+        assert v["D_noninferior"] is allowed and v["helps_amended"] is allowed, drop_items
+
+
 def test_reports_from_fake_runs():
     """collect_depth reads eval_depth's output layout and writes the verdict table."""
     with tempfile.TemporaryDirectory() as d:
@@ -252,7 +286,67 @@ def test_reports_from_fake_runs():
         finally:
             C.R = old
         text = open(os.path.join(d, "RESULTS.md")).read()
-        assert "L4 on chains: HELPS" in text and os.path.exists(os.path.join(d, "depth.png"))
+        assert "| L4 | **HELPS** | +40.00 | yes | yes |" in text
+        assert "| L4 | chains | HELPS (non-decisive) | HELPS (decisive) |" in text
+        assert os.path.exists(os.path.join(d, "depth.png")) and os.path.exists(os.path.join(d, "chains_ood.png"))
+
+
+def fake_report(correct, runs):
+    """RESULTS.md of fake runs; correct(arm, seed, task, depth) = number of correct items out of 20."""
+    levels = [("chains", k) for k in D.CHAIN_EVAL_DEPTHS] + [("proofwriter", k) for k in D.PW_EVAL_DEPTHS]
+    with tempfile.TemporaryDirectory() as d:
+        os.makedirs(os.path.join(d, "data", "eval"))
+        json.dump({"files": {f"{t}_{k}": {"floor": 0.25, "chance": 0.1, "n": 20} for t, k in levels}},
+                  open(os.path.join(d, "data", "eval", "MANIFEST.json"), "w"))
+        for a, s in runs:
+            run = os.path.join(d, "arms", f"{a}_s{s}", "depth", f"depth_{a}_s{s}_20260101T000000Z")
+            os.makedirs(run)
+            with open(os.path.join(run, "per_item.jsonl"), "w") as f:
+                for t, k in levels:
+                    for i in range(20):
+                        f.write(json.dumps({"T": 1, "level": f"{t}_{k}", "id": i, "ok": i < correct(a, s, t, k)}) + "\n")
+            by = {f"{t}_{k}": {"acc": correct(a, s, t, k) / 20, "se": 0.05, "n": 20} for t, k in levels}
+            json.dump({"native_T": 1, "limit": None, "by_T": {"1": by}}, open(os.path.join(run, "results.json"), "w"))
+        old, C.R = C.R, d
+        try:
+            C.cmd_all()
+        finally:
+            C.R = old
+        return open(os.path.join(d, "RESULTS.md")).read()
+
+
+def test_only_chains_is_decisive():
+    every = [(a, s) for a in C.ARMS for s in C.SEEDS]
+
+    def gain_on(task_with_gain, d_drop=0):
+        def correct(a, s, task, depth):
+            if depth == D.DEEPEST[task]:
+                return 20 - (d_drop if a != "C1" and task == "chains" else 0)       # D saturated in C1
+            return (15 if a != "C1" and task == task_with_gain else 8) + s
+        return correct
+
+    text = fake_report(gain_on("chains"), every)        # O gain on chains, D equal: original no, amended yes
+    assert "| L2 | **HELPS** | +0.00 | yes | yes |" in text
+    assert "| L2 | chains | no effect established (non-decisive) | HELPS (decisive) |" in text
+    assert "| L2 | proofwriter | no effect established (non-decisive) | no effect established (non-decisive) |" in text
+
+    text = fake_report(gain_on("proofwriter"), every)   # a ProofWriter gain cannot change the primary verdict
+    assert "| L2 | **no effect established** | +0.00 | yes | no |" in text
+    assert "| L2 | proofwriter | no effect established (non-decisive) | HELPS (non-decisive) |" in text
+    assert "**HELPS**" not in text
+
+    text = fake_report(gain_on("chains", d_drop=1), every)   # chains D 5 pp below C1: not non-inferior
+    assert "| L2 | **no effect established** | -5.00 | no | yes |" in text
+
+    text = fake_report(gain_on("chains"), [(a, s) for a, s in every if (a, s) != ("L4", 1)])   # missing seed
+    assert "| L4 | no verdict (a seed of L4 or C1 is missing) | n/a | n/a | n/a |" in text
+    assert "| L4 | chains |" not in text and "| L2 | **HELPS** |" in text
+
+    # secondary table: depths 5-8 for every arm, also an arm without any run
+    text = fake_report(gain_on("chains"), [(a, s) for a, s in every if a != "Lrand"])
+    assert "## Secondary (not decisive): chains accuracy % by depth 5-8" in text
+    assert "| C1 | mean | 42.5 | 42.5 | 42.5 | 42.5 |" in text and "| L4 | mean | 77.5 | 77.5 | 77.5 | 77.5 |" in text
+    assert "| Lrand | none | n/a | n/a | n/a | n/a |" in text
 
 
 if __name__ == "__main__":

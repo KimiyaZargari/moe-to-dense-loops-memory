@@ -1,9 +1,12 @@
 #!/usr/bin/env python
 """Tables, plots and the pre-registered verdicts of the reasoning-depth experiment (results/depth_loops/PREREG.md).
 
+Decisive: chains under the amended rule (D non-inferior, O gain). ProofWriter (C1 saturated) and the original rule are
+reported but non-decisive; the chains depth 5-8 curve is secondary.
+
   calib  -> CALIBRATION.md   (5-shot accuracy per depth against chance and floor)
   gate   -> learnability gate on C1 seed 0 (printed)
-  all    -> RESULTS.md + depth.png
+  all    -> RESULTS.md + depth.png + chains_ood.png
 """
 import argparse
 import glob
@@ -25,6 +28,8 @@ R = os.environ.get("DEPTH_RESULTS") or os.path.join(ROOT, "results", "depth_loop
 ARMS = ("C1", "L2", "L4", "Lrand")
 SEEDS = (0, 1)
 REPS = 10_000
+D_MARGIN = 0.01  # amended rule (PREREG.md, 2026-12-07): D non-inferiority margin, 1.0 pp
+PRIMARY_TASK = "chains"  # second amendment: the only decisive task; ProofWriter is descriptive (C1 saturated)
 
 
 def latest(pattern):
@@ -93,7 +98,10 @@ def verdict(arm_items, c1_items, task, man, rng):
     for m, levels in task_levels(task).items():
         floor = float(np.average([man[k]["floor"] for k in levels], weights=[man[k]["n"] for k in levels]))
         out[m] = decide(arm_items, c1_items, levels, floor, rng)
-    out["helps"] = out["D"]["ok"] and out["O"]["ok"]
+    out["helps"] = out["D"]["ok"] and out["O"]["ok"]  # original rule
+    # amended rule: D only has to be non-inferior (seed means; 1e-9 keeps an exact -1.0 pp inside), O is unchanged
+    out["D_noninferior"] = bool(out["D"]["gain"] >= -D_MARGIN - 1e-9)
+    out["helps_amended"] = out["D_noninferior"] and out["O"]["ok"]
     return out
 
 
@@ -167,6 +175,61 @@ def plots(runs):
     plt.close(fig)
 
 
+def yes(ok):
+    return "HELPS" if ok else "no effect established"
+
+
+def verdict_sections(results):
+    """results: {arm: {task: verdict()} or None if a seed of the arm or of C1 is missing}."""
+    L = [f"## Primary verdict (decisive): {PRIMARY_TASK}, amended rule", "",
+         "D gain >= -1.0 pp (non-inferiority) and all four checks on O.", "",
+         "| arm | verdict | D gain (pp) | D non-inferior | O passes |", "|---" * 5 + "|"]
+    for a, r in results.items():
+        if r is None:
+            L.append(f"| {a} | no verdict (a seed of {a} or C1 is missing) | n/a | n/a | n/a |")
+            continue
+        v = r[PRIMARY_TASK]
+        L.append(f"| {a} | **{yes(v['helps_amended'])}** | {100 * v['D']['gain']:+.2f} | "
+                 f"{'yes' if v['D_noninferior'] else 'no'} | {'yes' if v['O']['ok'] else 'no'} |")
+    L += ["", "## All verdicts under both rules", "",
+          "Only the chains verdict under the amended rule is decisive. ProofWriter is non-decisive because C1 is "
+          "saturated; the original rule is shown for the record.", "",
+          "| arm | task | original rule | amended rule |", "|---" * 4 + "|"]
+    for a, r in results.items():
+        for task, v in (r or {}).items():
+            amended = "decisive" if task == PRIMARY_TASK else "non-decisive"
+            L.append(f"| {a} | {task} | {yes(v['helps'])} (non-decisive) | {yes(v['helps_amended'])} ({amended}) |")
+    return L
+
+
+def chains_curve(runs):
+    """Secondary, not decisive: chains accuracy by out-of-distribution depth for every arm (table + chains_ood.png)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    depths = D.OOD["chains"]
+    L = ["## Secondary (not decisive): chains accuracy % by depth " + f"{depths[0]}-{depths[-1]}", "",
+         "| arm | seeds | " + " | ".join(map(str, depths)) + " |", "|---" * (2 + len(depths)) + "|"]
+    fig, ax = plt.subplots(figsize=(6, 4))
+    for a in ARMS:
+        seeds = [s for s in SEEDS if (a, s) in runs]
+        if not seeds:
+            L.append(f"| {a} | none | " + " | ".join("n/a" for _ in depths) + " |")
+            continue
+        acc = np.array([[100 * runs[a, s][0][f"chains_{d}"]["acc"] for d in depths] for s in seeds])
+        for s, row in zip(seeds, acc):
+            L.append(f"| {a} | s{s} | " + " | ".join(f"{x:.1f}" for x in row) + " |")
+        if len(seeds) > 1:
+            L.append(f"| {a} | mean | " + " | ".join(f"{x:.1f}" for x in acc.mean(axis=0)) + " |")
+        ax.plot(depths, acc.mean(axis=0), marker="o", label=f"{a} ({len(seeds)} seed{'s' * (len(seeds) > 1)})")
+    ax.set(title="chains, unseen depths (secondary)", xlabel="depth", ylabel="accuracy %", xticks=list(depths))
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(os.path.join(R, "chains_ood.png"), dpi=150)
+    plt.close(fig)
+    return L
+
+
 def cmd_all():
     man = manifest()
     runs = {(a, s): r for a in ARMS for s in SEEDS if (r := arm_run(a, s))}
@@ -186,25 +249,27 @@ def cmd_all():
             L.append(f"| {a} s{s} | " + " | ".join(f"{100 * r[0][f'{task}_{d}']['acc']:.1f}" for d in depths) + " |")
         L.append("")
 
-    L += ["## Pre-registered verdicts", "",
+    checks = ["## Verdicts: checks per metric", "",
+          "The four checks on D and O are the original rule. The amended rule replaces the D checks by non-inferiority.", "",
           "| arm | task | metric | arm s0 / s1 | C1 s0 / s1 | gain (pp) [95% CI] | 2 x seed diff | margin | both seeds | CI>0 | above floor |",
           "|---" * 11 + "|"]
-    summary = []
+    results = {}
     for a in ARMS[1:]:
         if not all((x, s) in runs for x in (a, "C1") for s in SEEDS):
-            summary.append(f"- {a}: no verdict (a seed of {a} or C1 is missing)")
+            results[a] = None
             continue
+        results[a] = {}
         for task in ("chains", "proofwriter"):
-            v = verdict([runs[a, s][1] for s in SEEDS], [runs["C1", s][1] for s in SEEDS], task, man, rng)
+            v = results[a][task] = verdict([runs[a, s][1] for s in SEEDS], [runs["C1", s][1] for s in SEEDS], task, man, rng)
             for m in ("D", "O"):
                 x = v[m]
                 pair = lambda p: " / ".join(f"{100 * q:.1f}" for q in p)
                 yn = lambda k: "yes" if x[f"ok_{k}"] else "no"
-                L.append(f"| {a} | {task} | {m} | {pair(x['arm'])} | {pair(x['c1'])} | {100 * x['gain']:+.2f} "
+                checks.append(f"| {a} | {task} | {m} | {pair(x['arm'])} | {pair(x['c1'])} | {100 * x['gain']:+.2f} "
                          f"[{100 * x['ci'][0]:+.2f}, {100 * x['ci'][1]:+.2f}] | {200 * x['seed_diff']:.2f} | "
                          f"{yn('margin')} | {yn('both_seeds')} | {yn('ci')} | {yn('above_floor')} |")
-            summary.append(f"- **{a} on {task}: {'HELPS' if v['helps'] else 'no effect established'}**")
-    L += [""] + summary + ["", "## Snapshots (descriptive): D and O accuracy %", "",
+    L += verdict_sections(results) + [""] + chains_curve(runs) + [""] + checks
+    L += ["", "## Snapshots (descriptive): D and O accuracy %", "",
                            "| run | tokens | chains D | chains O | proofwriter D | proofwriter O |", "|---" * 6 + "|"]
     for (a, s), final in runs.items():
         for tag in (10, 20, 30, None):
