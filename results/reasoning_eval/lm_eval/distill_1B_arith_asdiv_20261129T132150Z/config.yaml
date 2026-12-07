@@ -1,0 +1,17 @@
+model: models/distill_1B
+dtype: bfloat16
+max_length: 4096
+device: cuda
+tasks:
+- name: arithmetic
+  num_fewshot: 5
+  limit: null
+- name: asdiv
+  num_fewshot: 5
+  limit: null
+batch_size: 16
+seed: 0
+log_samples: true
+output_dir: results/reasoning_eval/lm_eval
+run_name: distill_1B_arith_asdiv
+limit: null

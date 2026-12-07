@@ -1,0 +1,55 @@
+{
+ "seed": 20261129,
+ "n_items": 500,
+ "n_shot": 5,
+ "files": {
+  "varassign_depth0.jsonl": {
+   "sha256": "b219fa8e8a1aff4439f33ad59d70d591e1eb18f1119742984b872505e3185b88",
+   "n": 500
+  },
+  "varassign_depth1.jsonl": {
+   "sha256": "4fbf07324f64896563016272a61321060fe9f4043091bd64577dab01c7530b3e",
+   "n": 500
+  },
+  "varassign_depth2.jsonl": {
+   "sha256": "29dfd24114ec6f3ba26379a2e0483b7412de84859a0234b0f18e69fedc053989",
+   "n": 500
+  },
+  "varassign_depth3.jsonl": {
+   "sha256": "38266717e9197d13354968adf3cbff0223ac3d6558e4f01680115d0038163e9f",
+   "n": 500
+  },
+  "varassign_depth4.jsonl": {
+   "sha256": "795314f2bd06e8156a5383c5a9583fbec1f388e9b3de387a512704de3923693c",
+   "n": 500
+  },
+  "varassign_depth5.jsonl": {
+   "sha256": "31f406f3bb1fce9664fe908420c5a79cb88704af03f5b9786c4b4a850befe5d6",
+   "n": 500
+  },
+  "varassign_depth6.jsonl": {
+   "sha256": "10443f84b48f31e34bb8d70e15bc4e12bf3e6b90cd9771aea94ff368a8feb294",
+   "n": 500
+  },
+  "addition_n2.jsonl": {
+   "sha256": "1128b853080935e51b9a7b98dca140600288bb7cc3253f897a398b28cba73a3e",
+   "n": 500
+  },
+  "addition_n3.jsonl": {
+   "sha256": "bec35aefc6cedab4ed6ed3b7e4e06dec177a35f38d94f40d480372fa3d245fa7",
+   "n": 500
+  },
+  "addition_n4.jsonl": {
+   "sha256": "e7854c6bcd3fee70444eee04c582971f96bea93f19da038eedbfe6ee46bee964",
+   "n": 500
+  },
+  "addition_n6.jsonl": {
+   "sha256": "1d79c3d2a92953639c17e5feedba2d5e81a218271200ac4b8aac334b93ff499b",
+   "n": 500
+  },
+  "addition_n8.jsonl": {
+   "sha256": "1ca8079622bc11040479982dd18e2c721a58bce76a518a87ea3819be7a6dcde2",
+   "n": 500
+  }
+ }
+}

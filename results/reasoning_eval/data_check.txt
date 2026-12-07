@@ -1,0 +1,26 @@
+depth | n | solver | random | first | last | nearest | most_freq | best (floor)
+0 | 500 | 100.0% | 25.0 | 25.8 | 28.6 | 100.0 | 25.0 | nearest_to_query_stmt 100.0%
+1 | 500 | 100.0% | 25.0 | 24.6 | 25.0 | 25.0 | 25.0 | random_literal 25.0%
+2 | 500 | 100.0% | 25.0 | 22.6 | 24.8 | 24.8 | 25.0 | random_literal 25.0%
+3 | 500 | 100.0% | 25.0 | 26.8 | 21.8 | 21.8 | 25.0 | first_literal 26.8%
+4 | 500 | 100.0% | 25.0 | 30.0 | 22.8 | 22.8 | 25.0 | first_literal 30.0%
+5 | 500 | 100.0% | 25.0 | 23.8 | 27.0 | 27.0 | 25.0 | last_literal 27.0%
+6 | 500 | 100.0% | 25.0 | 26.8 | 22.2 | 22.2 | 25.0 | first_literal 26.8%
+
+FRESH samples (20000/depth, seed 777, same generator + filter): heuristic accuracy %, 25 +- 1 required for depth>=1
+1 | random_li=25.00 first_lit=25.09 last_lite=25.25 nearest_t=25.25 most_freq=25.00  ok
+2 | random_li=25.00 first_lit=25.31 last_lite=24.32 nearest_t=24.32 most_freq=25.00  ok
+3 | random_li=25.00 first_lit=24.69 last_lite=25.57 nearest_t=25.57 most_freq=25.00  ok
+4 | random_li=25.00 first_lit=24.98 last_lite=24.73 nearest_t=24.73 most_freq=25.00  ok
+5 | random_li=25.00 first_lit=24.71 last_lite=25.14 nearest_t=25.14 most_freq=25.00  ok
+6 | random_li=25.00 first_lit=24.52 last_lite=25.02 nearest_t=25.02 most_freq=25.00  ok
+FRESH CHECK PASSED
+addition n=2: solver agreement 100%
+addition n=3: solver agreement 100%
+addition n=4: solver agreement 100%
+addition n=6: solver agreement 100%
+addition n=8: solver agreement 100%
+ALL SOLVER CHECKS PASS
+
+ space token: [225] | bare digit ids: [[34], [35], [36], [37], [38], [39], [40], [41], [42], [43]] | ' d' == space+digit for all d: True | digits single-token: True
+ answer tokens == ['Ġ', digit, ...] and prefix-stable in 36000/36000 (shots + gold, all files)

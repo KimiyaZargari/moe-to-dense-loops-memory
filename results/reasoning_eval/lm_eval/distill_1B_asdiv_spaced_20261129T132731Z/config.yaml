@@ -1,0 +1,8 @@
+batch_size: 16
+dtype: bfloat16
+limit: null
+model: models/distill_1B
+name: distill_1B
+num_fewshot: 5
+seed: 0
+task: asdiv_spaced

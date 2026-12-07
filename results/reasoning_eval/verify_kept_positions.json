@@ -1,0 +1,65 @@
+{
+ "model": "ibm-granite/granite-3.1-1b-a400m-base",
+ "levels": {
+  "varassign_depth0": {
+   "max_gold_tokens": 2,
+   "n_kept": 3,
+   "max_abs_nll_diff": 0.0
+  },
+  "varassign_depth1": {
+   "max_gold_tokens": 2,
+   "n_kept": 3,
+   "max_abs_nll_diff": 0.0
+  },
+  "varassign_depth2": {
+   "max_gold_tokens": 2,
+   "n_kept": 3,
+   "max_abs_nll_diff": 0.0
+  },
+  "varassign_depth3": {
+   "max_gold_tokens": 2,
+   "n_kept": 3,
+   "max_abs_nll_diff": 0.0
+  },
+  "varassign_depth4": {
+   "max_gold_tokens": 2,
+   "n_kept": 3,
+   "max_abs_nll_diff": 0.0
+  },
+  "varassign_depth5": {
+   "max_gold_tokens": 2,
+   "n_kept": 3,
+   "max_abs_nll_diff": 0.0
+  },
+  "varassign_depth6": {
+   "max_gold_tokens": 2,
+   "n_kept": 3,
+   "max_abs_nll_diff": 0.0
+  },
+  "addition_n2": {
+   "max_gold_tokens": 5,
+   "n_kept": 6,
+   "max_abs_nll_diff": 0.0
+  },
+  "addition_n3": {
+   "max_gold_tokens": 5,
+   "n_kept": 6,
+   "max_abs_nll_diff": 0.0
+  },
+  "addition_n4": {
+   "max_gold_tokens": 5,
+   "n_kept": 6,
+   "max_abs_nll_diff": 0.0
+  },
+  "addition_n6": {
+   "max_gold_tokens": 5,
+   "n_kept": 6,
+   "max_abs_nll_diff": 0.0
+  },
+  "addition_n8": {
+   "max_gold_tokens": 5,
+   "n_kept": 6,
+   "max_abs_nll_diff": 0.0
+  }
+ }
+}
