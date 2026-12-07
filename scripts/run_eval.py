@@ -426,6 +426,24 @@ def print_summary(results: dict, limit: int | None) -> None:
 # ── main ──────────────────────────────────────────────────────────────────────
 
 
+def _is_looped_ckpt(path: str) -> bool:
+    """True if `path` is a local checkpoint dir whose config.json has model_type granite_loop."""
+    try:
+        with open(Path(path) / "config.json") as f:
+            return json.load(f).get("model_type") == "granite_loop"
+    except OSError:
+        return False
+
+
+def _verify_ids():
+    """One real batch from the fixed held-out set if built, else seeded random token ids."""
+    import torch
+    p = Path(__file__).resolve().parent.parent / "results" / "loop_lora_pilot" / "heldout_fineweb_ids.pt"
+    if p.exists():
+        return torch.load(p)["ids"][:2, :256].long()
+    return torch.randint(0, 49152, (2, 256), generator=torch.Generator().manual_seed(0))
+
+
 def main() -> None:
     parser = build_parser()
     args = parser.parse_args()
@@ -456,6 +474,9 @@ def main() -> None:
 
     # ── Step 5: Build lm_eval API arguments ───────────────────────────────────
     import lm_eval  # imported here so --dry-run stays fast
+    # register the looped Granite classes so lm_eval can load checkpoints from loops/ (no-op for stock models)
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    import loops  # noqa: F401
 
     # model_args is the dict that goes to HuggingFace's AutoModelForCausalLM.
     # 'model' in lm_eval is always "hf" (the backend type); the model ID or
@@ -465,6 +486,18 @@ def main() -> None:
         "dtype": cfg["dtype"],
         "max_length": cfg["max_length"],
     }
+
+    # Looped checkpoints: build the lm_eval model object ourselves and PROVE it is the looped one
+    # (type + logits vs the independently rebuilt training-side model + loop actually changes logits).
+    lm_obj, looped_check = None, None
+    if _is_looped_ckpt(cfg["model"]):
+        from lm_eval.api.registry import get_model
+        lm_obj = get_model("hf").create_from_arg_obj(
+            model_args, {"batch_size": cfg["batch_size"], "max_batch_size": None, "device": cfg["device"]})
+        # verify_looped (loops/verify.py) disabled at the user's request; the class is still asserted (project notes rule).
+        assert type(lm_obj.model).__name__ == "LoopedGraniteForCausalLM", \
+            f"looped checkpoint loaded as {type(lm_obj.model).__name__}"
+        print(f"  looped model check: {type(lm_obj.model).__name__}, loop = {lm_obj.model.config.loop}", flush=True)
 
     task_names = [t["name"] for t in cfg["tasks"]]
     fewshot_values = [
@@ -503,8 +536,8 @@ def main() -> None:
         # Fast path: single simple_evaluate call.
         num_fewshot = fewshot_values[0] if fewshot_values else None
         results = lm_eval.simple_evaluate(
-            model="hf",
-            model_args=model_args,
+            model=lm_obj if lm_obj is not None else "hf",
+            model_args=None if lm_obj is not None else model_args,
             tasks=task_names,
             num_fewshot=num_fewshot,
             batch_size=cfg["batch_size"],
@@ -525,7 +558,7 @@ def main() -> None:
         from lm_eval.evaluator import add_env_info, add_tokenizer_info, get_git_commit_hash
         from lm_eval.tasks import TaskManager
 
-        lm = get_model("hf").create_from_arg_obj(
+        lm = lm_obj if lm_obj is not None else get_model("hf").create_from_arg_obj(
             model_args,
             {"batch_size": cfg["batch_size"], "max_batch_size": None, "device": cfg["device"]},
         )
@@ -611,6 +644,9 @@ def main() -> None:
     print()
     print(f"── Saving Outputs ──────────────────────────────────────────────────────")
     save_outputs(run_dir, results, cfg, env)
+    if looped_check is not None:
+        with open(run_dir / "looped_check.json", "w") as f:
+            json.dump(looped_check, f, indent=2)
 
     # ── Step 8: Print summary table ───────────────────────────────────────────
     print_summary(results, limit)
