@@ -1,0 +1,14 @@
+model: models/loop_pilot_gated_T2
+dtype: float16
+max_length: 4096
+device: cuda
+tasks:
+- name: gsm8k
+  num_fewshot: 5
+  limit: null
+batch_size: 4
+seed: 0
+log_samples: true
+output_dir: results
+limit: null
+run_name: loop_pilot_gated_T2_gsm8k

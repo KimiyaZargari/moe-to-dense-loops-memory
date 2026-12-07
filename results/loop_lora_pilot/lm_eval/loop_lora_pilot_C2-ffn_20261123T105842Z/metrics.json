@@ -1,0 +1,1 @@
+{"source":"results.json","model":"models/loop_lora_pilot/C2-ffn","limit":null,"tasks":{"gsm8k":{"sample_len":1319,"exact_match,strict-match":0.008339651250947688,"exact_match_stderr,strict-match":0.002504942226860522,"exact_match,flexible-extract":0.019711902956785442,"exact_match_stderr,flexible-extract":0.0038289829787357113,"n":1319,"n_shot":5}}}

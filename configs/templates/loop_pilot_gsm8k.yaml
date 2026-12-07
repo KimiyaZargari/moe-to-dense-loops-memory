@@ -1,0 +1,20 @@
+# Template: GSM8K accuracy only (5-shot, full 1319-question test set, strict + flexible exact match).
+# Pilot: no-worse check + tie-breaker; headline metric for the scaled-up runs.
+#   python scripts/make_config.py loop_pilot_gsm8k --size full --name loop_pilot_gsm8k_suite
+
+model: models/distill_1B
+dtype: float16
+max_length: 4096
+device: auto
+
+tasks:
+  - name: gsm8k
+    num_fewshot: 5
+
+batch_size: 4
+seed: 0
+log_samples: true      # per-problem outputs, needed for the paired comparison
+output_dir: results
+
+sizes:
+  full: null

@@ -1,0 +1,1 @@
+{"source":"results.json","model":"hf","limit":null,"tasks":{"gsm8k":{"sample_len":1319,"exact_match,strict-match":0.009855951478392721,"exact_match_stderr,strict-match":0.0027210765770416608,"exact_match,flexible-extract":0.017437452615617893,"exact_match_stderr,flexible-extract":0.003605486867998245,"n":1319,"n_shot":5}}}

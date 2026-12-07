@@ -1,0 +1,14 @@
+model: models/loop_lora_pilot/C2-stack
+dtype: float16
+max_length: 4096
+device: cuda
+tasks:
+- name: gsm8k
+  num_fewshot: 5
+  limit: null
+batch_size: 4
+seed: 0
+log_samples: true
+output_dir: results/loop_lora_pilot/lm_eval
+limit: null
+run_name: loop_lora_pilot_C2-stack

@@ -1,0 +1,1 @@
+{"source":"results.json","model":"models/loop_lora_pilot/C2-block","limit":null,"tasks":{"gsm8k":{"sample_len":1319,"exact_match,strict-match":0.009097801364670205,"exact_match_stderr,strict-match":0.0026153265107756725,"exact_match,flexible-extract":0.02047005307050796,"exact_match_stderr,flexible-extract":0.003900413385915719,"n":1319,"n_shot":5}}}
