@@ -1,0 +1,9 @@
+batch_size: 16
+dtype: bfloat16
+limit: null
+model: models/depth_L4_s0
+name: depth_L4_s0
+num_fewshot: 5
+out_dir: results/depth_loops/arms/L4_s0/lm_eval
+seed: 0
+task: asdiv_spaced

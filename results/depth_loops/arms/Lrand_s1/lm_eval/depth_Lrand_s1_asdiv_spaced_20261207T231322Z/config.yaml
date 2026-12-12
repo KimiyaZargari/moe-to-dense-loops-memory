@@ -1,0 +1,9 @@
+batch_size: 16
+dtype: bfloat16
+limit: null
+model: models/depth_Lrand_s1
+name: depth_Lrand_s1
+num_fewshot: 5
+out_dir: results/depth_loops/arms/Lrand_s1/lm_eval
+seed: 0
+task: asdiv_spaced

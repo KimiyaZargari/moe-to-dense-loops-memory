@@ -1,0 +1,21 @@
+{
+ "model": "models/depth_L2_s1/ckpt_10M",
+ "type": "LoopedGraniteForCausalLM",
+ "set": "finemath",
+ "kl": 0.3913289026445772,
+ "nll": 1.8387271481864846,
+ "ppl": 6.288528799392502,
+ "kl_seqmean": 0.3913289026445772,
+ "nll_seqmean": 1.8387271481864844,
+ "kl_se": 0.0032703082813324057,
+ "n_seq": 1953,
+ "n_scored_tokens": 1997919,
+ "set_sha256": "41be03c4f894ee51f1484e9f6e954a8782ce20c75a797768e307ea05cc64b337",
+ "looped_check": {
+  "type": "LoopedGraniteForCausalLM",
+  "looped_layers": 8,
+  "max_abs_logit_diff_vs_training_side": 0.0,
+  "max_abs_logit_change_if_gates_zeroed": 3.9715843200683594,
+  "max_gate": 0.0
+ }
+}

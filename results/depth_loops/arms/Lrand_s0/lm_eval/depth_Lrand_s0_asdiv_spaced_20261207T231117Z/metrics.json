@@ -1,0 +1,1 @@
+{"source":"results.json","model":"models/depth_Lrand_s0","limit":null,"tasks":{"asdiv_spaced":{"sample_len":2305,"acc":0.05553145336225596,"acc_stderr":0.004771138593296781,"n":2305,"n_shot":5}}}

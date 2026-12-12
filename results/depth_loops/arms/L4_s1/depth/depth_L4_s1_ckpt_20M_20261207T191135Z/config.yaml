@@ -1,0 +1,309 @@
+T: null
+batch_size: 16
+data: /home/iailab71/zargarik1/moe-to-dense-loops-memory/results/depth_loops/data/eval
+data_manifest:
+  clutrr:
+  - tasksource/clutrr
+  - 3f0016e8d7bb5887f97bbf17dbe31c6860d4c56d
+  files:
+    chains_1:
+      chance: 0.1
+      floor: 0.25
+      n: 500
+      prompt_tokens_0shot_max: 34
+      prompt_tokens_5shot_max: 224
+      sha256: 4fbf07324f64896563016272a61321060fe9f4043091bd64577dab01c7530b3e
+    chains_2:
+      chance: 0.1
+      floor: 0.25
+      n: 500
+      prompt_tokens_0shot_max: 50
+      prompt_tokens_5shot_max: 320
+      sha256: 29dfd24114ec6f3ba26379a2e0483b7412de84859a0234b0f18e69fedc053989
+    chains_3:
+      chance: 0.1
+      floor: 0.25
+      n: 500
+      prompt_tokens_0shot_max: 66
+      prompt_tokens_5shot_max: 416
+      sha256: 38266717e9197d13354968adf3cbff0223ac3d6558e4f01680115d0038163e9f
+    chains_4:
+      chance: 0.1
+      floor: 0.25
+      n: 500
+      prompt_tokens_0shot_max: 82
+      prompt_tokens_5shot_max: 512
+      sha256: 795314f2bd06e8156a5383c5a9583fbec1f388e9b3de387a512704de3923693c
+    chains_5:
+      chance: 0.1
+      floor: 0.25
+      n: 500
+      prompt_tokens_0shot_max: 98
+      prompt_tokens_5shot_max: 608
+      sha256: 31f406f3bb1fce9664fe908420c5a79cb88704af03f5b9786c4b4a850befe5d6
+    chains_6:
+      chance: 0.1
+      floor: 0.25
+      n: 500
+      prompt_tokens_0shot_max: 114
+      prompt_tokens_5shot_max: 704
+      sha256: 10443f84b48f31e34bb8d70e15bc4e12bf3e6b90cd9771aea94ff368a8feb294
+    chains_7:
+      chance: 0.1
+      floor: 0.25
+      n: 500
+      prompt_tokens_0shot_max: 130
+      prompt_tokens_5shot_max: 800
+      sha256: c7cd9d954ab1e8941eaa94156edcd99375bfb95ce2f8a258eb0db6304d0f3969
+    chains_8:
+      chance: 0.1
+      floor: 0.25
+      n: 500
+      prompt_tokens_0shot_max: 146
+      prompt_tokens_5shot_max: 896
+      sha256: eba231dd87ef7ffd46d9ebd97b09628b1867beaa190ce2268431ac48d03a994e
+    clutrr_10:
+      chance: 0.05555555555555555
+      floor: 0.21311475409836064
+      floor_heuristic: majority_class
+      n: 122
+      prompt_tokens_0shot_max: 236
+      prompt_tokens_5shot_max: 739
+      sha256: 63aa58b4fd84d30aa19839cfeea55b1d36ee6c0bab9bd4094b291d02cac5d281
+      shot_hops: 4
+    clutrr_2:
+      chance: 0.05555555555555555
+      floor: 0.5
+      floor_heuristic: majority_class
+      n: 38
+      prompt_tokens_0shot_max: 83
+      prompt_tokens_5shot_max: 365
+      sha256: 6959fe17896ec2aef5dcdb6d9cfaf09ca74e6498436e4332d35c5d5214323404
+      shot_hops: 2
+    clutrr_3:
+      chance: 0.05555555555555555
+      floor: 0.2803738317757009
+      floor_heuristic: majority_class
+      n: 107
+      prompt_tokens_0shot_max: 89
+      prompt_tokens_5shot_max: 534
+      sha256: fabee6be10dac346860172b747e4c199bb604909ac4b6364a2fe31dae044ab50
+      shot_hops: 3
+    clutrr_4:
+      chance: 0.05555555555555555
+      floor: 0.15584415584415584
+      floor_heuristic: majority_class
+      n: 77
+      prompt_tokens_0shot_max: 106
+      prompt_tokens_5shot_max: 644
+      sha256: d057b68c02291f6e9f545c3b7aeafb257f06dafd57d7ece6288c0a8939a7b19e
+      shot_hops: 4
+    clutrr_5:
+      chance: 0.05555555555555555
+      floor: 0.15135135135135136
+      floor_heuristic: majority_class
+      n: 185
+      prompt_tokens_0shot_max: 132
+      prompt_tokens_5shot_max: 675
+      sha256: 3535d7297c9b5b96f4671c49a69d431f0c83e13c6f609fddf364cc426cf7aeee
+      shot_hops: 4
+    clutrr_6:
+      chance: 0.05555555555555555
+      floor: 0.2857142857142857
+      floor_heuristic: majority_class
+      n: 105
+      prompt_tokens_0shot_max: 149
+      prompt_tokens_5shot_max: 638
+      sha256: b4216be2dbd506b98ced41364d505605f22d251b0cf1ec987121f6dcafebce92
+      shot_hops: 4
+    clutrr_7:
+      chance: 0.05555555555555555
+      floor: 0.1870967741935484
+      floor_heuristic: majority_class
+      n: 155
+      prompt_tokens_0shot_max: 191
+      prompt_tokens_5shot_max: 647
+      sha256: b06aaa66170c7a66065993b8afac4a724fd4c0cfe07c740784ebfd84d209e480
+      shot_hops: 4
+    clutrr_8:
+      chance: 0.05555555555555555
+      floor: 0.1925925925925926
+      floor_heuristic: majority_class
+      n: 135
+      prompt_tokens_0shot_max: 202
+      prompt_tokens_5shot_max: 684
+      sha256: c45173524d193b0b2e848931d41d8b6dc7bbd84ab7d608ee4d7540d3528f0e8e
+      shot_hops: 4
+    clutrr_9:
+      chance: 0.05555555555555555
+      floor: 0.24193548387096775
+      floor_heuristic: majority_class
+      n: 124
+      prompt_tokens_0shot_max: 220
+      prompt_tokens_5shot_max: 760
+      sha256: 94a10bfe19dfd67c5ca4a6525f3ad15d9065020b22d99255a31b260f664bf163
+      shot_hops: 4
+    proofwriter_0:
+      bag_of_words: 0.58
+      chance: 0.5
+      floor: 0.984
+      floor_heuristic: verbatim_in_theory
+      heuristics:
+        always_true: 0.5
+        negation_false: 0.5
+        negation_true: 0.5
+        polarity_match: 0.5
+        verbatim_in_theory: 0.984
+      n: 500
+      prompt_tokens_0shot_max: 269
+      prompt_tokens_5shot_max: 1298
+      sha256: 37bc668e9b6dc00a9d925c713e2893fdbaadeada421a2b7731225482f0f2c1ef
+      surface_floor: 0.984
+    proofwriter_1:
+      bag_of_words: 0.6
+      chance: 0.5
+      floor: 0.6
+      floor_heuristic: bag_of_words
+      heuristics:
+        always_true: 0.5
+        negation_false: 0.5
+        negation_true: 0.5
+        polarity_match: 0.5
+        verbatim_in_theory: 0.526
+      n: 500
+      prompt_tokens_0shot_max: 284
+      prompt_tokens_5shot_max: 1052
+      sha256: 31cf014eb7efdb26f0d87d658c7067c24f05a5de5be4696b27e649411af6856c
+      surface_floor: 0.526
+    proofwriter_2:
+      bag_of_words: 0.6
+      chance: 0.5
+      floor: 0.6
+      floor_heuristic: bag_of_words
+      heuristics:
+        always_true: 0.5
+        negation_false: 0.5
+        negation_true: 0.5
+        polarity_match: 0.5
+        verbatim_in_theory: 0.522
+      n: 500
+      prompt_tokens_0shot_max: 295
+      prompt_tokens_5shot_max: 1179
+      sha256: 7a2d91b1a3b69de63f2730556ace1a4ce43a36b4c2728a20ca9a9116190481fb
+      surface_floor: 0.522
+    proofwriter_3:
+      bag_of_words: 0.576
+      chance: 0.5
+      floor: 0.576
+      floor_heuristic: bag_of_words
+      heuristics:
+        always_true: 0.5
+        negation_false: 0.5
+        negation_true: 0.5
+        polarity_match: 0.5
+        verbatim_in_theory: 0.536
+      n: 500
+      prompt_tokens_0shot_max: 260
+      prompt_tokens_5shot_max: 1162
+      sha256: a5dd6c5e3a1c2f843df58acad681dff3c84347bc48a4897af2a501c9f0028a4e
+      surface_floor: 0.536
+    proofwriter_4:
+      bag_of_words: 0.5581395348837209
+      chance: 0.5
+      floor: 0.5581395348837209
+      floor_heuristic: verbatim_in_theory
+      heuristics:
+        always_true: 0.5
+        negation_false: 0.5
+        negation_true: 0.5
+        polarity_match: 0.5
+        verbatim_in_theory: 0.5581395348837209
+      n: 86
+      prompt_tokens_0shot_max: 285
+      prompt_tokens_5shot_max: 1216
+      sha256: a245a15b2dd1caac667fd6c1e659b042a77b1ee0d0f8ed917d7a61346a4b4422
+      surface_floor: 0.5581395348837209
+    proofwriter_5:
+      bag_of_words: 0.6204379562043796
+      chance: 0.5
+      floor: 0.6204379562043796
+      floor_heuristic: bag_of_words
+      heuristics:
+        always_true: 0.5
+        negation_false: 0.5
+        negation_true: 0.5
+        polarity_match: 0.5
+        verbatim_in_theory: 0.5437956204379562
+      n: 274
+      prompt_tokens_0shot_max: 307
+      prompt_tokens_5shot_max: 1428
+      sha256: 3ca56acfff24c87fcafba1a9dc5119d03a932639b287345a47f644140db78b12
+      surface_floor: 0.5437956204379562
+  lexical:
+    by_depth:
+      '0':
+        eval_acc: 0.58
+        eval_n: 500
+        test_acc: 0.5891879562043796
+        test_n: 4384
+      '1':
+        eval_acc: 0.6
+        eval_n: 500
+        test_acc: 0.6041470311027333
+        test_n: 2122
+      '2':
+        eval_acc: 0.6
+        eval_n: 500
+        test_acc: 0.5994020926756353
+        test_n: 1338
+      '3':
+        eval_acc: 0.576
+        eval_n: 500
+        test_acc: 0.5757575757575758
+        test_n: 792
+      '4':
+        eval_acc: 0.5581395348837209
+        eval_n: 86
+        test_acc: 0.5697674418604651
+        test_n: 86
+      '5':
+        eval_acc: 0.6204379562043796
+        eval_n: 274
+        test_acc: 0.6204379562043796
+        test_n: 274
+    limit: 0.65
+    model: bag-of-words logistic regression, theory and statement counted separately
+    n_features: 866
+    n_fit: 31352
+  lexical_flags: []
+  proofwriter:
+  - tasksource/proofwriter
+  - ee4d22d49b8486786cbc01c0b6f6f6266e56f3bd
+  pw_balance: strict
+  seed: 20261206
+device: cuda
+dtype: bfloat16
+limit: null
+loop:
+  T: 4
+  core_end: 15
+  core_start: 8
+  ghost_eps: 0.01
+  init_seed: 1
+  kv_mode: fresh
+  layers: all
+  lora_rank: 16
+  mechanism: core_loop
+  norm_per_iter: true
+  scope: layer_ffn
+  widen_by: 0
+mechanism: core_loop
+model: models/depth_L4_s1/ckpt_20M
+model_class: LoopedGraniteForCausalLM
+name: depth_L4_s1_ckpt_20M
+native_T: 4
+out_dir: results/depth_loops/arms/L4_s1/depth
+shots: 0
+tasks:
+- chains
+- proofwriter

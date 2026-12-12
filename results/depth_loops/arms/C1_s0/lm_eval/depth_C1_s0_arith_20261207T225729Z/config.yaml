@@ -1,0 +1,14 @@
+model: models/depth_C1_s0
+dtype: bfloat16
+max_length: 4096
+device: cuda
+tasks:
+- name: arithmetic
+  num_fewshot: 5
+  limit: null
+batch_size: 16
+seed: 0
+log_samples: true
+output_dir: results/depth_loops/arms/C1_s0/lm_eval
+run_name: depth_C1_s0_arith
+limit: null

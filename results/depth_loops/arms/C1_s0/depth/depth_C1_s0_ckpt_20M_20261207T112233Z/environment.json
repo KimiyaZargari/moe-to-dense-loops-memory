@@ -1,0 +1,6 @@
+{
+ "torch": "2.11.0+cu128",
+ "python": "3.12.3",
+ "git_commit": "2104eaa8e8e5cbf33e3f702f715a422416f06a19",
+ "gpu": "NVIDIA GeForce RTX 5080"
+}
