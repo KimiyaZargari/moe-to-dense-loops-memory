@@ -3,6 +3,7 @@ Run:  PYTHONPATH=scripts .venv/bin/python tests/test_routing_diag.py   (pytest-c
 import torch
 from transformers import GraniteMoeConfig, GraniteMoeForCausalLM
 
+from compress.convert import convert
 from teacher_routing_diagnostics import patch_routers, routers
 
 
@@ -36,5 +37,30 @@ def test_patch():
     assert not torch.equal(out_unif, out_pruned) and torch.isfinite(out_unif).all()
 
 
+def test_all_kept():
+    ids = torch.randint(0, 128, (2, 12))
+    kept = torch.zeros(2, 8, dtype=torch.bool)
+    kept[:, [1, 3]] = True                                # as many kept as top_k -> all_kept == uniform, bit-equal
+    a, b = tiny(), tiny()
+    patch_routers(a, kept, uniform=True)
+    patch_routers(b, kept, uniform=True, all_kept=True)
+    assert torch.equal(a(input_ids=ids).logits, b(input_ids=ids).logits)
+    selection = [[1, 3, 4, 6], [0, 2, 5, 7]]              # more kept than top_k: must equal the dense 4-expert model
+    kept = torch.zeros(2, 8, dtype=torch.bool)
+    for l, e in enumerate(selection):
+        kept[l, e] = True
+    dense = convert(tiny(), selection, 4)[0].eval()
+    m = tiny(); patch_routers(m, kept, uniform=True, all_kept=True)
+    seen = []
+    for l, r in enumerate(routers(m)):
+        r.register_forward_hook(lambda mod, i, o, l=l: seen.append((l, o[1], o[2])))
+    out = m(input_ids=ids).logits
+    for l, w, idx in seen:
+        assert idx.shape[1] == 4 and torch.equal(idx.sort(-1).values, torch.tensor(selection[l]).expand_as(idx))
+        assert torch.equal(w, torch.full_like(w, 0.25))
+    torch.testing.assert_close(out, dense(input_ids=ids).logits, rtol=1e-4, atol=1e-5)
+
+
 if __name__ == "__main__":
     test_patch(); print("ok test_patch")
+    test_all_kept(); print("ok test_all_kept")

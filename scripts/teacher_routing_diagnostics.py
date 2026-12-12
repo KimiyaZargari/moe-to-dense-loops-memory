@@ -16,6 +16,9 @@
                               softmax weights kept)  = "pure pruning" only
               pruned_uniform  the same 8 experts with EQUAL weights 1/8  = what the dense concatenation (down_proj x 1/k)
                               computes before distillation; should match models/granite-1b-dense-doacp-k8 (0 tokens)
+              pruned_all      ALL kept experts active on every token, equal weights 1/n (n = experts kept in the layer) =
+                              what a dense model of those n experts computes before distillation. Same as pruned_uniform
+                              when n = top_k = 8; for n > 8 it runs n experts per token.
 
   python scripts/teacher_routing_diagnostics.py routing --selection models/distill_1B/selection.json \
       --set finemath=data/heldout_finemath_ids.pt --set fineweb=data/heldout_fineweb_ids.pt \
@@ -62,13 +65,18 @@ def routers(model):
     return [l.block_sparse_moe.router for l in model.model.layers]
 
 
-def patch_routers(model, kept, uniform):
-    """Restrict every router to its kept experts (and optionally replace the weights by 1/top_k)."""
+def patch_routers(model, kept, uniform, all_kept=False):
+    """Restrict every router to its kept experts.
+
+    uniform: replace the routing weights by 1/top_k. all_kept: select every kept expert of the layer (not top_k of them),
+    each with weight 1/n; `uniform` is then implied.
+    """
     for l, r in enumerate(routers(model)):
-        def fwd(h, r=r, k=kept[l]):
+        n = int(kept[l].sum()) if all_kept else r.top_k
+        def fwd(h, r=r, k=kept[l], n=n):
             logits = F.linear(h, r.weight).float()
-            top, idx = logits.masked_fill(~k, float("-inf")).topk(r.top_k, dim=-1)
-            w = torch.full_like(top, 1.0 / r.top_k) if uniform else torch.softmax(top, dim=-1)
+            top, idx = logits.masked_fill(~k, float("-inf")).topk(n, dim=-1)
+            w = torch.full_like(top, 1.0 / n) if uniform or all_kept else torch.softmax(top, dim=-1)
             return logits, w.type_as(h), idx
         r.forward = fwd
 
@@ -132,13 +140,14 @@ def cmd_pruned(a, device):
     kept = kept_masks(a.selection, E, device)
     sets = load_sets(a.set, a.n_seq)
     res = {}
-    variants = {"full": None, "pruned": False, "pruned_uniform": True}
-    for vname, uniform in variants.items():
-        if uniform is None:
+    variants = {"full": None, "pruned": dict(uniform=False), "pruned_uniform": dict(uniform=True),
+                "pruned_all": dict(uniform=True, all_kept=True)}
+    for vname, patch in variants.items():
+        if patch is None:
             model = full
         else:
             model = AutoModelForCausalLM.from_pretrained(TEACHER, dtype=torch.bfloat16, attn_implementation="sdpa").to(device).eval()
-            patch_routers(model, kept, uniform)
+            patch_routers(model, kept, **patch)
         res[vname] = {}
         for sname, (ids, mask) in sets.items():
             bs = a.batch_size * (4 if ids.shape[1] <= 512 else 1)
