@@ -1,9 +1,11 @@
 # Core evaluation framework
 lm_eval>=0.4.13
 
-# Model loading (pinned to version known to work with lm_eval 0.4.13)
-transformers>=4.40.0
-torch>=2.1.0
+# Model loading: pinned to the versions the experiments and the bit-exact logit check ran with (pip show, .venv).
+# The .venv torch is the CUDA 12.8 build (2.11.0+cu128); for the same build install torch first with
+#   pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+transformers==5.22.1
+torch==2.11.0
 
 # Config file parsing
 pyyaml>=6.0
