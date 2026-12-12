@@ -13,3 +13,4 @@ include = ["compress*", "loops*", "memory*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["scripts"]   # tests import the scripts/*.py modules; the packages come from `pip install -e .`

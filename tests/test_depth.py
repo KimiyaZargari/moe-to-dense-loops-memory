@@ -1,6 +1,6 @@
 """Reasoning-depth experiment on CPU: formats and loss masks (real tokenizer), mixed training stream, the actual
 train_loop.py / eval_depth.py on a tiny random Granite, per-step T sampling, and the pre-registered verdict code.
-Run:  .venv/bin/python tests/test_depth.py   (pytest-compatible too)
+Run:  PYTHONPATH=scripts .venv/bin/python tests/test_depth.py   (pytest-compatible too; it imports scripts/*.py)
 """
 import json, os, random, subprocess, sys, tempfile
 from pathlib import Path
@@ -10,8 +10,6 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, GraniteConfig, GraniteForCausalLM
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "scripts"))
 import loops  # noqa: F401,E402
 from loops import LoopConfig  # noqa: E402
 from loops import depth as D  # noqa: E402

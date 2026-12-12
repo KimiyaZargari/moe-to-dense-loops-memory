@@ -68,10 +68,8 @@ def main():
               ["random_literal", "first_literal", "last_literal", "nearest_to_query_stmt", "most_frequent_value"])
               + f" | {best} {100*h[best]:.1f}%")
     if a.fresh:
-        import random, sys
-        sys.path.insert(0, str(Path(__file__).parent))
+        import random
         from gen_reasoning_data import build
-        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
         from loops.reasoning import gen_varassign
         print(f"\nFRESH samples ({a.fresh}/depth, seed 777, same generator + filter): heuristic accuracy %, 25 +- 1 required for depth>=1")
         fail = False

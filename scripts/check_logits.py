@@ -22,7 +22,6 @@ from pathlib import Path
 
 os.environ["CUDA_VISIBLE_DEVICES"] = ""  # CPU only, whatever the machine offers
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
 
 import torch
 from transformers import AutoModelForCausalLM

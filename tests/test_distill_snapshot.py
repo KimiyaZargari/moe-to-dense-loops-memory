@@ -1,8 +1,7 @@
 """Toy CPU test (random 2-layer Granite, no data, no GPU): save_snapshot writes a loadable bf16 checkpoint with tied
 weights stored once, leaves the fp32 training model and its config untouched; FileStream reads in order."""
-import json, os, sys, tempfile
+import json, os, tempfile
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import torch
 from transformers import AutoModelForCausalLM, GraniteConfig, GraniteForCausalLM
 

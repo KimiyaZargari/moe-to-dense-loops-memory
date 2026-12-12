@@ -17,8 +17,6 @@ Output: results/reasoning_eval/data/<task>_<level>.jsonl + MANIFEST.json (sha256
 import argparse, hashlib, json, random
 from pathlib import Path
 
-import sys
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from loops.reasoning import gen_varassign  # noqa: E402  (moved to the package)
 
 SEED = 20261129

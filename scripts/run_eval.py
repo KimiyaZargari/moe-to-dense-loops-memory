@@ -9,10 +9,8 @@ Quick start:
 
 import argparse
 import json
-import os
 import platform
 import subprocess
-import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -475,7 +473,6 @@ def main() -> None:
     # ── Step 5: Build lm_eval API arguments ───────────────────────────────────
     import lm_eval  # imported here so --dry-run stays fast
     # register the looped Granite classes so lm_eval can load checkpoints from loops/ (no-op for stock models)
-    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     import loops  # noqa: F401
 
     # model_args is the dict that goes to HuggingFace's AutoModelForCausalLM.

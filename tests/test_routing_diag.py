@@ -1,9 +1,8 @@
-"""Tiny random GraniteMoE (CPU): the router patch used by scripts/teacher_routing_diagnostics.py."""
-import os, sys
+"""Tiny random GraniteMoE (CPU): the router patch used by scripts/teacher_routing_diagnostics.py.
+Run:  PYTHONPATH=scripts .venv/bin/python tests/test_routing_diag.py   (pytest-compatible too)"""
 import torch
 from transformers import GraniteMoeConfig, GraniteMoeForCausalLM
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
 from teacher_routing_diagnostics import patch_routers, routers
 
 

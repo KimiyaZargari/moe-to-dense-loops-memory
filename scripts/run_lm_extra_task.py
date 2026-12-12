@@ -12,8 +12,6 @@ ap.add_argument("--task", default="asdiv_spaced"); ap.add_argument("--limit", ty
 ap.add_argument("--out-dir", default=None, help="default: results/reasoning_eval/lm_eval")
 ap.add_argument("--num-fewshot", type=int, default=5); ap.add_argument("--batch-size", type=int, default=16)
 a = ap.parse_args()
-import sys
-sys.path.insert(0, str(ROOT))
 import loops  # noqa: F401  (registers the looped Granite classes, so looped checkpoints load)
 from lm_eval.api.registry import get_model
 

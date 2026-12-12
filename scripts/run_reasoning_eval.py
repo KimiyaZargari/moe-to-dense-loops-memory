@@ -16,8 +16,6 @@ from pathlib import Path
 import torch, yaml
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-import sys
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import loops  # noqa: F401  (registers the looped Granite classes)
 from loops.reasoning import DIGITS, SPACE, logits_all
 

@@ -9,11 +9,10 @@ Run:  .venv/bin/python tests/test_core_loop.py   (pytest-compatible too)
  * generate() with and without the KV cache gives the same tokens/logits
  * every parameter gets a non-zero gradient; save/load round trip + verify_looped
 """
-import copy, os, sys, tempfile
+import copy, os, tempfile
 import torch
 from transformers import AutoModelForCausalLM, GraniteConfig, GraniteForCausalLM
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import loops  # noqa: F401
 from loops import LoopConfig, counters
 from loops.convert import convert
