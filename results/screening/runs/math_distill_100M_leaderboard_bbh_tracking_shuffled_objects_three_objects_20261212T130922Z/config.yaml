@@ -1,0 +1,9 @@
+batch_size: 16
+dtype: bfloat16
+limit: null
+model: models/math_distill_100M
+name: math_distill_100M
+num_fewshot: 3
+out_dir: results/screening/runs
+seed: 0
+task: leaderboard_bbh_tracking_shuffled_objects_three_objects

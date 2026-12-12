@@ -1,0 +1,9 @@
+batch_size: 16
+dtype: bfloat16
+limit: null
+model: ibm-granite/granite-3.1-1b-a400m-base
+name: teacher
+num_fewshot: 3
+out_dir: results/screening/runs
+seed: 0
+task: leaderboard_bbh_tracking_shuffled_objects_seven_objects
