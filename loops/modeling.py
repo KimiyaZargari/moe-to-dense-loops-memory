@@ -98,7 +98,9 @@ class LoopedGraniteModel(GraniteModel):
     def _extend_cache(self, past_key_values):
         # fresh-KV passes need extra cache slots: slot(l, t) = l + L*(t-1).
         # DynamicCache(config=...) only has L layers and does not grow, so extend it in place.
-        while len(past_key_values.layers) < self.config.num_hidden_layers * self.config.loop_cfg.T:
+        # Sized for the passes actually run: set_passes() may ask for more than the config's T.
+        n_slots = self.config.num_hidden_layers * max(self.config.loop_cfg.T, self.passes)
+        while len(past_key_values.layers) < n_slots:
             past_key_values.layers.append(DynamicLayer())
 
     def forward(self, input_ids=None, attention_mask=None, position_ids=None, past_key_values=None,
@@ -106,7 +108,7 @@ class LoopedGraniteModel(GraniteModel):
         lc = self.config.loop_cfg
         if use_cache is None:
             use_cache = self.config.use_cache
-        if use_cache and max(lc.T, self._passes or 1) > 1:
+        if use_cache and max(lc.T, self.passes) > 1:
             if past_key_values is None:
                 past_key_values = DynamicCache(config=self.config)
             self._extend_cache(past_key_values)

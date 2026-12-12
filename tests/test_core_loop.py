@@ -113,6 +113,27 @@ def test_kv_cache_equivalence():
     assert torch.allclose(out.logits[:, -1], full, atol=1e-4), (out.logits[:, -1] - full).abs().max().item()
 
 
+def test_kv_cache_more_passes_than_config():
+    """A T=2 checkpoint run at set_passes(4) needs 4 KV slots per core layer: cached == uncached == a T=4 model."""
+    base = tiny()
+    with tempfile.TemporaryDirectory() as d:
+        core(base, 2).save_pretrained(d)
+        lm = AutoModelForCausalLM.from_pretrained(d).eval()
+    assert lm.config.loop_cfg.T == 2
+    lm.model.set_passes(4)
+    ids = torch.randint(0, 128, (1, 6))
+    with torch.no_grad():
+        a = lm.generate(ids, max_new_tokens=8, do_sample=False, use_cache=True)
+        b = lm.generate(ids, max_new_tokens=8, do_sample=False, use_cache=False)
+        assert torch.equal(a, b), (a, b)
+        full = lm(input_ids=a[:, :-1], use_cache=False).logits[:, -1]
+        assert torch.equal(full, core(base, 4)(input_ids=a[:, :-1], use_cache=False).logits[:, -1])  # really 4 passes
+        out = lm(input_ids=a[:, :5], use_cache=True)
+        for i in range(5, a.shape[1] - 1):
+            out = lm(input_ids=a[:, i:i + 1], past_key_values=out.past_key_values, use_cache=True)
+    assert torch.allclose(out.logits[:, -1], full, atol=1e-4), (out.logits[:, -1] - full).abs().max().item()
+
+
 def test_grads_nonzero():
     base = tiny()
     lm = core(base, 3).train()
