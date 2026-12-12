@@ -1,0 +1,486 @@
+{
+ "finemath": [
+  {
+   "layer": 0,
+   "kept_slot_share": 0.5897789001464844,
+   "kept_weight_mass": 0.5797403117176145,
+   "tokens_fully_inside": 0.06588363647460938,
+   "entropy_top8": 1.8115447787567973,
+   "kept_load_share": 0.5897789001464844,
+   "load_max": 0.08426952362060547,
+   "load_min": 0.0042877197265625
+  },
+  {
+   "layer": 1,
+   "kept_slot_share": 0.9015865325927734,
+   "kept_weight_mass": 0.9658561558462679,
+   "tokens_fully_inside": 0.4095611572265625,
+   "entropy_top8": 1.813710735179484,
+   "kept_load_share": 0.9015865325927734,
+   "load_max": 0.125,
+   "load_min": 0.0016160011291503906
+  },
+  {
+   "layer": 2,
+   "kept_slot_share": 0.8487696647644043,
+   "kept_weight_mass": 0.908267178107053,
+   "tokens_fully_inside": 0.2539520263671875,
+   "entropy_top8": 1.9078844282776117,
+   "kept_load_share": 0.8487696647644043,
+   "load_max": 0.125,
+   "load_min": 0.0019850730895996094
+  },
+  {
+   "layer": 3,
+   "kept_slot_share": 0.7565011978149414,
+   "kept_weight_mass": 0.8243646607734263,
+   "tokens_fully_inside": 0.059589385986328125,
+   "entropy_top8": 1.9374043541029096,
+   "kept_load_share": 0.7565011978149414,
+   "load_max": 0.09711027145385742,
+   "load_min": 0.0025234222412109375
+  },
+  {
+   "layer": 4,
+   "kept_slot_share": 0.6115608215332031,
+   "kept_weight_mass": 0.6411405205726624,
+   "tokens_fully_inside": 0.006549835205078125,
+   "entropy_top8": 1.979037320241332,
+   "kept_load_share": 0.6115608215332031,
+   "load_max": 0.07527542114257812,
+   "load_min": 0.010193824768066406
+  },
+  {
+   "layer": 5,
+   "kept_slot_share": 0.7435097694396973,
+   "kept_weight_mass": 0.7696218462660909,
+   "tokens_fully_inside": 0.08771133422851562,
+   "entropy_top8": 1.9018833190202713,
+   "kept_load_share": 0.7435097694396973,
+   "load_max": 0.1224660873413086,
+   "load_min": 0.009000778198242188
+  },
+  {
+   "layer": 6,
+   "kept_slot_share": 0.7006411552429199,
+   "kept_weight_mass": 0.7211574809625745,
+   "tokens_fully_inside": 0.06668472290039062,
+   "entropy_top8": 1.9578070966526866,
+   "kept_load_share": 0.7006411552429199,
+   "load_max": 0.09868478775024414,
+   "load_min": 0.001842498779296875
+  },
+  {
+   "layer": 7,
+   "kept_slot_share": 0.5952029228210449,
+   "kept_weight_mass": 0.5873214271850884,
+   "tokens_fully_inside": 0.014942169189453125,
+   "entropy_top8": 1.9900651751086116,
+   "kept_load_share": 0.5952029228210449,
+   "load_max": 0.07575654983520508,
+   "load_min": 0.004100799560546875
+  },
+  {
+   "layer": 8,
+   "kept_slot_share": 0.623225212097168,
+   "kept_weight_mass": 0.6200739936903119,
+   "tokens_fully_inside": 0.0093994140625,
+   "entropy_top8": 1.976254241541028,
+   "kept_load_share": 0.623225212097168,
+   "load_max": 0.09035110473632812,
+   "load_min": 0.005068302154541016
+  },
+  {
+   "layer": 9,
+   "kept_slot_share": 0.5999360084533691,
+   "kept_weight_mass": 0.6016900441609323,
+   "tokens_fully_inside": 0.013980865478515625,
+   "entropy_top8": 1.978685962036252,
+   "kept_load_share": 0.5999360084533691,
+   "load_max": 0.07275962829589844,
+   "load_min": 0.005328655242919922
+  },
+  {
+   "layer": 10,
+   "kept_slot_share": 0.5684642791748047,
+   "kept_weight_mass": 0.5425115735270083,
+   "tokens_fully_inside": 0.0134124755859375,
+   "entropy_top8": 1.9905451647937298,
+   "kept_load_share": 0.5684642791748047,
+   "load_max": 0.0912466049194336,
+   "load_min": 0.006033420562744141
+  },
+  {
+   "layer": 11,
+   "kept_slot_share": 0.5563979148864746,
+   "kept_weight_mass": 0.5351826967671514,
+   "tokens_fully_inside": 0.017993927001953125,
+   "entropy_top8": 2.00445238314569,
+   "kept_load_share": 0.5563979148864746,
+   "load_max": 0.06190919876098633,
+   "load_min": 0.003745555877685547
+  },
+  {
+   "layer": 12,
+   "kept_slot_share": 0.6467242240905762,
+   "kept_weight_mass": 0.6372052878141403,
+   "tokens_fully_inside": 0.03379058837890625,
+   "entropy_top8": 2.01307232119143,
+   "kept_load_share": 0.6467242240905762,
+   "load_max": 0.06592035293579102,
+   "load_min": 0.0028228759765625
+  },
+  {
+   "layer": 13,
+   "kept_slot_share": 0.5943279266357422,
+   "kept_weight_mass": 0.5820953547954559,
+   "tokens_fully_inside": 0.08163070678710938,
+   "entropy_top8": 2.0181445255875587,
+   "kept_load_share": 0.5943279266357422,
+   "load_max": 0.11975336074829102,
+   "load_min": 0.004320621490478516
+  },
+  {
+   "layer": 14,
+   "kept_slot_share": 0.46575355529785156,
+   "kept_weight_mass": 0.42700545117259026,
+   "tokens_fully_inside": 0.027080535888671875,
+   "entropy_top8": 2.014857104048133,
+   "kept_load_share": 0.46575355529785156,
+   "load_max": 0.07629251480102539,
+   "load_min": 0.0034742355346679688
+  },
+  {
+   "layer": 15,
+   "kept_slot_share": 0.578160285949707,
+   "kept_weight_mass": 0.5690376935526729,
+   "tokens_fully_inside": 0.07023239135742188,
+   "entropy_top8": 2.0237643513828516,
+   "kept_load_share": 0.578160285949707,
+   "load_max": 0.0873255729675293,
+   "load_min": 0.003677845001220703
+  },
+  {
+   "layer": 16,
+   "kept_slot_share": 0.5885434150695801,
+   "kept_weight_mass": 0.5727622539270669,
+   "tokens_fully_inside": 0.02159881591796875,
+   "entropy_top8": 2.0092365201562643,
+   "kept_load_share": 0.5885434150695801,
+   "load_max": 0.06830406188964844,
+   "load_min": 0.0034303665161132812
+  },
+  {
+   "layer": 17,
+   "kept_slot_share": 0.5713329315185547,
+   "kept_weight_mass": 0.539088774472475,
+   "tokens_fully_inside": 0.0128936767578125,
+   "entropy_top8": 2.0015730606392026,
+   "kept_load_share": 0.5713329315185547,
+   "load_max": 0.07903194427490234,
+   "load_min": 0.004345893859863281
+  },
+  {
+   "layer": 18,
+   "kept_slot_share": 0.6126656532287598,
+   "kept_weight_mass": 0.5750900136772543,
+   "tokens_fully_inside": 0.010128021240234375,
+   "entropy_top8": 1.9738546246662736,
+   "kept_load_share": 0.6126656532287598,
+   "load_max": 0.07271814346313477,
+   "load_min": 0.002811908721923828
+  },
+  {
+   "layer": 19,
+   "kept_slot_share": 0.6130390167236328,
+   "kept_weight_mass": 0.5872877151705325,
+   "tokens_fully_inside": 0.032978057861328125,
+   "entropy_top8": 1.9923158762976527,
+   "kept_load_share": 0.6130390167236328,
+   "load_max": 0.07925748825073242,
+   "load_min": 0.007400035858154297
+  },
+  {
+   "layer": 20,
+   "kept_slot_share": 0.6258935928344727,
+   "kept_weight_mass": 0.5951379435136914,
+   "tokens_fully_inside": 0.0179443359375,
+   "entropy_top8": 1.988683103583753,
+   "kept_load_share": 0.6258935928344727,
+   "load_max": 0.10887861251831055,
+   "load_min": 0.004973888397216797
+  },
+  {
+   "layer": 21,
+   "kept_slot_share": 0.6576666831970215,
+   "kept_weight_mass": 0.6581044001504779,
+   "tokens_fully_inside": 0.014434814453125,
+   "entropy_top8": 1.9872694686055183,
+   "kept_load_share": 0.6576666831970215,
+   "load_max": 0.09453392028808594,
+   "load_min": 0.0044460296630859375
+  },
+  {
+   "layer": 22,
+   "kept_slot_share": 0.7416119575500488,
+   "kept_weight_mass": 0.7078770105727017,
+   "tokens_fully_inside": 0.044605255126953125,
+   "entropy_top8": 1.997846083715558,
+   "kept_load_share": 0.7416119575500488,
+   "load_max": 0.10606002807617188,
+   "load_min": 0.0028777122497558594
+  },
+  {
+   "layer": 23,
+   "kept_slot_share": 0.7186746597290039,
+   "kept_weight_mass": 0.687858576187864,
+   "tokens_fully_inside": 0.17116928100585938,
+   "entropy_top8": 2.0016269562765956,
+   "kept_load_share": 0.7186746597290039,
+   "load_max": 0.10304403305053711,
+   "load_min": 0.0026535987854003906
+  }
+ ],
+ "fineweb": [
+  {
+   "layer": 0,
+   "kept_slot_share": 0.6583576202392578,
+   "kept_weight_mass": 0.6199699370190501,
+   "tokens_fully_inside": 0.10287857055664062,
+   "entropy_top8": 1.8345327284187078,
+   "kept_load_share": 0.6583576202392578,
+   "load_max": 0.08042240142822266,
+   "load_min": 0.006873130798339844
+  },
+  {
+   "layer": 1,
+   "kept_slot_share": 0.8931350708007812,
+   "kept_weight_mass": 0.9589914507232606,
+   "tokens_fully_inside": 0.4891204833984375,
+   "entropy_top8": 1.811894703656435,
+   "kept_load_share": 0.8931350708007812,
+   "load_max": 0.125,
+   "load_min": 0.0028247833251953125
+  },
+  {
+   "layer": 2,
+   "kept_slot_share": 0.8374056816101074,
+   "kept_weight_mass": 0.9035021290183067,
+   "tokens_fully_inside": 0.27686309814453125,
+   "entropy_top8": 1.9012489542365074,
+   "kept_load_share": 0.8374056816101074,
+   "load_max": 0.125,
+   "load_min": 0.004549503326416016
+  },
+  {
+   "layer": 3,
+   "kept_slot_share": 0.7559928894042969,
+   "kept_weight_mass": 0.8309472710825503,
+   "tokens_fully_inside": 0.08448028564453125,
+   "entropy_top8": 1.9273417126387358,
+   "kept_load_share": 0.7559928894042969,
+   "load_max": 0.09653806686401367,
+   "load_min": 0.003262042999267578
+  },
+  {
+   "layer": 4,
+   "kept_slot_share": 0.6415390968322754,
+   "kept_weight_mass": 0.6794417765922844,
+   "tokens_fully_inside": 0.01100921630859375,
+   "entropy_top8": 1.9872401989996433,
+   "kept_load_share": 0.6415390968322754,
+   "load_max": 0.06428766250610352,
+   "load_min": 0.0018367767333984375
+  },
+  {
+   "layer": 5,
+   "kept_slot_share": 0.7194046974182129,
+   "kept_weight_mass": 0.7384307603351772,
+   "tokens_fully_inside": 0.05877685546875,
+   "entropy_top8": 1.9097164757549763,
+   "kept_load_share": 0.7194046974182129,
+   "load_max": 0.12000465393066406,
+   "load_min": 0.011402606964111328
+  },
+  {
+   "layer": 6,
+   "kept_slot_share": 0.7284231185913086,
+   "kept_weight_mass": 0.7407950423657894,
+   "tokens_fully_inside": 0.10082244873046875,
+   "entropy_top8": 1.97212553024292,
+   "kept_load_share": 0.7284231185913086,
+   "load_max": 0.08216381072998047,
+   "load_min": 0.0071887969970703125
+  },
+  {
+   "layer": 7,
+   "kept_slot_share": 0.6586732864379883,
+   "kept_weight_mass": 0.6641177786514163,
+   "tokens_fully_inside": 0.007999420166015625,
+   "entropy_top8": 2.005723492242396,
+   "kept_load_share": 0.6586732864379883,
+   "load_max": 0.06041240692138672,
+   "load_min": 0.003017902374267578
+  },
+  {
+   "layer": 8,
+   "kept_slot_share": 0.6977715492248535,
+   "kept_weight_mass": 0.7006004718132317,
+   "tokens_fully_inside": 0.02597808837890625,
+   "entropy_top8": 1.996876853518188,
+   "kept_load_share": 0.6977715492248535,
+   "load_max": 0.0752573013305664,
+   "load_min": 0.006556987762451172
+  },
+  {
+   "layer": 9,
+   "kept_slot_share": 0.6585965156555176,
+   "kept_weight_mass": 0.6805612458847463,
+   "tokens_fully_inside": 0.035587310791015625,
+   "entropy_top8": 1.9937698571011424,
+   "kept_load_share": 0.6585965156555176,
+   "load_max": 0.05006265640258789,
+   "load_min": 0.010425090789794922
+  },
+  {
+   "layer": 10,
+   "kept_slot_share": 0.7031636238098145,
+   "kept_weight_mass": 0.7119964058510959,
+   "tokens_fully_inside": 0.07403945922851562,
+   "entropy_top8": 2.0097605288028717,
+   "kept_load_share": 0.7031636238098145,
+   "load_max": 0.07030963897705078,
+   "load_min": 0.003890514373779297
+  },
+  {
+   "layer": 11,
+   "kept_slot_share": 0.6937646865844727,
+   "kept_weight_mass": 0.6950983535498381,
+   "tokens_fully_inside": 0.035785675048828125,
+   "entropy_top8": 2.023066363297403,
+   "kept_load_share": 0.6937646865844727,
+   "load_max": 0.06720304489135742,
+   "load_min": 0.0018782615661621094
+  },
+  {
+   "layer": 12,
+   "kept_slot_share": 0.7488298416137695,
+   "kept_weight_mass": 0.7568124104291201,
+   "tokens_fully_inside": 0.08737564086914062,
+   "entropy_top8": 2.0252797715365887,
+   "kept_load_share": 0.7488298416137695,
+   "load_max": 0.07155513763427734,
+   "load_min": 0.004183292388916016
+  },
+  {
+   "layer": 13,
+   "kept_slot_share": 0.7500081062316895,
+   "kept_weight_mass": 0.7531883679330349,
+   "tokens_fully_inside": 0.18877410888671875,
+   "entropy_top8": 2.030852286145091,
+   "kept_load_share": 0.7500081062316895,
+   "load_max": 0.12060356140136719,
+   "load_min": 0.0037746429443359375
+  },
+  {
+   "layer": 14,
+   "kept_slot_share": 0.6977095603942871,
+   "kept_weight_mass": 0.6989865652285516,
+   "tokens_fully_inside": 0.18050003051757812,
+   "entropy_top8": 2.036045535467565,
+   "kept_load_share": 0.6977095603942871,
+   "load_max": 0.06429147720336914,
+   "load_min": 0.005122661590576172
+  },
+  {
+   "layer": 15,
+   "kept_slot_share": 0.6887993812561035,
+   "kept_weight_mass": 0.6882468075491488,
+   "tokens_fully_inside": 0.11695480346679688,
+   "entropy_top8": 2.033721494488418,
+   "kept_load_share": 0.6887993812561035,
+   "load_max": 0.07509469985961914,
+   "load_min": 0.002845287322998047
+  },
+  {
+   "layer": 16,
+   "kept_slot_share": 0.7281889915466309,
+   "kept_weight_mass": 0.7196192466653883,
+   "tokens_fully_inside": 0.12498855590820312,
+   "entropy_top8": 2.016129594296217,
+   "kept_load_share": 0.7281889915466309,
+   "load_max": 0.06302833557128906,
+   "load_min": 0.0021729469299316406
+  },
+  {
+   "layer": 17,
+   "kept_slot_share": 0.692420482635498,
+   "kept_weight_mass": 0.6853518835268915,
+   "tokens_fully_inside": 0.036128997802734375,
+   "entropy_top8": 2.0096478359773755,
+   "kept_load_share": 0.692420482635498,
+   "load_max": 0.06415224075317383,
+   "load_min": 0.006393909454345703
+  },
+  {
+   "layer": 18,
+   "kept_slot_share": 0.6815071105957031,
+   "kept_weight_mass": 0.6904168613255024,
+   "tokens_fully_inside": 0.049198150634765625,
+   "entropy_top8": 1.9984212284907699,
+   "kept_load_share": 0.6815071105957031,
+   "load_max": 0.060853004455566406,
+   "load_min": 0.0066471099853515625
+  },
+  {
+   "layer": 19,
+   "kept_slot_share": 0.6959171295166016,
+   "kept_weight_mass": 0.6782476408407092,
+   "tokens_fully_inside": 0.07374191284179688,
+   "entropy_top8": 1.9818164808675647,
+   "kept_load_share": 0.6959171295166016,
+   "load_max": 0.06832265853881836,
+   "load_min": 0.006128787994384766
+  },
+  {
+   "layer": 20,
+   "kept_slot_share": 0.6524991989135742,
+   "kept_weight_mass": 0.6369375803042203,
+   "tokens_fully_inside": 0.030002593994140625,
+   "entropy_top8": 1.983497466892004,
+   "kept_load_share": 0.6524991989135742,
+   "load_max": 0.05629253387451172,
+   "load_min": 0.010216712951660156
+  },
+  {
+   "layer": 21,
+   "kept_slot_share": 0.7047410011291504,
+   "kept_weight_mass": 0.7032366008497775,
+   "tokens_fully_inside": 0.10294342041015625,
+   "entropy_top8": 1.9867840446531773,
+   "kept_load_share": 0.7047410011291504,
+   "load_max": 0.0701603889465332,
+   "load_min": 0.00976705551147461
+  },
+  {
+   "layer": 22,
+   "kept_slot_share": 0.7452669143676758,
+   "kept_weight_mass": 0.7145962514914572,
+   "tokens_fully_inside": 0.17440032958984375,
+   "entropy_top8": 1.97634516377002,
+   "kept_load_share": 0.7452669143676758,
+   "load_max": 0.0670466423034668,
+   "load_min": 0.011515617370605469
+  },
+  {
+   "layer": 23,
+   "kept_slot_share": 0.761284351348877,
+   "kept_weight_mass": 0.7543311384506524,
+   "tokens_fully_inside": 0.2870635986328125,
+   "entropy_top8": 2.0040208250284195,
+   "kept_load_share": 0.761284351348877,
+   "load_max": 0.10123729705810547,
+   "load_min": 0.005382537841796875
+  }
+ ]
+}

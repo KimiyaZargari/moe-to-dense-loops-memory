@@ -1,0 +1,3 @@
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 23155.93it/s]
+[finemath] mean over layers: kept slot share 0.646 (uniform routing would give 0.500), kept weight mass 0.643, tokens fully inside 0.065, entropy(top-8) 1.970
+[fineweb] mean over layers: kept slot share 0.716 (uniform routing would give 0.500), kept weight mass 0.725, tokens fully inside 0.115, entropy(top-8) 1.977

@@ -1,0 +1,7 @@
+acp        k= 8 slot share on its own calibration data: 0.219
+cp         k= 8 slot share on its own calibration data: 0.296
+sf         k= 8 slot share on its own calibration data: 0.437
+doacp      k= 8 slot share on its own calibration data: 0.251
+doacp_mix  k= 8 slot share on its own calibration data: 0.250
+sf_mix     k= 8 slot share on its own calibration data: 0.431
+sf_k16     k=16 slot share on its own calibration data: 0.713

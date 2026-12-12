@@ -1,0 +1,16 @@
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 22861.24it/s]
+full            gsm8k     KL(full||variant) 0.0000  NLL 0.6690  ppl 1.952
+full            finemath  KL(full||variant) 0.0000  NLL 1.4636  ppl 4.322
+full            fineweb   KL(full||variant) 0.0000  NLL 2.1107  ppl 8.254
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 21583.89it/s]
+pruned          gsm8k     KL(full||variant) 6.0596  NLL 6.7014  ppl 813.535
+pruned          finemath  KL(full||variant) 5.5730  NLL 7.0269  ppl 1126.580
+pruned          fineweb   KL(full||variant) 5.8069  NLL 7.9210  ppl 2754.392
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 21594.08it/s]
+pruned_uniform  gsm8k     KL(full||variant) 6.8235  NLL 7.4372  ppl 1697.915
+pruned_uniform  finemath  KL(full||variant) 6.4163  NLL 7.8744  ppl 2628.978
+pruned_uniform  fineweb   KL(full||variant) 6.3507  NLL 8.4681  ppl 4760.416
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 22773.56it/s]
+pruned_all      gsm8k     KL(full||variant) 6.8235  NLL 7.4372  ppl 1697.915
+pruned_all      finemath  KL(full||variant) 6.4163  NLL 7.8744  ppl 2628.978
+pruned_all      fineweb   KL(full||variant) 6.3507  NLL 8.4681  ppl 4760.416
