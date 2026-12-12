@@ -2,6 +2,13 @@
 
 Rule: PREREG.md. Zero-shot, training format.
 
+**Code state:** git tag `depth-results` (commit ea9be54) is the code state that produced these results. The arm runs
+record commit e54eea8 (no code difference to ea9be54 outside `results/`); some C1 seed-0 files record 2104eaa (only
+`collect_depth.py` and `tests/test_depth.py` differ: the amended verdict rule); the calibration runs record 56e3fb0,
+from before the depth code was committed, so their exact code cannot be checked from git. At that tag the token files
+are read from their old paths (`results/core_loop/data/`, `results/loop_lora_pilot/`), not `data/`.
+This note was added by hand: rerunning `collect_depth.py` overwrites this file and drops it.
+
 ## chains: accuracy % by depth, final checkpoints
 
 | run | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
