@@ -168,6 +168,32 @@ def test_flop_ratio():
     assert 1 < r2 < r4 < 1 + 3 * (B - A + 1) / L + 1e-9
 
 
+def test_old_checkpoint_config_and_unsupported_mechanism():
+    """A depth-run checkpoint's `loop` dict still carries the pilot keys (scope, lora_rank, ...): they are ignored.
+    A config naming a removed mechanism is refused loudly instead of silently running a stock model."""
+    old = {"T": 4, "core_end": B, "core_start": A, "ghost_eps": 0.01, "init_seed": 0, "kv_mode": "fresh",
+           "layers": "all", "lora_rank": 16, "mechanism": "core_loop", "norm_per_iter": True, "scope": "layer_ffn",
+           "widen_by": 0}
+    lc = LoopConfig.from_dict(old)
+    assert (lc.T, lc.core_start, lc.core_end, lc.mechanism) == (4, A, B, "core_loop")
+    assert not hasattr(lc, "scope") and not hasattr(lc, "lora_rank")
+    base = tiny()
+    with tempfile.TemporaryDirectory() as d:
+        core(base, 4).save_pretrained(d)
+        cj = os.path.join(d, "config.json")
+        import json
+        c = json.load(open(cj)); c["loop"] = old; json.dump(c, open(cj, "w"))
+        m = AutoModelForCausalLM.from_pretrained(d).eval()
+        assert type(m) is LoopedGraniteForCausalLM and m.config.loop_cfg.T == 4
+        c["loop"] = {**old, "mechanism": "gated_loop"}; json.dump(c, open(cj, "w"))
+        try:
+            AutoModelForCausalLM.from_pretrained(d)
+        except ValueError as e:
+            assert "gated_loop" in str(e)
+        else:
+            raise AssertionError("a removed mechanism was accepted")
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

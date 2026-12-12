@@ -42,7 +42,7 @@ distillation text does not overlap the calibration text used for expert
 selection (calibrate_experts.py reads from the start of the same stream).
 
 Optional (default off, so earlier runs are reproduced unchanged):
-  --train-ids FILE        train from a pre-tokenised [N, seq_len] file (see scripts/build_pilot_data.py) read in order;
+  --train-ids FILE        train from a pre-tokenised [N, seq_len] file (see scripts/build_finemath_data.py) read in order;
                           the stream position (next sequence index) is stored in train_state.pt like docs_consumed.
   --ckpt-every-tokens N   additionally write a bf16 HF snapshot to <out>/ckpt_<k*N/1e6>M after every N tokens
                           (the last one is the final model in <out>). Snapshots are cast to bf16 on the CPU copy

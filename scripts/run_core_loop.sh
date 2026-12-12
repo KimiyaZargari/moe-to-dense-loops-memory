@@ -7,10 +7,10 @@
 #               arithmetic (acc + gold NLL), asdiv_spaced (acc + gold NLL) for T = 1,2,3,4
 # data        : pre-tokenise 100M finemath-4plus tokens from a FRESH doc region (13-gram filter on)
 # smoke       : 5-step training of arm L (measures peak GPU memory and tok/s) -> decide micro-batch / --grad-checkpoint
-# Stage 2 order: train-C1 -> eval-C1 -> smoke -> train-L -> (eval-L40 + check40 when ckpt_40M appears) -> eval-L -> collect
+# Stage 2 order: train-C1 -> eval-C1 -> smoke -> train-L -> (eval-L40 when ckpt_40M appears) -> eval-L -> collect
 # train-C1 / train-L : Stage 2 arms (no loop / core loop with T=$L_T, default 2), snapshots every 20M tokens
 # eval-C1 / eval-L   : evaluate the 5 checkpoints of an arm with the Stage-1 metrics (+ chains/addition)
-# eval-L40 / check40 : finemath KL of L's ckpt_40M only, then the early-stop rule (L worse than C1' at 40M -> stop L)
+# eval-L40 : finemath KL of L's ckpt_40M only (the manual early-stop check at 40M was done by reading it; the rule is in results/core_loop/RESULTS.md)
 # collect     : tables + plots + pre-registered verdict (results/core_loop/RESULTS.md)
 # Configurable: L_T (default 2), L_NAME (default L; use e.g. L_T=4 L_NAME=L4 for a follow-up arm).
 # Seed repeat of C1' (noise estimate): C1_NAME=C1_s1 SEED=1 bash scripts/run_core_loop.sh train-C1   (then the same prefix for eval-C1).
@@ -111,7 +111,7 @@ case "${1:-}" in
         --out $OUT/stage1/resnorm.json 2>&1 | tee -a "$LOG/s1_resnorm.log"
     eval_ckpts $OUT/stage1 no $S1/core8-15_T1 $S1/core8-15_T2 $S1/core8-15_T3 $S1/core8-15_T4 ;;
   data)
-    $PY scripts/build_pilot_data.py --out "$DATA" --skip-docs $SKIP_DOCS --n-seq $N_SEQ 2>&1 | tee -a "$LOG/build_data.log" ;;
+    $PY scripts/build_finemath_data.py --out "$DATA" --skip-docs $SKIP_DOCS --n-seq $N_SEQ 2>&1 | tee -a "$LOG/build_data.log" ;;
   smoke)   # 5 steps of arm L (T=$L_T); look at gpu_peak_gb and tok_per_s in the last line, then delete models/core_loop_smoke
     test -f "$DATA" || { echo "run the data stage first"; exit 1; }
     $PY scripts/train_loop.py --student $BASE --out models/core_loop_smoke --mechanism core_loop --T "$L_T" --core-start 8 --core-end 15 \
@@ -125,7 +125,6 @@ case "${1:-}" in
   eval-L40)   # only finemath KL of L's 40M snapshot (small GPU footprint; read the memory note before running it DURING training)
     $PY scripts/eval_kl.py eval --model "models/core_loop_$L_NAME/ckpt_40M" --set finemath=data/heldout_finemath_ids.pt \
         --out-dir "$OUT/stage2/$L_NAME/heldout" 2>&1 | tee -a "$LOG/${L_NAME}_eval40.log" ;;
-  check40) $PY scripts/check_early_stop.py --l-name "$L_NAME" 2>&1 | tee -a "$LOG/check40.log" ;;
   collect) $PY scripts/collect_core_loop.py 2>&1 | tee -a "$LOG/collect.log" ;;   # always L (T=2) vs C1', plus L4 and the seed repeat; ignores L_NAME
-  *) echo "usage: $0 preflight|diagnostics|s1-prep|s1-eval|data|smoke|train-C1|train-L|eval-C1|eval-L40|check40|eval-L|collect"; exit 2 ;;
+  *) echo "usage: $0 preflight|diagnostics|s1-prep|s1-eval|data|smoke|train-C1|train-L|eval-C1|eval-L40|eval-L|collect"; exit 2 ;;
 esac

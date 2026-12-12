@@ -31,7 +31,7 @@ preflight() {
 }
 
 stage_data() {
-  $PY scripts/build_pilot_data.py --out "$DATA" --skip-docs 2_100_000 --n-seq $N_SEQ 2>&1 | tee -a "$LOG/build_data.log"
+  $PY scripts/build_finemath_data.py --out "$DATA" --skip-docs 2_100_000 --n-seq $N_SEQ 2>&1 | tee -a "$LOG/build_data.log"
 }
 
 stage_train() {

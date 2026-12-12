@@ -1,10 +1,10 @@
 #!/usr/bin/env python
-"""Pre-tokenise the pilot's 5M training tokens ONCE (finemath-4plus) so every arm reads the same file.
+"""Pre-tokenise finemath-4plus training tokens ONCE (GSM8K-test 13-gram filtered) so every arm reads the same file.
 
-  python scripts/build_pilot_data.py --out results/loop_lora_pilot/data/train_finemath_5M.pt
+  python scripts/build_finemath_data.py --out data/train_finemath_100M_b.pt --skip-docs 2_200_000 --n-seq 97632
 
 Defaults: docs from --skip-docs 2_000_000 (earlier math pilots consumed finemath docs 1,500,000-1,503,178),
-4864 sequences x 1024 tokens = 4,980,736 tokens = exactly 152 optimizer steps of 32,768 tokens.
+4864 sequences x 1024 tokens (--n-seq; 97632 gives 99,975,168 tokens = 3051 optimizer steps of 32,768 tokens).
 GSM8K contamination: documents sharing a 13-gram (token ids) with any GSM8K *test* question / gold solution are
 dropped before packing; the report (docs read / dropped / n-gram hits, and the post-filter scan = 0) is saved in the
 file's meta and in <out>.contamination.json.
@@ -35,7 +35,7 @@ def main():
     p.add_argument("--skip-docs", type=int_arg, default=2_000_000)
     p.add_argument("--n-seq", type=int, default=4864)
     p.add_argument("--seq-len", type=int, default=1024)
-    p.add_argument("--no-filter", action="store_true", help="skip the GSM8K 13-gram filter (not for the pilot)")
+    p.add_argument("--no-filter", action="store_true", help="skip the GSM8K 13-gram filter (never for training data)")
     a = p.parse_args()
 
     from datasets import load_dataset_builder

@@ -16,7 +16,7 @@ def convert(student, loop_cfg: LoopConfig, dtype=None):
     model = LoopedGraniteForCausalLM(cfg).to(dtype=next(student.parameters()).dtype)
     res = model.load_state_dict(student.state_dict(), strict=False)
     assert not res.unexpected_keys, res.unexpected_keys
-    bad = [k for k in res.missing_keys if ".loop." not in k and k != "lm_head.weight"]
+    bad = [k for k in res.missing_keys if k != "lm_head.weight"]
     assert not bad, f"base weights missing after conversion: {bad[:5]}"
     model.tie_weights()
     # `.to(dtype)` above also rounds floating BUFFERS (RoPE inv_freq) to bf16/fp16, while a stock model loaded with
@@ -24,5 +24,4 @@ def convert(student, loop_cfg: LoopConfig, dtype=None):
     for name, buf in student.named_buffers():
         mod, _, leaf = name.rpartition(".")
         setattr(model.get_submodule(mod), leaf, buf.detach().clone().cpu())
-    model.reset_loop_parameters()
     return model.to(next(student.parameters()).device)

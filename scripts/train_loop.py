@@ -1,22 +1,14 @@
 #!/usr/bin/env python
-"""Continue distilling a dense student with (optionally) a looping mechanism added.
+"""Continue distilling a dense student, optionally with the plain core loop (repeated middle layers) added.
 
 Same data stream, teacher, loss and LR schedule as compress/distill.py (imported, not copied), so
 the unlooped control (--mechanism none = C1) and every looped arm see identical tokens in
 identical order.  Loss = kl_w*KL(teacher||student) + ce_w*CE + hid_w*hidden-MSE.
-
-New parameters get their own optimizer groups (see loops/ for what they are):
-  alpha (gates)   lr --alpha-lr, no wd      gamma (per-iteration norm gain)  lr --gamma-lr, no wd
-  LoRA A/B        lr --lora-lr, no wd       everything else                   lr --lr (wd on matrices only)
-All groups follow the same warmup+cosine shape (scaled by their own peak LR).
+The core loop adds no parameters: one optimizer, base weights only (wd on matrices only).
 
 Examples:
-  # C1 control (no loop), 5M-token pilot
-  python scripts/train_loop.py --student models/distill_1B --mechanism none --tokens 5_000_000 --out models/loop_pilot_c1
-  # gated tied FFN loop, T=4, all layers
-  python scripts/train_loop.py --student models/distill_1B --mechanism gated_loop --T 4 --out models/gated_T4
-  # per-iteration LoRA on 8 middle layers
-  python scripts/train_loop.py --student models/distill_1B --mechanism lora_loop --T 4 --layers middle:8 --lora-rank 16 --out models/lora_T4
+  # C1 control (no loop)
+  python scripts/train_loop.py --student models/math_distill_100M --mechanism none --train-ids <file> --out models/c1
   # plain core loop (no parameters): layers 0-7 once, 8-15 four times in sequence, 16-23 once; snapshots every 20M tokens
   python scripts/train_loop.py --student models/math_distill_100M --mechanism core_loop --T 4 --core-start 8 --core-end 15 \
       --train-ids <file> --tokens 99_975_168 --hidden-weight 0 --micro-batch 1 --accum 32 --save-dtype bfloat16 \
@@ -105,125 +97,42 @@ def answer_ce(logits, ids, mask):
 
 
 def build_model(args, device):
-    """Load the student (dropout off) and wrap it with the chosen mechanism."""
+    """Load the student (dropout off) and, for --mechanism core_loop, wrap it in the looped model."""
     student = AutoModelForCausalLM.from_pretrained(
         args.student, dtype=torch.float32, attn_implementation="sdpa", attention_dropout=0.0)
     if args.mechanism != "none":
-        lc = LoopConfig(mechanism=args.mechanism, scope=args.scope, T=1 if args.mechanism == "widen" else args.T,
-                        layers=_layers(args.layers), lora_rank=args.lora_rank, ghost_eps=args.ghost_eps,
-                        widen_by=args.widen_by, core_start=args.core_start, core_end=args.core_end,
-                        init_seed=args.seed if args.init_seed is None else args.init_seed)
+        lc = LoopConfig(mechanism=args.mechanism, T=args.T, core_start=args.core_start, core_end=args.core_end)
         student = convert(student, lc)
     student.to(device).train()
     student.config.use_cache = False
     return student
 
 
-def _layers(s):
-    return s if (s == "all" or s.startswith("middle:")) else [int(i) for i in s.split(",")]
-
-
 def param_groups(model, args):
-    """base-decay / base-no-decay / alpha (gates alpha, beta) / gamma (per-pass norm gains) / bridge / lora
-    (LoRA A/B and the C3 widened FFN rows). Frozen parameters (stack bridge-norm weight) are left out."""
-    g = {"decay": [], "no_decay": [], "alpha": [], "gamma": [], "bridge": [], "lora": []}
+    """Base weights only (the core loop adds no parameters): matrices with weight decay, the rest without."""
+    g = {"decay": [], "no_decay": []}
     for n, p in model.named_parameters():
-        if not p.requires_grad:
-            continue
-        if ".loop." in n:
-            leaf = n.rsplit(".", 1)[-1]
-            key = ("alpha" if leaf in ("alpha", "beta") else "gamma" if leaf.startswith("gamma")
-                   else "bridge" if ".bridge." in n else "lora")
-            g[key].append(p)
-        else:
+        if p.requires_grad:
             g["decay" if p.ndim >= 2 else "no_decay"].append(p)
-    spec = [("decay", args.lr, args.weight_decay), ("no_decay", args.lr, 0.0),
-            ("alpha", args.alpha_lr, 0.0), ("gamma", args.gamma_lr, 0.0),
-            ("bridge", args.bridge_lr, 0.0), ("lora", args.lora_lr, 0.0)]
+    spec = [("decay", args.lr, args.weight_decay), ("no_decay", args.lr, 0.0)]
     return [{"params": g[k], "lr": lr, "base_lr": lr, "weight_decay": wd, "name": k}
             for k, lr, wd in spec if g[k]]
 
 
-def loop_layers(model):
-    return [(i, l) for i, l in enumerate(model.model.layers) if getattr(l, "looped", False)]
-
-
-def update_ghost(model, eps):
-    """Drop the backward-only surrogate gate once all its gates have left zero (per layer; model-level for stack)."""
-    if not eps:
-        return
-    with torch.no_grad():
-        for _, l in loop_layers(model):
-            if l.ghost_eps > 0 and l.loop.alpha.abs().min().item() > eps:
-                l.ghost_eps = 0.0
-        if getattr(model.model, 'is_stack', False) and model.model.ghost_eps > 0 and model.model.loop.beta.abs().min().item() > eps:
-            model.model.ghost_eps = 0.0
-
-
-def loop_stats(model):
-    """Gate values per pass (mean |alpha| over looped layers, or beta), gamma/LoRA/Bridge magnitudes."""
-    ls = loop_layers(model)
-    out = {}
-    with torch.no_grad():
-        if ls:
-            a = torch.stack([l.loop.alpha.detach().float() for _, l in ls])  # [K, T-1]
-            out.update({"alpha_mean": a.mean(0).tolist(), "alpha_absmean": a.abs().mean(0).tolist(),
-                        "alpha_min": a.min().item(), "alpha_max": a.max().item(),
-                        "ghost_active_layers": sum(l.ghost_eps > 0 for _, l in ls)})
-            if ls[0][1].loop.gamma is not None:
-                out["gamma_dev"] = torch.stack([(l.loop.gamma.float() - 1).abs().mean() for _, l in ls]).mean().item()
-        if getattr(model.model, 'is_stack', False):
-            sl = model.model.loop
-            W = sl.bridge.weight.float()
-            out["beta"] = sl.beta.detach().float().tolist()
-            out["alpha_absmean"] = sl.beta.detach().abs().float().tolist()  # unified "gate" key for plots
-            out["bridge_dev"] = ((W - torch.eye(W.shape[0], device=W.device)).norm() / W.shape[0] ** 0.5).item()
-            out["ghost_active_layers"] = int(model.model.ghost_eps > 0)
-        lora_layers = [l for l in model.model.layers if getattr(l, "loop", None) is not None
-                       and getattr(l.loop, "rank", 0) > 0]
-        if lora_layers:
-            out["lora_B_norm"] = torch.stack(
-                [torch.cat([getattr(l.loop, f"B_{p}").float().flatten() for p in ("gate", "up", "down")]).norm()
-                 for l in lora_layers]).mean().item()
-    return out
-
-
 def set_recording(model, on):
-    """Turn per-pass norm recording on (fresh dicts) / off on every module that supports it."""
-    for m in [model.model] + list(model.model.layers):
-        if hasattr(m, "rec"):
-            m.rec = {} if on else None
+    """Turn per-pass residual-norm recording on (fresh dict) / off on the looped model."""
+    if hasattr(model.model, "rec"):
+        model.model.rec = {} if on else None
 
 
 def pass_norm_stats(model):
-    """||h_t||/||h_1|| and LoRA-out/base-out norm ratio per pass t>=2 from the recorded forward."""
+    """||h_t||/||h_1|| and the relative update per pass from the recorded forward of the core loop."""
     out = {}
-    if getattr(model.model, 'is_core', False):
-        hn = (model.model.rec or {}).get("core_h", {})
-        if 1 in hn:
-            out["h_ratio"] = [hn[t] / hn[1] for t in sorted(hn) if t >= 2]          # ||h_t||/||h_1|| (abort rule)
-            out["core_h"] = {str(t): v for t, v in hn.items()}
-            out["core_update"] = {str(t): v for t, v in model.model.rec.get("core_update", {}).items()}
-        return out
-    if getattr(model.model, 'is_stack', False):
-        hn = model.model.rec.get("h_norm", {})
-        ratios = {t: v / hn[1] for t, v in hn.items() if t >= 2}
-    else:
-        per = {}
-        for l in model.model.layers:
-            hn = (l.rec or {}).get("h_norm", {})
-            for t, v in hn.items():
-                if t >= 2 and 1 in hn:
-                    per.setdefault(t, []).append(v / hn[1])
-        ratios = {t: sum(v) / len(v) for t, v in per.items()}
-    if ratios:
-        out["h_ratio"] = [ratios[t] for t in sorted(ratios)]  # index 0 = pass 2
-    lr = {}
-    for l in model.model.layers:
-        for t, g, u, d in (l.rec or {}).get("lora_ratio", []):
-            lr.setdefault(t, []).append((g + u + d) / 3)
-    if lr:
-        out["lora_ratio"] = [sum(lr[t]) / len(lr[t]) for t in sorted(lr)]
+    hn = (model.model.rec or {}).get("core_h", {})
+    if 1 in hn:
+        out["h_ratio"] = [hn[t] / hn[1] for t in sorted(hn) if t >= 2]          # ||h_t||/||h_1|| (abort rule)
+        out["core_h"] = {str(t): v for t, v in hn.items()}
+        out["core_update"] = {str(t): v for t, v in model.model.rec.get("core_update", {}).items()}
     return out
 
 
@@ -238,18 +147,13 @@ def main():
     p.add_argument("--student", default="models/distill_1B")
     p.add_argument("--out", required=True)
     # mechanism
-    p.add_argument("--mechanism", default="none", choices=["none", "gated_loop", "lora_loop", "widen", "core_loop"],
-                   help="none = C1; widen = C3 (param-matched untied FFN widening, --widen-by); core_loop = plain "
-                        "repetition of layers [--core-start, --core-end] --T times (no new parameters)")
+    p.add_argument("--mechanism", default="none", choices=["none", "core_loop"],
+                   help="none = C1 (no loop); core_loop = plain repetition of layers [--core-start, --core-end] "
+                        "--T times (no new parameters)")
     p.add_argument("--core-start", type=int, default=8, help="core_loop: first repeated layer (inclusive)")
     p.add_argument("--core-end", type=int, default=15, help="core_loop: last repeated layer (inclusive)")
-    p.add_argument("--scope", default="layer_ffn", choices=["layer_ffn", "layer_block", "stack"])
-    p.add_argument("--widen-by", type=int, default=0, help="C3: extra FFN hidden units per layer")
     p.add_argument("--T", type=int, default=None,
-                   help="total iterations (1 = student). Default 2; 4 for core_loop")
-    p.add_argument("--layers", default="all", help="all | middle:K | comma-separated layer indices")
-    p.add_argument("--lora-rank", type=int, default=16)
-    p.add_argument("--ghost-eps", type=float, default=1e-2, help="backward-only surrogate gate; 0 disables")
+                   help="core_loop: passes over the core block (1 = student). Default 4")
     # data (identical across arms: same skip-docs, deterministic stream, no shuffle)
     p.add_argument("--dataset", default="HuggingFaceFW/fineweb-edu")
     p.add_argument("--dataset-config", default="sample-10BT")
@@ -259,7 +163,7 @@ def main():
                    help="past the docs used by the 200M/1B distill runs (<=~1.1M); held-out eval uses >=5M")
     p.add_argument("--seq-len", type=int, default=1024)
     p.add_argument("--train-ids", default=None,
-                   help="pre-tokenised token file ({'ids': [N, seq_len]}, scripts/build_pilot_data.py); overrides the "
+                   help="pre-tokenised token file ({'ids': [N, seq_len]}, scripts/build_finemath_data.py); overrides the "
                         "streaming dataset. --seed != 0 reads the SAME sequences in a seeded permutation.")
     p.add_argument("--mixed-ids", default=None,
                    help="mixed distillation + supervised-task file (scripts/build_depth_data.py train); needs "
@@ -273,10 +177,6 @@ def main():
     p.add_argument("--micro-batch", type=int, default=2)
     p.add_argument("--accum", type=int, default=16)
     p.add_argument("--lr", type=float, default=3e-5, help="base-weight LR (same as Stage-1 distill)")
-    p.add_argument("--alpha-lr", type=float, default=1e-2)
-    p.add_argument("--gamma-lr", type=float, default=1e-3)
-    p.add_argument("--lora-lr", type=float, default=3e-4, help="LoRA A/B and C3 widened rows")
-    p.add_argument("--bridge-lr", type=float, default=3e-4, help="stack Bridge matrix")
     p.add_argument("--abort-norm-ratio", type=float, default=3.0, help="abort if ||h_t||/||h_1|| exceeds this")
     p.add_argument("--abort-loss-factor", type=float, default=1.5, help="abort if loss > factor * step-1 loss")
     p.add_argument("--min-lr-frac", type=float, default=0.1)
@@ -301,12 +201,9 @@ def main():
     p.add_argument("--dtype", default="bfloat16", help="autocast dtype")
     p.add_argument("--save-dtype", default="float32")
     p.add_argument("--seed", type=int, default=0)
-    p.add_argument("--init-seed", type=int, default=None,
-                   help="seed for the NEW parameters only (LoRA A, C3 rows); default = --seed. Lets a run vary the init "
-                        "while keeping data order fixed.")
     args = p.parse_args()
     if args.T is None:
-        args.T = 4 if args.mechanism == "core_loop" else 2
+        args.T = 4
     if args.mechanism == "core_loop" and args.hidden_weight > 0:
         p.error("core_loop does not return hidden states: use --hidden-weight 0")
     if args.mixed_ids and (args.train_ids or args.micro_batch != 1 or args.hidden_weight > 0):
@@ -358,7 +255,6 @@ def main():
         opt.load_state_dict(st["opt"])
         step, docs_consumed = st["step"], st["docs_consumed"]
         print(f"resumed from step {step} (docs consumed {docs_consumed})")
-    update_ghost(student, args.ghost_eps)
 
     if args.mixed_ids:
         stream = MixedStream(args.mixed_ids, args.seq_len, args.seed, docs_consumed)
@@ -373,8 +269,7 @@ def main():
                               args.text_field, args.seq_len, docs_consumed)
 
     n_params = sum(q.numel() for q in student.parameters())
-    n_new = sum(q.numel() for n, q in student.named_parameters() if ".loop." in n)
-    print(f"student {n_params/1e6:.1f}M params ({n_new/1e6:.3f}M new loop params) | mechanism {args.mechanism} "
+    print(f"student {n_params/1e6:.1f}M params | mechanism {args.mechanism} "
           f"T={args.T if args.mechanism != 'none' else 1} | {toks_per_step:,} tok/step x {total_steps} steps = "
           f"{total_steps*toks_per_step/1e6:.1f}M tokens | groups {[g['name'] for g in groups]}", flush=True)
 
@@ -400,7 +295,7 @@ def main():
         if T_choices:
             student.model.T_override = T_for_step(args.seed, step, T_choices)
         for mb in range(args.accum):
-            if will_log and mb == args.accum - 1 and args.mechanism not in ("none", "widen"):
+            if will_log and mb == args.accum - 1 and args.mechanism != "none":
                 set_recording(student, True)  # per-pass norms from the last micro-batch of a logging step
             is_task = False
             if args.mixed_ids:
@@ -441,7 +336,6 @@ def main():
         opt.step()
         opt.zero_grad(set_to_none=True)
         step += 1
-        update_ghost(student, args.ghost_eps)
         if loss0 is None:
             loss0 = meter["loss"]  # step-1 loss (identity start) = reference for the divergence abort
 
@@ -451,7 +345,7 @@ def main():
                    "gnorm_groups": gn_groups, **{k: v / n for k, v in meter.items()},
                    "tok_per_s": n * toks_per_step / (time.time() - t0), "docs": stream.docs_consumed,
                    "gpu_peak_gb": round(torch.cuda.max_memory_allocated() / 2**30, 2) if device == "cuda" else None,
-                   **loop_stats(student)}
+                   }
             if args.mixed_ids:  # kl / ce above are per micro-batch of the whole step; rescale to the finemath ones
                 n_mb = n * args.accum
                 share = (n_mb - task["n"]) / n_mb
@@ -460,7 +354,7 @@ def main():
                 task = {"ce": 0.0, "n": 0}
             if T_choices:
                 rec["T"] = student.model.T_override
-            if getattr(student.model, 'rec', None) is not None or any(getattr(l, 'rec', None) is not None for l in student.model.layers):
+            if getattr(student.model, 'rec', None) is not None:
                 rec.update(pass_norm_stats(student))
                 set_recording(student, False)
             med = sorted(recent)[len(recent) // 2] if recent else None
@@ -479,7 +373,7 @@ def main():
                     aborted = bad
             meter = {k: 0.0 for k in meter}
             t0 = time.time()
-            extra = f" alpha|{rec['alpha_absmean'][0]:.3f}" if "alpha_absmean" in rec else ""
+            extra = ""
             if rec.get("task_ce") is not None:
                 extra += f" task_ce {rec['task_ce']:.4f}"
             print(f"step {step}/{total_steps} loss {rec['loss']:.4f} kl {rec['kl']:.4f} ce {rec['ce']:.4f} "

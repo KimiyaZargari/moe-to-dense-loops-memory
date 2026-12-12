@@ -50,21 +50,11 @@ def verify_looped(model, ckpt_dir, ids, atol=0.1):
     """Raise AssertionError if `model` is not the looped checkpoint; returns a dict of diagnostics."""
     assert isinstance(model, LoopedGraniteForCausalLM), f"evaluated model is {type(model).__name__}, not looped"
     device = next(model.parameters()).device
-    core = model.config.loop_cfg.mechanism == "core_loop"
-    if core:  # plain repetition of layers [core_start, core_end]: no parameters, so no per-layer loop modules
-        a, b = model.config.loop_cfg.core_range(model.config.num_hidden_layers)
-        n_looped = (b - a + 1) if model.config.loop_cfg.T > 1 else 0
-        assert not model.loop_parameters(), "core_loop must not add parameters"
-        assert model.model.is_core == (model.config.loop_cfg.T > 1)
-    elif model.config.loop_cfg.mechanism == "widen":
-        n_looped = sum(getattr(l, "widen", False) for l in model.model.layers)
-        assert n_looped == len(model.model.layers)
-    elif model.model.is_stack:  # whole-stack loop: Bridge/beta live on the model
-        n_looped = len(model.model.layers)
-        assert hasattr(model.model, "loop") and model.model.loop.beta.numel() == model.config.loop_cfg.T - 1
-    else:
-        n_looped = sum(getattr(l, "looped", False) for l in model.model.layers)
-        assert n_looped > 0 and all(hasattr(l, "loop") for l in model.model.layers if l.looped)
+    core = True  # the only mechanism (loops/config.py)
+    a, b = model.config.loop_cfg.core_range(model.config.num_hidden_layers)
+    n_looped = (b - a + 1) if model.config.loop_cfg.T > 1 else 0
+    assert not model.loop_parameters(), "core_loop must not add parameters"
+    assert model.model.is_core == (model.config.loop_cfg.T > 1)
     ref = _training_side(ckpt_dir, device)
     ids = ids.to(device)
     out = model.eval()(input_ids=ids).logits.float()
