@@ -1,0 +1,9 @@
+batch_size: 16
+dtype: bfloat16
+limit: null
+model: models/core_loop_C1
+name: core_C1_s0
+num_fewshot: 5
+out_dir: results/heal_loop_eval/runs
+seed: 0
+task: arc_challenge

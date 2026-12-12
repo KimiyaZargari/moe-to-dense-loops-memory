@@ -1,0 +1,9 @@
+batch_size: 16
+dtype: bfloat16
+limit: null
+model: models/core_loop_L
+name: core_L_T2
+num_fewshot: 5
+out_dir: results/heal_loop_eval/runs
+seed: 0
+task: babi_qa2

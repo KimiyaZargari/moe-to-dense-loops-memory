@@ -1,0 +1,9 @@
+batch_size: 16
+dtype: bfloat16
+limit: null
+model: models/core_loop_L4
+name: core_L4_T4
+num_fewshot: 5
+out_dir: results/heal_loop_eval/runs
+seed: 0
+task: piqa
