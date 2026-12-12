@@ -1,0 +1,1000 @@
+{"doc_id": 0, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 1, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 2, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 3, "gold": "bathroom", "prediction": "garden", "correct": 0.0}
+{"doc_id": 4, "gold": "bathroom", "prediction": "garden", "correct": 0.0}
+{"doc_id": 5, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 6, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 7, "gold": "kitchen", "prediction": "the kitchen", "correct": 0.0}
+{"doc_id": 8, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 9, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 10, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 11, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 12, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 13, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 14, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 15, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 16, "gold": "kitchen", "prediction": "garden", "correct": 0.0}
+{"doc_id": 17, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 18, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 19, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 20, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 21, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 22, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 23, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 24, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 25, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 26, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 27, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 28, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 29, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 30, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 31, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 32, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 33, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 34, "gold": "bedroom", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 35, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 36, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 37, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 38, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 39, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 40, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 41, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 42, "gold": "garden", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 43, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 44, "gold": "bathroom", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 45, "gold": "bedroom", "prediction": "garden", "correct": 0.0}
+{"doc_id": 46, "gold": "bedroom", "prediction": "garden", "correct": 0.0}
+{"doc_id": 47, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 48, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 49, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 50, "gold": "kitchen", "prediction": "garden", "correct": 0.0}
+{"doc_id": 51, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 52, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 53, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 54, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 55, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 56, "gold": "kitchen", "prediction": "garden", "correct": 0.0}
+{"doc_id": 57, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 58, "gold": "office", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 59, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 60, "gold": "hallway", "prediction": "bedroom", "correct": 0.0}
+{"doc_id": 61, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 62, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 63, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 64, "gold": "garden", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 65, "gold": "bathroom", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 66, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 67, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 68, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 69, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 70, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 71, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 72, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 73, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 74, "gold": "garden", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 75, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 76, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 77, "gold": "garden", "prediction": "garden", "correct": 1.0}
+{"doc_id": 78, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 79, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 80, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 81, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 82, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 83, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 84, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 85, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 86, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 87, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 88, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 89, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 90, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 91, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 92, "gold": "garden", "prediction": "garden", "correct": 1.0}
+{"doc_id": 93, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 94, "gold": "kitchen", "prediction": "kitchen", "correct": 1.0}
+{"doc_id": 95, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 96, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 97, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 98, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 99, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 100, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 101, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 102, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 103, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 104, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 105, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 106, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 107, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 108, "gold": "hallway", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 109, "gold": "hallway", "prediction": "the kitchen", "correct": 0.0}
+{"doc_id": 110, "gold": "garden", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 111, "gold": "garden", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 112, "gold": "hallway", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 113, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 114, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 115, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 116, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 117, "gold": "hallway", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 118, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 119, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 120, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 121, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 122, "gold": "garden", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 123, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 124, "gold": "office", "prediction": "the garden", "correct": 0.0}
+{"doc_id": 125, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 126, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 127, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 128, "gold": "office", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 129, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 130, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 131, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 132, "gold": "bathroom", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 133, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 134, "gold": "bathroom", "prediction": "garden", "correct": 0.0}
+{"doc_id": 135, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 136, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 137, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 138, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 139, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 140, "gold": "kitchen", "prediction": "garden", "correct": 0.0}
+{"doc_id": 141, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 142, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 143, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 144, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 145, "gold": "office", "prediction": "the garden", "correct": 0.0}
+{"doc_id": 146, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 147, "gold": "garden", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 148, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 149, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 150, "gold": "kitchen", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 151, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 152, "gold": "garden", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 153, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 154, "gold": "bathroom", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 155, "gold": "bathroom", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 156, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 157, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 158, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 159, "gold": "garden", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 160, "gold": "office", "prediction": "the kitchen", "correct": 0.0}
+{"doc_id": 161, "gold": "office", "prediction": "the kitchen", "correct": 0.0}
+{"doc_id": 162, "gold": "office", "prediction": "office", "correct": 1.0}
+{"doc_id": 163, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 164, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 165, "gold": "kitchen", "prediction": "kitchen", "correct": 1.0}
+{"doc_id": 166, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 167, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 168, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 169, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 170, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 171, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 172, "gold": "bathroom", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 173, "gold": "bathroom", "prediction": "garden", "correct": 0.0}
+{"doc_id": 174, "gold": "bathroom", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 175, "gold": "office", "prediction": "garden", "correct": 0.0}
+{"doc_id": 176, "gold": "bedroom", "prediction": "garden", "correct": 0.0}
+{"doc_id": 177, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 178, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 179, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 180, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 181, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 182, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 183, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 184, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 185, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 186, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 187, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 188, "gold": "garden", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 189, "gold": "garden", "prediction": "the kitchen", "correct": 0.0}
+{"doc_id": 190, "gold": "kitchen", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 191, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 192, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 193, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 194, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 195, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 196, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 197, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 198, "gold": "bathroom", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 199, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 200, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 201, "gold": "bedroom", "prediction": "garden", "correct": 0.0}
+{"doc_id": 202, "gold": "bedroom", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 203, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 204, "gold": "bathroom", "prediction": "the kitchen", "correct": 0.0}
+{"doc_id": 205, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 206, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 207, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 208, "gold": "kitchen", "prediction": "kitchen", "correct": 1.0}
+{"doc_id": 209, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 210, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 211, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 212, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 213, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 214, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 215, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 216, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 217, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 218, "gold": "hallway", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 219, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 220, "gold": "bedroom", "prediction": "garden", "correct": 0.0}
+{"doc_id": 221, "gold": "bedroom", "prediction": "garden", "correct": 0.0}
+{"doc_id": 222, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 223, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 224, "gold": "bedroom", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 225, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 226, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 227, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 228, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 229, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 230, "gold": "kitchen", "prediction": "kitchen", "correct": 1.0}
+{"doc_id": 231, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 232, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 233, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 234, "gold": "kitchen", "prediction": "the kitchen", "correct": 0.0}
+{"doc_id": 235, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 236, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 237, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 238, "gold": "bedroom", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 239, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 240, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 241, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 242, "gold": "bathroom", "prediction": "garden", "correct": 0.0}
+{"doc_id": 243, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 244, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 245, "gold": "bedroom", "prediction": "office", "correct": 0.0}
+{"doc_id": 246, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 247, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 248, "gold": "kitchen", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 249, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 250, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 251, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 252, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 253, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 254, "gold": "garden", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 255, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 256, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 257, "gold": "bathroom", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 258, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 259, "gold": "bathroom", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 260, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 261, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 262, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 263, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 264, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 265, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 266, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 267, "gold": "bathroom", "prediction": "garden", "correct": 0.0}
+{"doc_id": 268, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 269, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 270, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 271, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 272, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 273, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 274, "gold": "bathroom", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 275, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 276, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 277, "gold": "bedroom", "prediction": "the kitchen", "correct": 0.0}
+{"doc_id": 278, "gold": "bathroom", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 279, "gold": "office", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 280, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 281, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 282, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 283, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 284, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 285, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 286, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 287, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 288, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 289, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 290, "gold": "garden", "prediction": "garden", "correct": 1.0}
+{"doc_id": 291, "gold": "garden", "prediction": "garden", "correct": 1.0}
+{"doc_id": 292, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 293, "gold": "hallway", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 294, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 295, "gold": "bedroom", "prediction": "the garden", "correct": 0.0}
+{"doc_id": 296, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 297, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 298, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 299, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 300, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 301, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 302, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 303, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 304, "gold": "bedroom", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 305, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 306, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 307, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 308, "gold": "bathroom", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 309, "gold": "garden", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 310, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 311, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 312, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 313, "gold": "hallway", "prediction": "garden", "correct": 0.0}
+{"doc_id": 314, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 315, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 316, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 317, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 318, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 319, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 320, "gold": "garden", "prediction": "the kitchen", "correct": 0.0}
+{"doc_id": 321, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 322, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 323, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 324, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 325, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 326, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 327, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 328, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 329, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 330, "gold": "garden", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 331, "gold": "garden", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 332, "gold": "garden", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 333, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 334, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 335, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 336, "gold": "office", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 337, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 338, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 339, "gold": "hallway", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 340, "gold": "bathroom", "prediction": "garden", "correct": 0.0}
+{"doc_id": 341, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 342, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 343, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 344, "gold": "kitchen", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 345, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 346, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 347, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 348, "gold": "bedroom", "prediction": "garden", "correct": 0.0}
+{"doc_id": 349, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 350, "gold": "garden", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 351, "gold": "bathroom", "prediction": "the garden", "correct": 0.0}
+{"doc_id": 352, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 353, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 354, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 355, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 356, "gold": "kitchen", "prediction": "garden", "correct": 0.0}
+{"doc_id": 357, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 358, "gold": "hallway", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 359, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 360, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 361, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 362, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 363, "gold": "office", "prediction": "the garden", "correct": 0.0}
+{"doc_id": 364, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 365, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 366, "gold": "hallway", "prediction": "bedroom", "correct": 0.0}
+{"doc_id": 367, "gold": "kitchen", "prediction": "garden", "correct": 0.0}
+{"doc_id": 368, "gold": "kitchen", "prediction": "garden", "correct": 0.0}
+{"doc_id": 369, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 370, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 371, "gold": "hallway", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 372, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 373, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 374, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 375, "gold": "office", "prediction": "garden", "correct": 0.0}
+{"doc_id": 376, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 377, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 378, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 379, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 380, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 381, "gold": "bathroom", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 382, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 383, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 384, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 385, "gold": "office", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 386, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 387, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 388, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 389, "gold": "office", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 390, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 391, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 392, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 393, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 394, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 395, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 396, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 397, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 398, "gold": "bathroom", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 399, "gold": "office", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 400, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 401, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 402, "gold": "hallway", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 403, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 404, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 405, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 406, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 407, "gold": "bedroom", "prediction": "garden", "correct": 0.0}
+{"doc_id": 408, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 409, "gold": "kitchen", "prediction": "the kitchen", "correct": 0.0}
+{"doc_id": 410, "gold": "hallway", "prediction": "garden", "correct": 0.0}
+{"doc_id": 411, "gold": "kitchen", "prediction": "kitchen", "correct": 1.0}
+{"doc_id": 412, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 413, "gold": "kitchen", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 414, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 415, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 416, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 417, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 418, "gold": "garden", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 419, "gold": "hallway", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 420, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 421, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 422, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 423, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 424, "gold": "garden", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 425, "gold": "garden", "prediction": "garden", "correct": 1.0}
+{"doc_id": 426, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 427, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 428, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 429, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 430, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 431, "gold": "kitchen", "prediction": "garden", "correct": 0.0}
+{"doc_id": 432, "gold": "office", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 433, "gold": "bathroom", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 434, "gold": "kitchen", "prediction": "the kitchen", "correct": 0.0}
+{"doc_id": 435, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 436, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 437, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 438, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 439, "gold": "hallway", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 440, "gold": "garden", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 441, "gold": "garden", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 442, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 443, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 444, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 445, "gold": "bedroom", "prediction": "garden", "correct": 0.0}
+{"doc_id": 446, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 447, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 448, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 449, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 450, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 451, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 452, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 453, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 454, "gold": "hallway", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 455, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 456, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 457, "gold": "garden", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 458, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 459, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 460, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 461, "gold": "office", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 462, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 463, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 464, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 465, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 466, "gold": "hallway", "prediction": "the bedroom", "correct": 0.0}
+{"doc_id": 467, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 468, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 469, "gold": "kitchen", "prediction": "kitchen", "correct": 1.0}
+{"doc_id": 470, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 471, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 472, "gold": "garden", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 473, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 474, "gold": "kitchen", "prediction": "garden", "correct": 0.0}
+{"doc_id": 475, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 476, "gold": "office", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 477, "gold": "garden", "prediction": "the kitchen", "correct": 0.0}
+{"doc_id": 478, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 479, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 480, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 481, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 482, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 483, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 484, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 485, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 486, "gold": "garden", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 487, "gold": "garden", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 488, "gold": "garden", "prediction": "garden", "correct": 1.0}
+{"doc_id": 489, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 490, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 491, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 492, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 493, "gold": "office", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 494, "gold": "office", "prediction": "the kitchen", "correct": 0.0}
+{"doc_id": 495, "gold": "garden", "prediction": "garden", "correct": 1.0}
+{"doc_id": 496, "gold": "garden", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 497, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 498, "gold": "bathroom", "prediction": "office", "correct": 0.0}
+{"doc_id": 499, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 500, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 501, "gold": "bathroom", "prediction": "garden", "correct": 0.0}
+{"doc_id": 502, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 503, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 504, "gold": "garden", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 505, "gold": "garden", "prediction": "garden", "correct": 1.0}
+{"doc_id": 506, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 507, "gold": "garden", "prediction": "office", "correct": 0.0}
+{"doc_id": 508, "gold": "garden", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 509, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 510, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 511, "gold": "garden", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 512, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 513, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 514, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 515, "gold": "bathroom", "prediction": "office", "correct": 0.0}
+{"doc_id": 516, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 517, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 518, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 519, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 520, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 521, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 522, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 523, "gold": "garden", "prediction": "office", "correct": 0.0}
+{"doc_id": 524, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 525, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 526, "gold": "garden", "prediction": "garden", "correct": 1.0}
+{"doc_id": 527, "gold": "garden", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 528, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 529, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 530, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 531, "gold": "garden", "prediction": "garden", "correct": 1.0}
+{"doc_id": 532, "gold": "garden", "prediction": "garden", "correct": 1.0}
+{"doc_id": 533, "gold": "garden", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 534, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 535, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 536, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 537, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 538, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 539, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 540, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 541, "gold": "kitchen", "prediction": "garden", "correct": 0.0}
+{"doc_id": 542, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 543, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 544, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 545, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 546, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 547, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 548, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 549, "gold": "bedroom", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 550, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 551, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 552, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 553, "gold": "office", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 554, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 555, "gold": "office", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 556, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 557, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 558, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 559, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 560, "gold": "garden", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 561, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 562, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 563, "gold": "garden", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 564, "gold": "garden", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 565, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 566, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 567, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 568, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 569, "gold": "bathroom", "prediction": "the kitchen", "correct": 0.0}
+{"doc_id": 570, "gold": "garden", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 571, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 572, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 573, "gold": "hallway", "prediction": "garden", "correct": 0.0}
+{"doc_id": 574, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 575, "gold": "hallway", "prediction": "garden", "correct": 0.0}
+{"doc_id": 576, "gold": "hallway", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 577, "gold": "kitchen", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 578, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 579, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 580, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 581, "gold": "garden", "prediction": "garden", "correct": 1.0}
+{"doc_id": 582, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 583, "gold": "garden", "prediction": "garden", "correct": 1.0}
+{"doc_id": 584, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 585, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 586, "gold": "bathroom", "prediction": "garden", "correct": 0.0}
+{"doc_id": 587, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 588, "gold": "bathroom", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 589, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 590, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 591, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 592, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 593, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 594, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 595, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 596, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 597, "gold": "bathroom", "prediction": "office", "correct": 0.0}
+{"doc_id": 598, "gold": "bathroom", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 599, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 600, "gold": "bathroom", "prediction": "garden", "correct": 0.0}
+{"doc_id": 601, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 602, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 603, "gold": "bedroom", "prediction": "the kitchen", "correct": 0.0}
+{"doc_id": 604, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 605, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 606, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 607, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 608, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 609, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 610, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 611, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 612, "gold": "hallway", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 613, "gold": "hallway", "prediction": "the kitchen", "correct": 0.0}
+{"doc_id": 614, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 615, "gold": "kitchen", "prediction": "garden", "correct": 0.0}
+{"doc_id": 616, "gold": "garden", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 617, "gold": "office", "prediction": "the kitchen", "correct": 0.0}
+{"doc_id": 618, "gold": "hallway", "prediction": "garden", "correct": 0.0}
+{"doc_id": 619, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 620, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 621, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 622, "gold": "bathroom", "prediction": "garden", "correct": 0.0}
+{"doc_id": 623, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 624, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 625, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 626, "gold": "garden", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 627, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 628, "gold": "office", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 629, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 630, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 631, "gold": "bathroom", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 632, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 633, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 634, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 635, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 636, "gold": "bedroom", "prediction": "office", "correct": 0.0}
+{"doc_id": 637, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 638, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 639, "gold": "kitchen", "prediction": "the kitchen", "correct": 0.0}
+{"doc_id": 640, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 641, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 642, "gold": "kitchen", "prediction": "kitchen", "correct": 1.0}
+{"doc_id": 643, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 644, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 645, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 646, "gold": "kitchen", "prediction": "kitchen", "correct": 1.0}
+{"doc_id": 647, "gold": "office", "prediction": "garden", "correct": 0.0}
+{"doc_id": 648, "gold": "kitchen", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 649, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 650, "gold": "hallway", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 651, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 652, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 653, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 654, "gold": "office", "prediction": "garden", "correct": 0.0}
+{"doc_id": 655, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 656, "gold": "bedroom", "prediction": "office", "correct": 0.0}
+{"doc_id": 657, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 658, "gold": "kitchen", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 659, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 660, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 661, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 662, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 663, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 664, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 665, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 666, "gold": "bedroom", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 667, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 668, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 669, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 670, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 671, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 672, "gold": "kitchen", "prediction": "kitchen", "correct": 1.0}
+{"doc_id": 673, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 674, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 675, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 676, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 677, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 678, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 679, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 680, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 681, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 682, "gold": "kitchen", "prediction": "kitchen", "correct": 1.0}
+{"doc_id": 683, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 684, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 685, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 686, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 687, "gold": "office", "prediction": "garden", "correct": 0.0}
+{"doc_id": 688, "gold": "kitchen", "prediction": "garden", "correct": 0.0}
+{"doc_id": 689, "gold": "office", "prediction": "garden", "correct": 0.0}
+{"doc_id": 690, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 691, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 692, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 693, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 694, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 695, "gold": "bedroom", "prediction": "the bedroom", "correct": 0.0}
+{"doc_id": 696, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 697, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 698, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 699, "gold": "bedroom", "prediction": "garden", "correct": 0.0}
+{"doc_id": 700, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 701, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 702, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 703, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 704, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 705, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 706, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 707, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 708, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 709, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 710, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 711, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 712, "gold": "hallway", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 713, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 714, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 715, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 716, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 717, "gold": "bathroom", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 718, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 719, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 720, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 721, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 722, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 723, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 724, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 725, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 726, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 727, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 728, "gold": "bathroom", "prediction": "office", "correct": 0.0}
+{"doc_id": 729, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 730, "gold": "kitchen", "prediction": "kitchen", "correct": 1.0}
+{"doc_id": 731, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 732, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 733, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 734, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 735, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 736, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 737, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 738, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 739, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 740, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 741, "gold": "office", "prediction": "office", "correct": 1.0}
+{"doc_id": 742, "gold": "office", "prediction": "garden", "correct": 0.0}
+{"doc_id": 743, "gold": "office", "prediction": "garden", "correct": 0.0}
+{"doc_id": 744, "gold": "office", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 745, "gold": "garden", "prediction": "office", "correct": 0.0}
+{"doc_id": 746, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 747, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 748, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 749, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 750, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 751, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 752, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 753, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 754, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 755, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 756, "gold": "kitchen", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 757, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 758, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 759, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 760, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 761, "gold": "garden", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 762, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 763, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 764, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 765, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 766, "gold": "hallway", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 767, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 768, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 769, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 770, "gold": "garden", "prediction": "garden", "correct": 1.0}
+{"doc_id": 771, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 772, "gold": "garden", "prediction": "office", "correct": 0.0}
+{"doc_id": 773, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 774, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 775, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 776, "gold": "kitchen", "prediction": "kitchen", "correct": 1.0}
+{"doc_id": 777, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 778, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 779, "gold": "kitchen", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 780, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 781, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 782, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 783, "gold": "hallway", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 784, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 785, "gold": "garden", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 786, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 787, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 788, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 789, "gold": "bathroom", "prediction": "garden", "correct": 0.0}
+{"doc_id": 790, "gold": "kitchen", "prediction": "kitchen", "correct": 1.0}
+{"doc_id": 791, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 792, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 793, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 794, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 795, "gold": "kitchen", "prediction": "kitchen", "correct": 1.0}
+{"doc_id": 796, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 797, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 798, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 799, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 800, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 801, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 802, "gold": "bathroom", "prediction": "garden", "correct": 0.0}
+{"doc_id": 803, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 804, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 805, "gold": "garden", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 806, "gold": "garden", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 807, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 808, "gold": "bedroom", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 809, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 810, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 811, "gold": "office", "prediction": "garden", "correct": 0.0}
+{"doc_id": 812, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 813, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 814, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 815, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 816, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 817, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 818, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 819, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 820, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 821, "gold": "hallway", "prediction": "garden", "correct": 0.0}
+{"doc_id": 822, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 823, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 824, "gold": "hallway", "prediction": "the kitchen", "correct": 0.0}
+{"doc_id": 825, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 826, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 827, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 828, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 829, "gold": "bathroom", "prediction": "the kitchen", "correct": 0.0}
+{"doc_id": 830, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 831, "gold": "hallway", "prediction": "the kitchen", "correct": 0.0}
+{"doc_id": 832, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 833, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 834, "gold": "bedroom", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 835, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 836, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 837, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 838, "gold": "hallway", "prediction": "garden", "correct": 0.0}
+{"doc_id": 839, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 840, "gold": "garden", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 841, "gold": "garden", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 842, "gold": "garden", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 843, "gold": "bedroom", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 844, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 845, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 846, "gold": "bedroom", "prediction": "the kitchen", "correct": 0.0}
+{"doc_id": 847, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 848, "gold": "kitchen", "prediction": "the garden", "correct": 0.0}
+{"doc_id": 849, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 850, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 851, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 852, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 853, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 854, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 855, "gold": "garden", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 856, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 857, "gold": "bedroom", "prediction": "the kitchen", "correct": 0.0}
+{"doc_id": 858, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 859, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 860, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 861, "gold": "hallway", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 862, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 863, "gold": "kitchen", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 864, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 865, "gold": "bedroom", "prediction": "garden", "correct": 0.0}
+{"doc_id": 866, "gold": "garden", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 867, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 868, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 869, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 870, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 871, "gold": "hallway", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 872, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 873, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 874, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 875, "gold": "hallway", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 876, "gold": "office", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 877, "gold": "bedroom", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 878, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 879, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 880, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 881, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 882, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 883, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 884, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 885, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 886, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 887, "gold": "garden", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 888, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 889, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 890, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 891, "gold": "bathroom", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 892, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 893, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 894, "gold": "bedroom", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 895, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 896, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 897, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 898, "gold": "garden", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 899, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 900, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 901, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 902, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 903, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 904, "gold": "garden", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 905, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 906, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 907, "gold": "office", "prediction": "garden", "correct": 0.0}
+{"doc_id": 908, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 909, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 910, "gold": "hallway", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 911, "gold": "hallway", "prediction": "the kitchen", "correct": 0.0}
+{"doc_id": 912, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 913, "gold": "kitchen", "prediction": "garden", "correct": 0.0}
+{"doc_id": 914, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 915, "gold": "bathroom", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 916, "gold": "bedroom", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 917, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 918, "gold": "bathroom", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 919, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 920, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 921, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 922, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 923, "gold": "hallway", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 924, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 925, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 926, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 927, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 928, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 929, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 930, "gold": "bathroom", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 931, "gold": "garden", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 932, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 933, "gold": "garden", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 934, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 935, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 936, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 937, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 938, "gold": "office", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 939, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 940, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 941, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 942, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 943, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 944, "gold": "bedroom", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 945, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 946, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 947, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 948, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 949, "gold": "bathroom", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 950, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 951, "gold": "kitchen", "prediction": "kitchen", "correct": 1.0}
+{"doc_id": 952, "gold": "bathroom", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 953, "gold": "bathroom", "prediction": "garden", "correct": 0.0}
+{"doc_id": 954, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 955, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 956, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 957, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 958, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 959, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 960, "gold": "hallway", "prediction": "garden", "correct": 0.0}
+{"doc_id": 961, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 962, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 963, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 964, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 965, "gold": "hallway", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 966, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 967, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 968, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 969, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 970, "gold": "hallway", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 971, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 972, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 973, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 974, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 975, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 976, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 977, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 978, "gold": "kitchen", "prediction": "kitchen", "correct": 1.0}
+{"doc_id": 979, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 980, "gold": "office", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 981, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 982, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 983, "gold": "bathroom", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 984, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 985, "gold": "garden", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 986, "gold": "kitchen", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 987, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 988, "gold": "garden", "prediction": "kitchen", "correct": 0.0}
+{"doc_id": 989, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 990, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 991, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 992, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 993, "gold": "hallway", "prediction": "the bathroom", "correct": 0.0}
+{"doc_id": 994, "gold": "bedroom", "prediction": "The bathroom", "correct": 0.0}
+{"doc_id": 995, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 996, "gold": "hallway", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 997, "gold": "bedroom", "prediction": "bathroom", "correct": 0.0}
+{"doc_id": 998, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}
+{"doc_id": 999, "gold": "bathroom", "prediction": "bathroom", "correct": 1.0}

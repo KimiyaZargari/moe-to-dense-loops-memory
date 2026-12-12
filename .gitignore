@@ -18,6 +18,8 @@ results/**
 !results/**/*.npz
 !results/loop_lora_pilot/*/train_log.jsonl
 !results/reasoning_eval/data_check.txt
+# compact per-item records replace the lm_eval sample dumps
+samples_*.jsonl
 results/distill_pilot*/**
 # full lm_eval dumps (13-40 MB each)
 results/*/results.json

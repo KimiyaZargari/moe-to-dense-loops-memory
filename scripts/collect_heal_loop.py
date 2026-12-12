@@ -22,26 +22,58 @@ SECONDARY = ("arc_challenge", "piqa", "babi_qa3")
 REPS, SEED, ALPHA = 10_000, 20261212, 0.05
 
 
+def items_from_samples(path, task):
+    """The fields the collectors need, one row per item of a samples_<task>.jsonl, sorted by doc_id.
+
+    prediction is the generated answer (bAbI) or the choice position that `correct` scores (multiple choice: argmax of
+    the log-likelihood per character, as in acc_norm); prediction_raw is the argmax without length normalisation.
+    """
+    babi = task.startswith("babi")
+    with open(path) as fh:
+        samples = sorted(map(json.loads, fh), key=lambda x: x["doc_id"])
+    rows = []
+    for x in samples:
+        row = {"doc_id": x["doc_id"], "gold": str(x["target"]).strip()}
+        if babi:
+            row["prediction"] = x["filtered_resps"][0].strip()
+        else:
+            ll = [float(r[0]) for r in x["filtered_resps"]]
+            raw = max(range(len(ll)), key=lambda i: ll[i])
+            length = [len(a[1].removeprefix(" ")) for a in x["arguments"]] if "arguments" in x else [1] * len(ll)
+            row["prediction"] = str(max(range(len(ll)), key=lambda i: ll[i] / length[i]))
+            row["prediction_raw"] = str(raw)
+        row["correct"] = float(x["exact_match" if babi else "acc_norm"])
+        rows.append(row)
+    return rows
+
+
 def load(runs, name, task):
-    """Per-item data of the latest complete run, sorted by doc_id; None if there is none."""
+    """Per-item data of the latest complete run, sorted by doc_id; None if there is none.
+
+    Reads the committed per_item.jsonl (scripts/write_per_item.py), or else the local samples_<task>.jsonl.
+    """
+    files = ("per_item.jsonl", f"samples_{task}.jsonl")
     dirs = sorted(d for d in glob.glob(os.path.join(runs, f"{name}_{task}_2*"))  # --limit runs do not match
-                  if os.path.exists(os.path.join(d, f"samples_{task}.jsonl")))
+                  if any(os.path.exists(os.path.join(d, f)) for f in files))
     if not dirs:
         return None
-    with open(os.path.join(dirs[-1], f"samples_{task}.jsonl")) as fh:
-        s = sorted(map(json.loads, fh), key=lambda x: x["doc_id"])
+    path = os.path.join(dirs[-1], files[0])
+    if os.path.exists(path):
+        with open(path) as fh:
+            s = [json.loads(line) for line in fh]
+    else:
+        s = items_from_samples(os.path.join(dirs[-1], files[1]), task)
     with open(os.path.join(dirs[-1], "results.json")) as fh:
         n = json.load(fh).get("n-samples", {}).get(task, {}).get("effective", len(s))
     assert len(s) == n, f"{dirs[-1]}: {len(s)} samples, {n} expected (incomplete run)"
     babi = task.startswith("babi")
-    out = {"ids": [x["doc_id"] for x in s], "gold": [str(x["target"]).strip() for x in s],
-           "ok": np.array([float(x["exact_match" if babi else "acc_norm"]) for x in s])}
+    out = {"ids": [x["doc_id"] for x in s], "gold": [x["gold"] for x in s],
+           "ok": np.array([x["correct"] for x in s])}
     if babi:  # descriptive: the same answer without a leading article
-        out["pred"] = [x["filtered_resps"][0].strip() for x in s]
+        out["pred"] = [x["prediction"] for x in s]
         out["nothe"] = float(np.mean([p.removeprefix("the ") == g for p, g in zip(out["pred"], out["gold"])]))
     else:  # descriptive: argmax of the raw log-likelihood (no length normalisation), by choice position
-        out["pred"] = [str(max(range(len(x["filtered_resps"])), key=lambda i: float(x["filtered_resps"][i][0])))
-                       for x in s]
+        out["pred"] = [x["prediction_raw"] for x in s]
     return out
 
 

@@ -1,0 +1,9 @@
+batch_size: 16
+dtype: bfloat16
+limit: null
+model: models/depth_Lrand_s0
+name: depth_Lrand_s0
+num_fewshot: 5
+out_dir: results/depth_transfer_eval/runs
+seed: 0
+task: piqa
