@@ -28,7 +28,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 import loops  # noqa: F401  (registers the looped Granite classes)
 from loops import depth as D
-from run_reasoning_eval import DIGITS, SPACE, logits_all
+from loops.reasoning import DIGITS, SPACE, logits_all
 
 
 def candidates(tok, task):

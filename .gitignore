@@ -25,3 +25,6 @@ results/**/lm_eval/**/results*.json
 
 # generated configs (made from configs/templates/ by scripts/make_config.py)
 configs/generated/
+
+# local data files (token files, held-out sets); never committed
+data/

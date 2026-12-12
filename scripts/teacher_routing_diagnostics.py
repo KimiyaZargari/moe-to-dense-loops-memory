@@ -18,7 +18,7 @@
                               computes before distillation; should match models/granite-1b-dense-doacp-k8 (0 tokens)
 
   python scripts/teacher_routing_diagnostics.py routing --selection models/distill_1B/selection.json \
-      --set finemath=results/loop_lora_pilot/heldout_finemath_ids.pt --set fineweb=results/loop_lora_pilot/heldout_fineweb_ids.pt \
+      --set finemath=data/heldout_finemath_ids.pt --set fineweb=data/heldout_fineweb_ids.pt \
       --out-dir results/core_loop/diag
   python scripts/teacher_routing_diagnostics.py pruned --selection models/distill_1B/selection.json \
       --set gsm8k=results/loop_lora_pilot/gsm8k_gold_ids.pt --set finemath=... --set fineweb=... --out-dir results/core_loop/diag

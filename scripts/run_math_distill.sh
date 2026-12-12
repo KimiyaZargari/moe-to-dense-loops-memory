@@ -16,8 +16,8 @@ N_SEQ=97632
 TOKENS=99_975_168
 # held-out sets built for the loop pilot (finemath/fineweb: docs >= 5M, never trained; GSM8K gold solutions)
 SETS=(--set gsm8k=results/loop_lora_pilot/gsm8k_gold_ids.pt
-      --set finemath=results/loop_lora_pilot/heldout_finemath_ids.pt
-      --set fineweb=results/loop_lora_pilot/heldout_fineweb_ids.pt)
+      --set finemath=data/heldout_finemath_ids.pt
+      --set fineweb=data/heldout_fineweb_ids.pt)
 
 ckpts() { echo "$RUN/ckpt_20M $RUN/ckpt_40M $RUN/ckpt_60M $RUN/ckpt_80M $RUN"; }
 runname() { local p=${1%/}; local b; b=$(basename "$p"); if [[ $b == ckpt_* ]]; then echo "$(basename "$(dirname "$p")")_$b"; else echo "$b"; fi; }
@@ -25,8 +25,8 @@ runname() { local p=${1%/}; local b; b=$(basename "$p"); if [[ $b == ckpt_* ]]; 
 preflight() {
   echo "== free space"; df -h . | tail -1; quota -s 2>/dev/null | sed -n 2,4p || true
   echo "== GPU (shared: do not start if other jobs hold >3 GB)"; nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader
-  for f in "$STUDENT/model.safetensors" results/loop_lora_pilot/gsm8k_gold_ids.pt results/loop_lora_pilot/heldout_finemath_ids.pt \
-           results/loop_lora_pilot/heldout_fineweb_ids.pt; do test -e "$f" || { echo "MISSING $f"; exit 1; }; done
+  for f in "$STUDENT/model.safetensors" results/loop_lora_pilot/gsm8k_gold_ids.pt data/heldout_finemath_ids.pt \
+           data/heldout_fineweb_ids.pt; do test -e "$f" || { echo "MISSING $f"; exit 1; }; done
   echo "preflight ok"
 }
 

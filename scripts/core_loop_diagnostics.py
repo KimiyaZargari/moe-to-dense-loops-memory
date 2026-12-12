@@ -3,7 +3,7 @@
 after each pass of the repeated block, (3) how far each T moves the output distribution from the student.
 
   python scripts/core_loop_diagnostics.py --base models/math_distill_100M --T 1 2 3 4 \
-      --set finemath=results/loop_lora_pilot/heldout_finemath_ids.pt --set fineweb=results/loop_lora_pilot/heldout_fineweb_ids.pt \
+      --set finemath=data/heldout_finemath_ids.pt --set fineweb=data/heldout_fineweb_ids.pt \
       --out results/core_loop/stage1/resnorm.json
 
 (1) For T=1 the looped model's logits must be BIT-EQUAL to the student's (fp32 and bf16, eval and train mode); the

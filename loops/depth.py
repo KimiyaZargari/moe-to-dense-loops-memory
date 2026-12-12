@@ -8,8 +8,9 @@ Loss mask / scored tokens = the answer tokens WITHOUT a leading space token (cha
 """
 import random
 
+from .reasoning import SPACE as SPACE_ID  # one definition of the space token (id 225)
+
 SEP = "\n\n"
-SPACE_ID = 225
 CHAIN_TRAIN_DEPTHS, CHAIN_EVAL_DEPTHS = (1, 2, 3, 4), (1, 2, 3, 4, 5, 6, 7, 8)
 PW_TRAIN_DEPTHS, PW_EVAL_DEPTHS = (0, 1, 2), (0, 1, 2, 3, 4, 5)
 CHAIN_FLOOR = 0.25  # best surface heuristic at depth >= 1 (scripts/check_reasoning_data.py)

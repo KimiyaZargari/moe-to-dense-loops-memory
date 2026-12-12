@@ -31,8 +31,8 @@ NAME=depth_${ARM}_s${SEED}
 MODEL=models/$NAME
 ARMOUT=$OUT/arms/${ARM}_s${SEED}
 mkdir -p "$LOG" "$OUT/data"
-KLSETS=(--set finemath=results/loop_lora_pilot/heldout_finemath_ids.pt
-        --set fineweb=results/loop_lora_pilot/heldout_fineweb_ids.pt)
+KLSETS=(--set finemath=data/heldout_finemath_ids.pt
+        --set fineweb=data/heldout_fineweb_ids.pt)
 
 case $ARM in
   C1)    MECH=(--mechanism none) ;;
@@ -72,8 +72,8 @@ case "${1:-}" in
     nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader
     test -f $BASE/model.safetensors && echo "base ok: $BASE"
     test -f models/distill_1B/model.safetensors && echo "distill_1B ok"
-    test -f results/core_loop/data/train_finemath_100M_b.pt && echo "finemath token file ok"
-    test -f results/loop_lora_pilot/heldout_finemath_ids.pt -a -f results/loop_lora_pilot/heldout_fineweb_ids.pt && echo "held-out sets ok"
+    test -f data/train_finemath_100M_b.pt && echo "finemath token file ok"
+    test -f data/heldout_finemath_ids.pt -a -f data/heldout_fineweb_ids.pt && echo "held-out sets ok"
     test -f $OUT/PREREG.md && echo "pre-registration present" ;;
   eval-data)
     $PY scripts/build_depth_data.py eval --pw-balance "${PW_BALANCE:-strict}" 2>&1 | tee -a "$LOG/eval_data.log" ;;

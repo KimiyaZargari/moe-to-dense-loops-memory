@@ -3,16 +3,16 @@
 
   # held-out text sets (never trained on). finemath: docs >= 5M; fineweb-edu: docs >= 5M
   python scripts/eval_kl.py build --dataset HuggingFaceTB/finemath --dataset-config finemath-4plus \
-      --skip-docs 5000000 --tokens 2000000 --filter-gsm8k --out results/loop_lora_pilot/heldout_finemath_ids.pt
-  python scripts/eval_kl.py build --out results/loop_lora_pilot/heldout_fineweb_ids.pt      # fineweb-edu defaults
+      --skip-docs 5000000 --tokens 2000000 --filter-gsm8k --out data/heldout_finemath_ids.pt
+  python scripts/eval_kl.py build --out data/heldout_fineweb_ids.pt      # fineweb-edu defaults
 
   # GSM8K test set, gold solutions ("Question: q\\nAnswer: <gold>"): only the solution tokens are scored
   python scripts/eval_kl.py build-gsm8k --out results/loop_lora_pilot/gsm8k_gold_ids.pt
 
   # evaluate checkpoints (stock or looped; looped ones are verified as looped) on one or more sets
   python scripts/eval_kl.py eval --model models/distill_1B models/loop_lora_pilot/L-ffn \
-      --set gsm8k=results/loop_lora_pilot/gsm8k_gold_ids.pt --set finemath=results/loop_lora_pilot/heldout_finemath_ids.pt \
-      --set fineweb=results/loop_lora_pilot/heldout_fineweb_ids.pt --out-dir results/loop_lora_pilot/heldout
+      --set gsm8k=results/loop_lora_pilot/gsm8k_gold_ids.pt --set finemath=data/heldout_finemath_ids.pt \
+      --set fineweb=data/heldout_fineweb_ids.pt --out-dir results/loop_lora_pilot/heldout
 
 Metrics per set: KL(teacher||student) at T=1 (fp32 log-softmax; bf16 teacher forward; fp32 student weights, no autocast),
 NLL, perplexity = exp(token-weighted NLL).  <out-dir>/<set>/<model>.npz holds per-sequence arrays (kl_seq, nll_seq,

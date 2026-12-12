@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import torch
 from transformers import AutoTokenizer
 
-from gen_reasoning_data import gen_varassign
+from loops.reasoning import gen_varassign
 from loops import depth as D
 
 SEED = 20261206
@@ -382,7 +382,7 @@ def main():
     sub.choices["eval"].add_argument("--pw-balance", default="strict", choices=["label", "strict"],
                                      help="ProofWriter items; `train` follows whatever `eval` used")
     t = sub.choices["train"]
-    t.add_argument("--finemath", default=str(ROOT / "results" / "core_loop" / "data" / "train_finemath_100M_b.pt"))
+    t.add_argument("--finemath", default=str(ROOT / "data" / "train_finemath_100M_b.pt"))
     t.add_argument("--n-seq", type=int, default=39040, help="total sequences (x seq-len = token budget)")
     t.add_argument("--task-share", type=float, default=0.5)
     t.add_argument("--seq-len", type=int, default=1024)

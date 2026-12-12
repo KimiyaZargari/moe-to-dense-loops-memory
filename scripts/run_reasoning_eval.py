@@ -19,29 +19,15 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import loops  # noqa: F401  (registers the looped Granite classes)
+from loops.reasoning import DIGITS, SPACE, logits_all
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "results" / "reasoning_eval" / "data"
-SPACE, DIGITS = 225, list(range(34, 44))
 TASKS = [("varassign", "depth", list(range(7))), ("addition", "n", [2, 3, 4, 6, 8])]
 
 
 def prompt_of(it):
     return "\n\n".join(f"{s['question']} {s['answer']}" for s in it["shots"]) + "\n\n" + it["question"]
-
-
-@torch.no_grad()
-def logits_all(model, ids, pad_id, dev, keep=None):
-    """ids: list[list[int]] -> (logits [B,L,V] float32, mask) left padded."""
-    L = max(map(len, ids))
-    x = torch.full((len(ids), L), pad_id, dtype=torch.long)
-    m = torch.zeros((len(ids), L), dtype=torch.long)
-    for i, s in enumerate(ids):
-        x[i, L - len(s):] = torch.tensor(s); m[i, L - len(s):] = 1
-    pos = (m.cumsum(-1) - 1).clamp(min=0)
-    out = model(input_ids=x.to(dev), attention_mask=m.to(dev), position_ids=pos.to(dev),
-                **({"logits_to_keep": keep} if keep else {})).logits
-    return out.float(), x, m
 
 
 @torch.no_grad()

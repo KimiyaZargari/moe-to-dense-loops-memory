@@ -438,7 +438,7 @@ def _is_looped_ckpt(path: str) -> bool:
 def _verify_ids():
     """One real batch from the fixed held-out set if built, else seeded random token ids."""
     import torch
-    p = Path(__file__).resolve().parent.parent / "results" / "loop_lora_pilot" / "heldout_fineweb_ids.pt"
+    p = Path(__file__).resolve().parent.parent / "data" / "heldout_fineweb_ids.pt"
     if p.exists():
         return torch.load(p)["ids"][:2, :256].long()
     return torch.randint(0, 49152, (2, 256), generator=torch.Generator().manual_seed(0))

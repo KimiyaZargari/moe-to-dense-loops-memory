@@ -24,7 +24,7 @@ BASE=models/math_distill_100M
 S1=models/core_loop_s1
 OUT=results/core_loop
 LOG=$OUT/logs
-DATA=$OUT/data/train_finemath_100M_b.pt
+DATA=data/train_finemath_100M_b.pt
 N_SEQ=97632               # x1024 = 99,975,168 tokens = 3051 optimizer steps of 32,768 tokens
 TOKENS=99_975_168
 SKIP_DOCS=2_200_000       # math_distill_100M used finemath docs 2,100,000-2,160,589; held-out sets are docs >= 5M
@@ -36,8 +36,8 @@ EXTRA_TRAIN=${EXTRA_TRAIN:-}   # extra train_loop.py flags for train/smoke, e.g.
 armname() { if [[ $1 == L ]]; then echo "$L_NAME"; elif [[ $1 == C1 ]]; then echo "$C1_NAME"; else echo "$1"; fi; }
 mkdir -p "$LOG" "$OUT/data"
 SETS=(--set gsm8k=results/loop_lora_pilot/gsm8k_gold_ids.pt
-      --set finemath=results/loop_lora_pilot/heldout_finemath_ids.pt
-      --set fineweb=results/loop_lora_pilot/heldout_fineweb_ids.pt)
+      --set finemath=data/heldout_finemath_ids.pt
+      --set fineweb=data/heldout_fineweb_ids.pt)
 
 runname() { local p=${1%/}; local b; b=$(basename "$p"); if [[ $b == ckpt_* ]]; then echo "$(basename "$(dirname "$p")")_$b"; else echo "$b"; fi; }
 
@@ -107,7 +107,7 @@ case "${1:-}" in
     $PY scripts/make_core_loop_ckpts.py --base $BASE --T 1 2 3 4 --core-start 8 --core-end 15 --out-root $S1 2>&1 | tee -a "$LOG/s1_prep.log" ;;
   s1-eval)
     $PY scripts/core_loop_diagnostics.py --base $BASE --T 1 2 3 4 --core-start 8 --core-end 15 \
-        --set finemath=results/loop_lora_pilot/heldout_finemath_ids.pt --set fineweb=results/loop_lora_pilot/heldout_fineweb_ids.pt \
+        --set finemath=data/heldout_finemath_ids.pt --set fineweb=data/heldout_fineweb_ids.pt \
         --out $OUT/stage1/resnorm.json 2>&1 | tee -a "$LOG/s1_resnorm.log"
     eval_ckpts $OUT/stage1 no $S1/core8-15_T1 $S1/core8-15_T2 $S1/core8-15_T3 $S1/core8-15_T4 ;;
   data)
@@ -123,7 +123,7 @@ case "${1:-}" in
   eval-L) eval_ckpts "$OUT/stage2/$L_NAME" yes $(arm_ckpts L) ;;
   eval-C1) eval_ckpts "$OUT/stage2/$C1_NAME" yes $(arm_ckpts C1) ;;
   eval-L40)   # only finemath KL of L's 40M snapshot (small GPU footprint; read the memory note before running it DURING training)
-    $PY scripts/eval_kl.py eval --model "models/core_loop_$L_NAME/ckpt_40M" --set finemath=results/loop_lora_pilot/heldout_finemath_ids.pt \
+    $PY scripts/eval_kl.py eval --model "models/core_loop_$L_NAME/ckpt_40M" --set finemath=data/heldout_finemath_ids.pt \
         --out-dir "$OUT/stage2/$L_NAME/heldout" 2>&1 | tee -a "$LOG/${L_NAME}_eval40.log" ;;
   check40) $PY scripts/check_early_stop.py --l-name "$L_NAME" 2>&1 | tee -a "$LOG/check40.log" ;;
   collect) $PY scripts/collect_core_loop.py 2>&1 | tee -a "$LOG/collect.log" ;;   # always L (T=2) vs C1', plus L4 and the seed repeat; ignores L_NAME

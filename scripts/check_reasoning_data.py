@@ -70,7 +70,9 @@ def main():
     if a.fresh:
         import random, sys
         sys.path.insert(0, str(Path(__file__).parent))
-        from gen_reasoning_data import gen_varassign, build
+        from gen_reasoning_data import build
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        from loops.reasoning import gen_varassign
         print(f"\nFRESH samples ({a.fresh}/depth, seed 777, same generator + filter): heuristic accuracy %, 25 +- 1 required for depth>=1")
         fail = False
         for d in range(1, 7):

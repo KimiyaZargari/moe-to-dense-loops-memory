@@ -14,34 +14,17 @@ Every item carries its own 5 few-shot examples of the SAME depth/n, drawn from a
 separate pool (never equal to any test item, never the item itself).
 Output: results/reasoning_eval/data/<task>_<level>.jsonl + MANIFEST.json (sha256).
 """
-import argparse, hashlib, json, random, string
+import argparse, hashlib, json, random
 from pathlib import Path
+
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from loops.reasoning import gen_varassign  # noqa: E402  (moved to the package)
 
 SEED = 20261129
 N_ITEMS, N_SHOT = 500, 5
 DEPTHS = range(0, 7)
 ADD_N = (2, 3, 4, 6, 8)
-
-
-def gen_varassign(rng, depth):
-    """Saunshi-style layout: (1) literal block = the 4 literal statements in uniformly random
-    order; (2) reference block = all reference statements in a uniformly random topological
-    order (each reference after the statement defining its target); (3) the query.
-    4 chains (1 main + 3 distractors), all exactly depth+1 statements long (Option A), distinct
-    literal digits, names from a 52-letter pool (depth 6 needs up to 28)."""
-    L = depth + 1
-    names = rng.sample(string.ascii_letters, 4 * L)
-    vals = rng.sample(range(10), 4)                    # vals[0] = main chain literal
-    chains = [names[i * L:(i + 1) * L] for i in range(4)]
-    lits = [f"{c[0]}={v}" for c, v in zip(chains, vals)]
-    rng.shuffle(lits)
-    pending = [[f"{c[j]}={c[j-1]}" for j in range(1, L)] for c in chains]
-    refs = []
-    while any(pending):   # uniform over all valid linear extensions of the 4 chains
-        k = rng.choices(range(4), weights=[len(c) for c in pending])[0]
-        refs.append(pending[k].pop(0))
-    q = chains[0][-1]
-    return {"question": ", ".join(lits + refs) + f", {q}=?", "answer": str(vals[0]), "depth": depth}
 
 
 def gen_addition(rng, n):
