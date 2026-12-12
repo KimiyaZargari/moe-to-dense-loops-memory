@@ -48,7 +48,7 @@ def set_passes(model, T):
     if hasattr(inner, "set_passes"):
         inner.set_passes(T)
     else:
-        inner.T_override = T
+        inner.T_override = T   # reference was saved before the rename
 
 
 def forward_all(arm):

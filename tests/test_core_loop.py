@@ -155,9 +155,9 @@ def test_roundtrip_and_verify():
         assert (r.config.loop_cfg.T, r.config.loop_cfg.core_start, r.config.loop_cfg.core_end) == (4, A, B)
         assert torch.equal(r(input_ids=ids).logits, lm(input_ids=ids).logits)
         info = verify_looped(r, d, ids, atol=1e-5)
-        assert info["looped_layers"] == B - A + 1 and info["max_abs_logit_change_if_gates_zeroed"] > 0, info
-        # T_override=1 reproduces the stock student exactly
-        r.model.T_override = 1
+        assert info["looped_layers"] == B - A + 1 and info["max_abs_logit_change_if_T1"] > 0, info
+        # set_passes(1) reproduces the stock student exactly
+        r.model.set_passes(1)
         assert torch.equal(r(input_ids=ids).logits, base(input_ids=ids).logits)
 
 

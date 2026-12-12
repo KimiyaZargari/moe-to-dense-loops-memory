@@ -1,12 +1,13 @@
 """Check that a model handed to an evaluator is really the looped checkpoint (not a silently un-looped one).
 
 `verify_looped(model, ckpt_dir, ids)` rebuilds the TRAINING-side model independently (stock Granite from the
-checkpoint's base keys -> loops.convert -> load the checkpoint's loop params) and compares logits with the
-evaluated model on one batch:
-  * the evaluated model is a LoopedGraniteForCausalLM and every looped layer carries its loop params,
-  * its logits match the training-side model (atol depends on the eval dtype; fp16 eval vs fp32 reference),
-  * if any gate is non-zero, zeroing the evaluated model's own gates changes its logits (same dtype, so no
-    precision noise): a model that loaded but ignored its loop is caught.
+checkpoint's weights, in the evaluated model's dtype -> loops.convert with the checkpoint's loop config) and compares
+logits on one batch:
+  * the evaluated model is a LoopedGraniteForCausalLM running the core_loop mechanism, and adds no parameters,
+  * its logits match the training-side model (same dtype, so only kernel-level noise is allowed: a few 1e-2 in
+    bf16, ~0 in fp32; a real defect changes the logits by O(1)),
+  * with passes forced to 1 it reproduces the stock student (the loop is an exact add-on),
+  * for T > 1, forcing passes to 1 changes the logits: a model that loaded but ignored its loop is caught.
 """
 import glob
 import json
@@ -21,13 +22,8 @@ from .convert import convert
 from .modeling import LoopedGraniteForCausalLM
 
 
-def gate_params(model):
-    """What gates the loop's contribution: alpha/beta, or the zero-initialised down_proj of the C3 widening."""
-    return {n: p for n, p in model.named_parameters()
-            if n.rsplit(".", 1)[-1] in ("alpha", "beta") or n.endswith(".loop.down.weight")}
-
-
-def _training_side(ckpt_dir, device):
+def _training_side(ckpt_dir, device, dtype):
+    """(stock student, looped model) rebuilt from the checkpoint's weights and its loop config."""
     cfg = json.load(open(os.path.join(ckpt_dir, "config.json")))
     loop = LoopConfig.from_dict(cfg["loop"])
     for k in ("model_type", "architectures", "transformers_version", "loop", "auto_map", "dtype", "torch_dtype"):
@@ -36,49 +32,44 @@ def _training_side(ckpt_dir, device):
     for f in sorted(glob.glob(os.path.join(ckpt_dir, "*.safetensors"))):
         sd.update(load_file(f))
     stock = GraniteForCausalLM(GraniteConfig(**cfg))
-    stock.load_state_dict({k: v.float() for k, v in sd.items() if ".loop." not in k}, strict=False)
-    stock.tie_weights()
-    ref = convert(stock.float(), loop)
-    res = ref.load_state_dict({k: v.float() for k, v in sd.items()}, strict=False)
+    res = stock.load_state_dict({k: v.float() for k, v in sd.items()}, strict=False)
     assert not res.unexpected_keys, res.unexpected_keys
-    assert all(k == "lm_head.weight" for k in res.missing_keys), res.missing_keys
-    return ref.to(device).eval()
+    stock.tie_weights()
+    for p in stock.parameters():  # parameters only: buffers (RoPE inv_freq) stay fp32, as with from_pretrained(dtype=)
+        p.data = p.data.to(dtype)
+    stock = stock.eval()
+    return stock.to(device), convert(stock, loop).to(device).eval()
 
 
 @torch.no_grad()
-def verify_looped(model, ckpt_dir, ids, atol=0.1):
+def verify_looped(model, ckpt_dir, ids, atol=0.05):
     """Raise AssertionError if `model` is not the looped checkpoint; returns a dict of diagnostics."""
     assert isinstance(model, LoopedGraniteForCausalLM), f"evaluated model is {type(model).__name__}, not looped"
     device = next(model.parameters()).device
-    core = True  # the only mechanism (loops/config.py)
-    a, b = model.config.loop_cfg.core_range(model.config.num_hidden_layers)
-    n_looped = (b - a + 1) if model.config.loop_cfg.T > 1 else 0
+    lc = model.config.loop_cfg
+    assert lc.mechanism == "core_loop", lc.mechanism
+    a, b = lc.core_range(model.config.num_hidden_layers)
+    n_looped = (b - a + 1) if lc.T > 1 else 0
     assert not model.loop_parameters(), "core_loop must not add parameters"
-    assert model.model.is_core == (model.config.loop_cfg.T > 1)
-    ref = _training_side(ckpt_dir, device)
+    assert model.model.is_core == (lc.T > 1)
+
+    stock, ref = _training_side(ckpt_dir, device, next(model.parameters()).dtype)
     ids = ids.to(device)
     out = model.eval()(input_ids=ids).logits.float()
-    want = ref(input_ids=ids).logits.float()
-    d_ref = (out - want).abs().max().item()
+    d_ref = (out - ref(input_ids=ids).logits.float()).abs().max().item()
     assert d_ref < atol, f"evaluated model != training-side model (max|dlogit|={d_ref:.6f})"
-    gates = {n: p.detach().abs().max().item() for n, p in gate_params(ref).items()}
-    gate_max = max(gates.values()) if gates else 0.0
-    d_zeroed = None
-    if gate_max > 0:
-        gp = gate_params(model)
-        saved = {n: p.detach().clone() for n, p in gp.items()}
-        for p in gp.values():
-            p.zero_()
-        d_zeroed = (model(input_ids=ids).logits.float() - out).abs().max().item()
-        for n, p in gp.items():
-            p.copy_(saved[n])
-        assert d_zeroed > 0, "zeroing the loop gates does not change the evaluated model's logits: loop is dead"
-    if core and model.config.loop_cfg.T > 1:  # the loop must actually act: forcing T=1 must change the logits
-        model.model.T_override = 1
-        try:
-            d_zeroed = (model(input_ids=ids).logits.float() - out).abs().max().item()
-        finally:
-            model.model.T_override = None
-        assert d_zeroed > 0, "core_loop with T forced to 1 gives the same logits: the loop is dead"
-    return {"type": type(model).__name__, "looped_layers": n_looped, "max_abs_logit_diff_vs_training_side": d_ref,
-            "max_abs_logit_change_if_gates_zeroed": d_zeroed, "max_gate": gate_max}
+
+    d_t1 = None
+    model.model.set_passes(1)
+    try:
+        t1 = model(input_ids=ids).logits.float()
+    finally:
+        model.model.set_passes(None)
+    d_stock = (t1 - stock(input_ids=ids).logits.float()).abs().max().item()
+    assert d_stock < atol, f"passes=1 does not reproduce the stock student (max|dlogit|={d_stock:.6f})"
+    if lc.T > 1:  # the loop must actually act
+        d_t1 = (t1 - out).abs().max().item()
+        assert d_t1 > 0, "forcing passes=1 gives the same logits: the loop is dead"
+    return {"type": type(model).__name__, "looped_layers": n_looped, "T": lc.T,
+            "max_abs_logit_diff_vs_training_side": d_ref, "max_abs_logit_diff_T1_vs_stock": d_stock,
+            "max_abs_logit_change_if_T1": d_t1}

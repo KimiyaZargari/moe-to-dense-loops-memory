@@ -161,9 +161,9 @@ def test_train_and_eval_end_to_end():
         m.config.use_cache = False
         items = [{"id": i, "question": f"a={i}, b=a, b=?", "answer": str(i), "shots": []} for i in range(5)]
         native = E.run_level(m, t, items, "chains", 0, 2, "cpu")
-        m.model.T_override = 3
+        m.model.set_passes(3)
         assert E.run_level(m, t, items, "chains", 0, 2, "cpu") == native
-        m.model.T_override = 1
+        m.model.set_passes(1)
         one = E.run_level(m, t, items, "chains", 0, 2, "cpu")
         dense = GraniteForCausalLM.from_pretrained(out, dtype=torch.float32).eval()    # same weights, no loop
         dense_rows = E.run_level(dense, t, items, "chains", 0, 2, "cpu")

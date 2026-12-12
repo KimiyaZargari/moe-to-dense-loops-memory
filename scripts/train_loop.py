@@ -293,7 +293,7 @@ def main():
 
         will_log = (step + 1) % args.log_every == 0 or step + 1 == total_steps
         if T_choices:
-            student.model.T_override = T_for_step(args.seed, step, T_choices)
+            student.model.set_passes(T_for_step(args.seed, step, T_choices))
         for mb in range(args.accum):
             if will_log and mb == args.accum - 1 and args.mechanism != "none":
                 set_recording(student, True)  # per-pass norms from the last micro-batch of a logging step
@@ -353,7 +353,7 @@ def main():
                 rec["task_ce"], rec["task_seqs"] = (task["ce"] / task["n"] if task["n"] else None), task["n"]
                 task = {"ce": 0.0, "n": 0}
             if T_choices:
-                rec["T"] = student.model.T_override
+                rec["T"] = student.model.passes
             if getattr(student.model, 'rec', None) is not None:
                 rec.update(pass_norm_stats(student))
                 set_recording(student, False)

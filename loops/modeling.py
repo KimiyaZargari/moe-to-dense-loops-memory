@@ -35,9 +35,10 @@ class LoopedGraniteDecoderLayer(GraniteDecoderLayer):
             attn.layer_idx = keep
         return out
 
-    def _stack_pass(self, hidden_states, t, attention_mask, position_ids, past_key_values, use_cache,
+    def _extra_pass(self, hidden_states, t, attention_mask, position_ids, past_key_values, use_cache,
                     position_embeddings, **kwargs):
-        """Pass t>=2: the stock layer on the pass input, with its own KV slot."""
+        """Pass t>=2 over the core block: the stock layer applied to the previous pass's output, with its own KV
+        slot (layer + L*(t-1)); same weights, no new parameters."""
         m = self.residual_multiplier
         residual = hidden_states
         a = self._attn_branch(self.input_layernorm(hidden_states), self.layer_index + self.n_layers * (t - 1),
@@ -48,9 +49,9 @@ class LoopedGraniteDecoderLayer(GraniteDecoderLayer):
         return residual + self.mlp(x) * m
 
     def forward(self, hidden_states, attention_mask=None, position_ids=None, past_key_values=None,
-                use_cache=False, position_embeddings=None, stack_pass=1, **kwargs):
-        if stack_pass > 1:
-            return self._stack_pass(hidden_states, stack_pass, attention_mask, position_ids, past_key_values,
+                use_cache=False, position_embeddings=None, pass_idx=1, **kwargs):
+        if pass_idx > 1:
+            return self._extra_pass(hidden_states, pass_idx, attention_mask, position_ids, past_key_values,
                                     use_cache, position_embeddings, **kwargs)
         # pass 1: exactly the stock layer (original modules, original op order)
         residual = hidden_states
@@ -75,13 +76,24 @@ class LoopedGraniteModel(GraniteModel):
             raise ValueError(f"unsupported loop mechanism {lc.mechanism!r}: only 'core_loop' is implemented "
                              "(the gated / LoRA / widen pilot lives at git tag loops-before-cleanup)")
         lc.core_range(config.num_hidden_layers)
-        # plain repetition of layers [core_start, core_end]; T=1 (or T_override=1) is the stock forward
+        # is_core: the checkpoint's own T > 1. set_passes(1) (or T=1 in the config) gives the stock forward.
         self.is_core = lc.T > 1
-        self.T_override = None  # diagnostics only: run the model with another T (no new params exist)
+        self._passes = None  # set_passes(): runtime override of the number of passes
         self.layers = nn.ModuleList(
             [LoopedGraniteDecoderLayer(config, i) for i in range(config.num_hidden_layers)])
         self.rec = None  # trainer sets a dict on logging steps (per-pass residual statistics)
         self.post_init()
+
+    def set_passes(self, T=None):
+        """Run the core block T times instead of the config's T (None = back to the config's T). The loop has no
+        parameters, so any T can be evaluated on any checkpoint (test-time T sweeps, per-step T sampling in training).
+        Only takes effect on a checkpoint whose own config T is > 1 (`is_core`)."""
+        self._passes = T
+
+    @property
+    def passes(self):
+        """Number of passes the next forward will make over the core block."""
+        return self._passes or self.config.loop_cfg.T
 
     def _extend_cache(self, past_key_values):
         # fresh-KV passes need extra cache slots: slot(l, t) = l + L*(t-1).
@@ -94,11 +106,11 @@ class LoopedGraniteModel(GraniteModel):
         lc = self.config.loop_cfg
         if use_cache is None:
             use_cache = self.config.use_cache
-        if use_cache and max(lc.T, self.T_override or 1) > 1:
+        if use_cache and max(lc.T, self._passes or 1) > 1:
             if past_key_values is None:
                 past_key_values = DynamicCache(config=self.config)
             self._extend_cache(past_key_values)
-        if self.is_core and (self.T_override or lc.T) > 1:
+        if self.is_core and self.passes > 1:
             return self._core_forward(input_ids, attention_mask, position_ids, past_key_values, inputs_embeds,
                                       use_cache, **kwargs)
         return super().forward(input_ids=input_ids, attention_mask=attention_mask, position_ids=position_ids,
@@ -115,7 +127,7 @@ class LoopedGraniteModel(GraniteModel):
             if kwargs.pop(k, None) is True and k != "return_dict":
                 raise NotImplementedError(f"core_loop does not support {k}")
         lc = self.config.loop_cfg
-        T = self.T_override or lc.T
+        T = self.passes
         a, b = lc.core_range(self.config.num_hidden_layers)
         if inputs_embeds is None:
             inputs_embeds = self.embed_tokens(input_ids)
@@ -130,7 +142,7 @@ class LoopedGraniteModel(GraniteModel):
         def run(i, h, t):
             return self.layers[i](h, attention_mask=causal_mask, position_ids=position_ids,
                                   past_key_values=past_key_values, use_cache=use_cache,
-                                  position_embeddings=position_embeddings, stack_pass=t, **kwargs)
+                                  position_embeddings=position_embeddings, pass_idx=t, **kwargs)
 
         def norm_of(x):
             return x.float().norm(dim=-1).mean().item()

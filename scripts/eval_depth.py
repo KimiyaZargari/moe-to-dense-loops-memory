@@ -131,7 +131,7 @@ def main():
     with open(run / "per_item.jsonl", "w") as fh:
         for T in (a.T or [native_T]):
             if a.T:
-                model.model.T_override = T
+                model.model.set_passes(T)
             res = results.setdefault(str(T), {})
             for task, lvs in levels.items():
                 for lv in lvs:

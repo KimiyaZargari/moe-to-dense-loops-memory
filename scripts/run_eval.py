@@ -494,10 +494,12 @@ def main() -> None:
         from lm_eval.api.registry import get_model
         lm_obj = get_model("hf").create_from_arg_obj(
             model_args, {"batch_size": cfg["batch_size"], "max_batch_size": None, "device": cfg["device"]})
-        # verify_looped (loops/verify.py) disabled at the user's request; the class is still asserted (project notes rule).
         assert type(lm_obj.model).__name__ == "LoopedGraniteForCausalLM", \
             f"looped checkpoint loaded as {type(lm_obj.model).__name__}"
-        print(f"  looped model check: {type(lm_obj.model).__name__}, loop = {lm_obj.model.config.loop}", flush=True)
+        from loops.verify import verify_looped
+        looped_check = verify_looped(lm_obj.model, cfg["model"], _verify_ids(),
+                                     atol=1e-4 if cfg["dtype"] in ("float32", "fp32") else 0.05)
+        print(f"  looped model check OK: {looped_check}", flush=True)
 
     task_names = [t["name"] for t in cfg["tasks"]]
     fewshot_values = [
