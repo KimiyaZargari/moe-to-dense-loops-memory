@@ -1,0 +1,9 @@
+batch_size: 16
+dtype: bfloat16
+limit: null
+model: models/heal_cp_s0/ckpt_50M
+name: heal_cp_s0_ckpt_50M
+num_fewshot: 3
+out_dir: results/selection_heal/runs
+seed: 0
+task: leaderboard_bbh_boolean_expressions

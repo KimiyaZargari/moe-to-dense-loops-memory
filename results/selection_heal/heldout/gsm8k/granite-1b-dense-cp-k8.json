@@ -1,0 +1,15 @@
+{
+ "model": "models/granite-1b-dense-cp-k8",
+ "type": "GraniteForCausalLM",
+ "set": "gsm8k",
+ "kl": 6.253225421704356,
+ "nll": 6.8778358683652465,
+ "ppl": 970.5237443068343,
+ "kl_seqmean": 6.279281549598687,
+ "nll_seqmean": 6.932166435688389,
+ "kl_se": 0.016765989877729825,
+ "n_seq": 1319,
+ "n_scored_tokens": 175648,
+ "set_sha256": "98ddeb8e9170de775986ebf4afae31ac899b0e99adb9257cbc2af09fe041e06f",
+ "looped_check": null
+}

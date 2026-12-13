@@ -1,0 +1,15 @@
+{
+ "model": "models/heal_cp_s1/ckpt_50M",
+ "type": "GraniteForCausalLM",
+ "set": "fineweb",
+ "kl": 0.693025991592653,
+ "nll": 2.777077159158555,
+ "ppl": 16.07197640063058,
+ "kl_seqmean": 0.693025991592653,
+ "nll_seqmean": 2.777077159158555,
+ "kl_se": 0.003451766493988433,
+ "n_seq": 1953,
+ "n_scored_tokens": 1997919,
+ "set_sha256": "c30460d10d8bec8e85a7a7cd76654383847517c63cc6c22dde35f1b1bfce5306",
+ "looped_check": null
+}

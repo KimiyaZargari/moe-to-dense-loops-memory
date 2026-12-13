@@ -1,0 +1,9 @@
+batch_size: 16
+dtype: bfloat16
+limit: null
+model: models/heal_doacp_s0
+name: heal_doacp_s0
+num_fewshot: 5
+out_dir: results/selection_heal/lm_eval
+seed: 0
+task: asdiv_spaced

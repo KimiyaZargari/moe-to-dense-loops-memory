@@ -1,0 +1,15 @@
+{
+ "model": "models/heal_doacp_s0",
+ "type": "GraniteForCausalLM",
+ "set": "gsm8k",
+ "kl": 1.1361636495804996,
+ "nll": 1.7636821221298609,
+ "ppl": 5.8338789497482475,
+ "kl_seqmean": 1.1987246624031507,
+ "nll_seqmean": 1.8580709296290587,
+ "kl_se": 0.0064318672133136905,
+ "n_seq": 1319,
+ "n_scored_tokens": 175648,
+ "set_sha256": "98ddeb8e9170de775986ebf4afae31ac899b0e99adb9257cbc2af09fe041e06f",
+ "looped_check": null
+}

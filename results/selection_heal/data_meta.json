@@ -1,0 +1,20 @@
+{
+ "dataset": "HuggingFaceFW/fineweb-edu",
+ "config": "sample-10BT",
+ "split": "train",
+ "tokenizer": "ibm-granite/granite-3.1-1b-a400m-base",
+ "dataset_num_docs": 9672101,
+ "n_seq": 97632,
+ "seq_len": 1024,
+ "n_tokens": 99975168,
+ "gsm8k_test_questions": 1319,
+ "gsm8k_13gram_filter": true,
+ "docs_read": 81837,
+ "docs_kept": 81833,
+ "docs_dropped_gsm8k_overlap": 4,
+ "ngram_hits_in_dropped_docs": 4,
+ "docs_first": 1100000,
+ "docs_end": 1181837,
+ "ngram_hits_after_filter": 0,
+ "sha256": "5e7fca944cf2536c389aa6ca60c12f796cca99d52f2d7f4a02059f932a32e79c"
+}

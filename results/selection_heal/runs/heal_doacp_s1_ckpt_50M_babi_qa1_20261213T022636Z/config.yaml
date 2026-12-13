@@ -1,0 +1,9 @@
+batch_size: 16
+dtype: bfloat16
+limit: null
+model: models/heal_doacp_s1/ckpt_50M
+name: heal_doacp_s1_ckpt_50M
+num_fewshot: 5
+out_dir: results/selection_heal/runs
+seed: 0
+task: babi_qa1
