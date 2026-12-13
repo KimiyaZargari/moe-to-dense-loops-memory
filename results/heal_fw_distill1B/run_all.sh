@@ -32,8 +32,15 @@ die() { note_fail "STOPPED: $*"; exit 1; }
 have() { compgen -G "$1" > /dev/null; }
 
 # ---------------------------------------------------------------- 0. preflight
-df -h . | tail -1
-[ "$(df --output=avail -BG . | tail -1 | tr -dc 0-9)" -ge 40 ] || die "less than 40 GB free"
+# The limit is the user quota, not the free disk. Peak of the study: 4 runs x 4.0 GiB (4 snapshots + final) + one
+# train_state.pt 3.6 GiB, plus results: 22 GiB. What models/heal_fw_* already hold (a rerun) is part of that peak.
+PEAK_KIB=$((22 * 1024 * 1024))
+read -r q_used q_soft < <(quota -w 2>/dev/null | awk -v d="$(df --output=source . | tail -1)" '$1 == d { sub(/\*/, "", $2); print $2, $3 }')
+[[ $q_used =~ ^[0-9]+$ && $q_soft =~ ^[1-9][0-9]*$ ]] || die "cannot read the disk quota (quota -w)"
+q_own=$(du -skc models/heal_fw_* 2>/dev/null | tail -1 | cut -f1)
+q_peak=$((q_used - ${q_own:-0} + PEAK_KIB))
+echo "quota: $((q_used / 1048576)) of $((q_soft / 1048576)) GiB used; expected peak $((q_peak / 1048576)) GiB"
+[ "$q_peak" -le "$q_soft" ] || die "expected peak $((q_peak / 1048576)) GiB does not fit the $((q_soft / 1048576)) GiB quota"
 used=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | head -1)
 [[ $used =~ ^[0-9]+$ ]] || die "nvidia-smi gave no memory figure"
 [ "$used" -lt 2000 ] || die "${used} MiB of GPU memory already in use (Lrand-fw needs about 13.4 GB of 16)"
@@ -123,6 +130,10 @@ train() {  # train <C1|Lrand>_s<seed>
   [ -f $m/ABORTED.json ] && { note_fail "$n ABORTED earlier, not retrained"; return; }
   [ -f $m/model.safetensors ] && [ ! -f $m/train_state.pt ] && { echo "$n already finished"; return; }
   [ $arm = Lrand ] && mech=(--mechanism core_loop --T 3 --T-sample 2,3,4 --core-start 8 --core-end 15)
+  # an unfinished run without a readable train_state.pt (missing, or cut off by a full quota) starts from scratch
+  if [ -d $m ] && ! $PY -c 'import sys, zipfile; sys.exit(not zipfile.is_zipfile(sys.argv[1]))' $m/train_state.pt; then
+    echo "$n: no readable train_state.pt, removing $m and starting from scratch"; rm -rf -- $m
+  fi
   [ -f $m/train_state.pt ] && r=--resume
   mkdir -p $OUT/train/$n
   run env_$n $PY - $OUT/train/$n <<'PYEOF'
