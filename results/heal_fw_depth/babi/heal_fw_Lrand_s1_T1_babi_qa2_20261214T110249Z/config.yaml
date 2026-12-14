@@ -1,0 +1,10 @@
+T: 1
+batch_size: 16
+dtype: bfloat16
+limit: null
+model: models/heal_fw_Lrand_s1
+name: heal_fw_Lrand_s1_T1
+num_fewshot: 5
+out_dir: results/heal_fw_depth/babi
+seed: 0
+task: babi_qa2

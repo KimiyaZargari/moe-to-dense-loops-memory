@@ -1,0 +1,5 @@
+[loop 6ebcb28] Add the depth-file and bAbI T-sweep evaluation of the FineWeb-healed models
+ 4 files changed, 322 insertions(+)
+ create mode 100644 results/heal_fw_depth/run_all.sh
+ create mode 100644 scripts/collect_heal_depth.py
+ create mode 100644 tests/test_heal_depth.py

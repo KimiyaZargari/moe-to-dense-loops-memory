@@ -1,0 +1,17 @@
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 21646.23it/s]
+model class GraniteForCausalLM, mechanism none, T=1, shots=5
+heal_fw_C1_s0 T=1 chains 1: acc 0.1960 +- 0.0178 nll 2.071
+heal_fw_C1_s0 T=1 chains 2: acc 0.2080 +- 0.0182 nll 2.144
+heal_fw_C1_s0 T=1 chains 3: acc 0.2100 +- 0.0182 nll 2.139
+heal_fw_C1_s0 T=1 chains 4: acc 0.2080 +- 0.0182 nll 2.271
+heal_fw_C1_s0 T=1 chains 5: acc 0.1860 +- 0.0174 nll 2.340
+heal_fw_C1_s0 T=1 chains 6: acc 0.1660 +- 0.0166 nll 2.331
+heal_fw_C1_s0 T=1 chains 7: acc 0.1520 +- 0.0161 nll 2.423
+heal_fw_C1_s0 T=1 chains 8: acc 0.1380 +- 0.0154 nll 2.393
+heal_fw_C1_s0 T=1 proofwriter 0: acc 0.4980 +- 0.0224 nll 0.940
+heal_fw_C1_s0 T=1 proofwriter 1: acc 0.4940 +- 0.0224 nll 0.939
+heal_fw_C1_s0 T=1 proofwriter 2: acc 0.5180 +- 0.0223 nll 0.867
+heal_fw_C1_s0 T=1 proofwriter 3: acc 0.5020 +- 0.0224 nll 0.884
+heal_fw_C1_s0 T=1 proofwriter 4: acc 0.4767 +- 0.0539 nll 0.853
+heal_fw_C1_s0 T=1 proofwriter 5: acc 0.5584 +- 0.0300 nll 0.857
+wrote results/heal_fw_depth/depth/heal_fw_C1_s0_20261214T104601Z
