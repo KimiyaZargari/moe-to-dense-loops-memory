@@ -1,0 +1,8 @@
+[loop ebb5916] Pre-register the FineWeb-Edu healing of Lrand-fw
+ 4 files changed, 455 insertions(+)
+ create mode 100644 results/heal_fw_distill1B/PREREG.md
+ create mode 100644 results/heal_fw_distill1B/run_all.sh
+ create mode 100644 scripts/collect_heal_lrand.py
+ create mode 100644 tests/test_heal_lrand.py
+[loop c944d65] Pre-register the FineWeb-Edu healing of Lrand-fw
+ 1 file changed, 13 insertions(+), 2 deletions(-)

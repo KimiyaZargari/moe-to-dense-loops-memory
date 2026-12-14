@@ -1,0 +1,17 @@
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 2793.41it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Overwriting default num_fewshot of leaderboard_bbh_boolean_expressions from 3 to 3
+  0%|          | 0/250 [00:00<?, ?it/s] 35%|███▍      | 87/250 [00:00<00:00, 859.33it/s] 75%|███████▍  | 187/250 [00:00<00:00, 938.31it/s]100%|██████████| 250/250 [00:00<00:00, 963.38it/s]
+Tokenizing inputs:   0%|          | 0/500 [00:00<?, ?it/s][transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Tokenizing inputs: 100%|██████████| 500/500 [00:00<00:00, 8832.42it/s]
+Running loglikelihood requests:   0%|          | 0/500 [00:00<?, ?it/s]Running loglikelihood requests:   0%|          | 1/500 [00:00<05:50,  1.42it/s]Running loglikelihood requests:  45%|████▌     | 225/500 [00:00<00:00, 372.60it/s]Running loglikelihood requests:  90%|████████▉ | 449/500 [00:00<00:00, 716.98it/s]Running loglikelihood requests: 100%|██████████| 500/500 [00:00<00:00, 517.65it/s]
+{
+ "leaderboard_bbh_boolean_expressions": {
+  "name": "leaderboard_bbh_boolean_expressions",
+  "alias": "leaderboard_bbh_boolean_expressions",
+  "sample_len": 250,
+  "acc_norm,none": 0.508,
+  "acc_norm_stderr,none": 0.03168215643141386
+ }
+}
+wrote results/heal_fw_distill1B/runs/distill_1B_leaderboard_bbh_boolean_expressions_20261213T103410Z

@@ -1,0 +1,21 @@
+start values of distill_1B (%): balanced accuracy, accuracy
+babi_qa1                                  43.5  44.3
+babi_qa2                                  22.1  21.6
+leaderboard_bbh_boolean_expressions       49.6  50.8
+arc_challenge                             29.6  29.6
+piqa                                      66.4  66.4
+babi_qa3                                  15.9  16.3
+start values of distill_1B (%): balanced accuracy, accuracy
+babi_qa1                                  43.5  44.3
+babi_qa2                                  22.1  21.6
+leaderboard_bbh_boolean_expressions       49.6  50.8
+arc_challenge                             29.6  29.6
+piqa                                      66.4  66.4
+babi_qa3                                  15.9  16.3
+start values of distill_1B (%): balanced accuracy, accuracy
+babi_qa1                                  43.5  44.3
+babi_qa2                                  22.1  21.6
+leaderboard_bbh_boolean_expressions       49.6  50.8
+arc_challenge                             29.6  29.6
+piqa                                      66.4  66.4
+babi_qa3                                  15.9  16.3

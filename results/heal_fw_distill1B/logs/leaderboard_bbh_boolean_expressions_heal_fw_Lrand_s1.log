@@ -1,0 +1,19 @@
+HF model type is neither marked as CausalLM or Seq2SeqLM.                     This is expected if your model requires `trust_remote_code=True` but may be an error otherwise.Setting backend to causal
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 3577.86it/s]
+looped model check: LoopedGraniteForCausalLM {'T': 3, 'core_end': 15, 'core_start': 8, 'kv_mode': 'fresh', 'mechanism': 'core_loop'}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Overwriting default num_fewshot of leaderboard_bbh_boolean_expressions from 3 to 3
+  0%|          | 0/250 [00:00<?, ?it/s] 35%|███▍      | 87/250 [00:00<00:00, 867.55it/s] 76%|███████▌  | 189/250 [00:00<00:00, 954.06it/s]100%|██████████| 250/250 [00:00<00:00, 972.80it/s]
+Tokenizing inputs:   0%|          | 0/500 [00:00<?, ?it/s][transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Tokenizing inputs: 100%|██████████| 500/500 [00:00<00:00, 8748.96it/s]
+Running loglikelihood requests:   0%|          | 0/500 [00:00<?, ?it/s]Running loglikelihood requests:   0%|          | 1/500 [00:00<06:08,  1.35it/s]Running loglikelihood requests:  32%|███▏      | 161/500 [00:00<00:01, 252.40it/s]Running loglikelihood requests:  64%|██████▍   | 321/500 [00:00<00:00, 482.57it/s]Running loglikelihood requests:  96%|█████████▌| 481/500 [00:01<00:00, 650.55it/s]Running loglikelihood requests: 100%|██████████| 500/500 [00:01<00:00, 445.60it/s]
+{
+ "leaderboard_bbh_boolean_expressions": {
+  "name": "leaderboard_bbh_boolean_expressions",
+  "alias": "leaderboard_bbh_boolean_expressions",
+  "sample_len": 250,
+  "acc_norm,none": 0.5,
+  "acc_norm_stderr,none": 0.031686212526223896
+ }
+}
+wrote results/heal_fw_distill1B/runs/heal_fw_Lrand_s1_leaderboard_bbh_boolean_expressions_20261214T025404Z

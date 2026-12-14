@@ -1,0 +1,409 @@
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:  87%|████████▋ | 189/218 [00:00<00:00, 1883.59it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 1965.77it/s]
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 22816.75it/s]
+student 427.9M params | mechanism none T=1 | 32,768 tok/step x 3051 steps = 100.0M tokens | groups ['decay', 'no_decay']
+step 10/3051 loss 0.5183 kl 0.3087 ce 2.4051 hid 0.0000 |g| 1.18 10491 tok/s
+step 20/3051 loss 0.5147 kl 0.3120 ce 2.3390 hid 0.0000 |g| 1.13 11007 tok/s
+step 30/3051 loss 0.5214 kl 0.3177 ce 2.3548 hid 0.0000 |g| 1.36 11003 tok/s
+step 40/3051 loss 0.5167 kl 0.3037 ce 2.4334 hid 0.0000 |g| 1.26 11003 tok/s
+step 50/3051 loss 0.5306 kl 0.3167 ce 2.4558 hid 0.0000 |g| 1.46 11002 tok/s
+step 60/3051 loss 0.5258 kl 0.3105 ce 2.4631 hid 0.0000 |g| 1.54 10983 tok/s
+step 70/3051 loss 0.5104 kl 0.3034 ce 2.3734 hid 0.0000 |g| 1.38 10976 tok/s
+step 80/3051 loss 0.5074 kl 0.2974 ce 2.3972 hid 0.0000 |g| 1.55 10977 tok/s
+step 90/3051 loss 0.5088 kl 0.3030 ce 2.3618 hid 0.0000 |g| 1.70 10977 tok/s
+step 100/3051 loss 0.5503 kl 0.3329 ce 2.5068 hid 0.0000 |g| 1.81 10977 tok/s
+step 110/3051 loss 0.5505 kl 0.3371 ce 2.4716 hid 0.0000 |g| 1.53 10975 tok/s
+step 120/3051 loss 0.5338 kl 0.3187 ce 2.4698 hid 0.0000 |g| 1.45 10976 tok/s
+step 130/3051 loss 0.5515 kl 0.3462 ce 2.3989 hid 0.0000 |g| 1.78 10973 tok/s
+step 140/3051 loss 0.5266 kl 0.3196 ce 2.3897 hid 0.0000 |g| 1.63 10973 tok/s
+step 150/3051 loss 0.5393 kl 0.3281 ce 2.4403 hid 0.0000 |g| 1.48 10973 tok/s
+step 160/3051 loss 0.5351 kl 0.3253 ce 2.4236 hid 0.0000 |g| 1.57 10975 tok/s
+step 170/3051 loss 0.5412 kl 0.3346 ce 2.4001 hid 0.0000 |g| 1.63 10975 tok/s
+step 180/3051 loss 0.5520 kl 0.3398 ce 2.4615 hid 0.0000 |g| 1.46 10974 tok/s
+step 190/3051 loss 0.5432 kl 0.3341 ce 2.4250 hid 0.0000 |g| 1.68 10974 tok/s
+step 200/3051 loss 0.5417 kl 0.3330 ce 2.4202 hid 0.0000 |g| 1.65 10973 tok/s
+step 210/3051 loss 0.5492 kl 0.3372 ce 2.4572 hid 0.0000 |g| 1.42 10973 tok/s
+step 220/3051 loss 0.5411 kl 0.3327 ce 2.4170 hid 0.0000 |g| 1.41 10973 tok/s
+step 230/3051 loss 0.5431 kl 0.3356 ce 2.4101 hid 0.0000 |g| 1.81 10972 tok/s
+step 240/3051 loss 0.5544 kl 0.3461 ce 2.4286 hid 0.0000 |g| 1.43 10972 tok/s
+step 250/3051 loss 0.5698 kl 0.3593 ce 2.4647 hid 0.0000 |g| 1.60 10972 tok/s
+step 260/3051 loss 0.5432 kl 0.3339 ce 2.4274 hid 0.0000 |g| 1.56 10973 tok/s
+step 270/3051 loss 0.5331 kl 0.3271 ce 2.3874 hid 0.0000 |g| 1.54 10972 tok/s
+step 280/3051 loss 0.5416 kl 0.3450 ce 2.3109 hid 0.0000 |g| 1.49 10971 tok/s
+step 290/3051 loss 0.5441 kl 0.3399 ce 2.3816 hid 0.0000 |g| 1.49 10974 tok/s
+step 300/3051 loss 0.5262 kl 0.3294 ce 2.2977 hid 0.0000 |g| 1.44 10974 tok/s
+step 310/3051 loss 0.5689 kl 0.3493 ce 2.5445 hid 0.0000 |g| 1.50 10973 tok/s
+step 320/3051 loss 0.5497 kl 0.3378 ce 2.4560 hid 0.0000 |g| 1.52 10972 tok/s
+step 330/3051 loss 0.5274 kl 0.3229 ce 2.3673 hid 0.0000 |g| 1.50 10973 tok/s
+step 340/3051 loss 0.5329 kl 0.3334 ce 2.3281 hid 0.0000 |g| 1.38 10972 tok/s
+step 350/3051 loss 0.5392 kl 0.3350 ce 2.3767 hid 0.0000 |g| 1.41 10962 tok/s
+step 360/3051 loss 0.5337 kl 0.3296 ce 2.3698 hid 0.0000 |g| 1.34 10972 tok/s
+step 370/3051 loss 0.5460 kl 0.3418 ce 2.3843 hid 0.0000 |g| 1.57 10971 tok/s
+step 380/3051 loss 0.5244 kl 0.3227 ce 2.3396 hid 0.0000 |g| 1.49 10974 tok/s
+step 390/3051 loss 0.5488 kl 0.3397 ce 2.4306 hid 0.0000 |g| 1.97 10973 tok/s
+step 400/3051 loss 0.5522 kl 0.3481 ce 2.3893 hid 0.0000 |g| 1.67 10974 tok/s
+step 410/3051 loss 0.5384 kl 0.3327 ce 2.3895 hid 0.0000 |g| 1.67 10974 tok/s
+step 420/3051 loss 0.5273 kl 0.3221 ce 2.3739 hid 0.0000 |g| 1.86 10927 tok/s
+step 430/3051 loss 0.5463 kl 0.3375 ce 2.4254 hid 0.0000 |g| 1.49 10974 tok/s
+step 440/3051 loss 0.5408 kl 0.3324 ce 2.4168 hid 0.0000 |g| 1.49 10973 tok/s
+step 450/3051 loss 0.5191 kl 0.3213 ce 2.2998 hid 0.0000 |g| 1.68 10973 tok/s
+step 460/3051 loss 0.5522 kl 0.3443 ce 2.4240 hid 0.0000 |g| 1.47 10973 tok/s
+step 470/3051 loss 0.5363 kl 0.3334 ce 2.3624 hid 0.0000 |g| 1.34 10973 tok/s
+step 480/3051 loss 0.5456 kl 0.3390 ce 2.4054 hid 0.0000 |g| 1.70 10973 tok/s
+step 490/3051 loss 0.6113 kl 0.4042 ce 2.4756 hid 0.0000 |g| 1.72 10974 tok/s
+step 500/3051 loss 0.5801 kl 0.3745 ce 2.4304 hid 0.0000 |g| 1.49 10971 tok/s
+step 510/3051 loss 0.5678 kl 0.3605 ce 2.4331 hid 0.0000 |g| 1.57 10972 tok/s
+step 520/3051 loss 0.5661 kl 0.3630 ce 2.3938 hid 0.0000 |g| 1.47 10971 tok/s
+step 530/3051 loss 0.5659 kl 0.3577 ce 2.4399 hid 0.0000 |g| 1.43 10971 tok/s
+step 540/3051 loss 0.5720 kl 0.3592 ce 2.4874 hid 0.0000 |g| 1.69 10971 tok/s
+step 550/3051 loss 0.5616 kl 0.3547 ce 2.4238 hid 0.0000 |g| 1.52 10973 tok/s
+step 560/3051 loss 0.5654 kl 0.3580 ce 2.4313 hid 0.0000 |g| 1.73 10970 tok/s
+step 570/3051 loss 0.5625 kl 0.3518 ce 2.4591 hid 0.0000 |g| 1.38 10971 tok/s
+step 580/3051 loss 0.5607 kl 0.3522 ce 2.4378 hid 0.0000 |g| 1.36 10971 tok/s
+step 590/3051 loss 0.5827 kl 0.3738 ce 2.4632 hid 0.0000 |g| 1.30 10972 tok/s
+step 600/3051 loss 0.5403 kl 0.3395 ce 2.3473 hid 0.0000 |g| 1.43 10974 tok/s
+step 610/3051 loss 0.5850 kl 0.3744 ce 2.4807 hid 0.0000 |g| 1.50 10971 tok/s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.07it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.06it/s]
+snapshot ckpt_20M at step 610 (19,988,480 tokens)
+Traceback (most recent call last):
+  File "/home/iailab71/zargarik1/moe-to-dense-loops-memory/.venv/lib/python3.12/site-packages/torch/serialization.py", line 1004, in save
+    _save(
+  File "/home/iailab71/zargarik1/moe-to-dense-loops-memory/.venv/lib/python3.12/site-packages/torch/serialization.py", line 1313, in _save
+    zip_file.write_record(name, storage, num_bytes)
+RuntimeError: basic_ios::clear: iostream error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/iailab71/zargarik1/moe-to-dense-loops-memory/scripts/train_loop.py", line 412, in <module>
+    main()
+  File "/home/iailab71/zargarik1/moe-to-dense-loops-memory/scripts/train_loop.py", line 397, in main
+    checkpoint()
+  File "/home/iailab71/zargarik1/moe-to-dense-loops-memory/scripts/train_loop.py", line 279, in checkpoint
+    torch.save({"student": student.state_dict(), "opt": opt.state_dict(),
+  File "/home/iailab71/zargarik1/moe-to-dense-loops-memory/.venv/lib/python3.12/site-packages/torch/serialization.py", line 1003, in save
+    with _open_zipfile_writer(f) as opened_zipfile:
+  File "/home/iailab71/zargarik1/moe-to-dense-loops-memory/.venv/lib/python3.12/site-packages/torch/serialization.py", line 835, in __exit__
+    self.file_like.write_end_of_file()
+RuntimeError: [enforce fail at inline_container.cc:672] . unexpected pos 3808804736 vs 3808804628
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:  83%|████████▎ | 180/218 [00:00<00:00, 1756.85it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 1863.87it/s]
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 23233.01it/s]
+student 427.9M params | mechanism none T=1 | 32,768 tok/step x 3051 steps = 100.0M tokens | groups ['decay', 'no_decay']
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 2181.30it/s]
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 23306.44it/s]
+student 427.9M params | mechanism none T=1 | 32,768 tok/step x 3051 steps = 100.0M tokens | groups ['decay', 'no_decay']
+step 10/3051 loss 0.5183 kl 0.3087 ce 2.4051 hid 0.0000 |g| 1.18 10552 tok/s
+step 20/3051 loss 0.5147 kl 0.3121 ce 2.3390 hid 0.0000 |g| 1.13 11008 tok/s
+step 30/3051 loss 0.5214 kl 0.3177 ce 2.3547 hid 0.0000 |g| 1.36 11004 tok/s
+step 40/3051 loss 0.5166 kl 0.3037 ce 2.4333 hid 0.0000 |g| 1.26 11002 tok/s
+step 50/3051 loss 0.5307 kl 0.3167 ce 2.4558 hid 0.0000 |g| 1.46 11004 tok/s
+step 60/3051 loss 0.5257 kl 0.3105 ce 2.4631 hid 0.0000 |g| 1.54 11002 tok/s
+step 70/3051 loss 0.5105 kl 0.3035 ce 2.3735 hid 0.0000 |g| 1.41 10983 tok/s
+step 80/3051 loss 0.5074 kl 0.2974 ce 2.3972 hid 0.0000 |g| 1.52 10977 tok/s
+step 90/3051 loss 0.5089 kl 0.3030 ce 2.3619 hid 0.0000 |g| 1.67 10977 tok/s
+step 100/3051 loss 0.5502 kl 0.3328 ce 2.5068 hid 0.0000 |g| 1.76 10980 tok/s
+step 110/3051 loss 0.5507 kl 0.3373 ce 2.4718 hid 0.0000 |g| 1.55 10977 tok/s
+step 120/3051 loss 0.5340 kl 0.3189 ce 2.4699 hid 0.0000 |g| 1.45 10976 tok/s
+step 130/3051 loss 0.5514 kl 0.3461 ce 2.3989 hid 0.0000 |g| 1.82 10973 tok/s
+step 140/3051 loss 0.5266 kl 0.3196 ce 2.3897 hid 0.0000 |g| 1.65 10976 tok/s
+step 150/3051 loss 0.5389 kl 0.3277 ce 2.4400 hid 0.0000 |g| 1.48 10973 tok/s
+step 160/3051 loss 0.5351 kl 0.3253 ce 2.4235 hid 0.0000 |g| 1.58 10975 tok/s
+step 170/3051 loss 0.5409 kl 0.3344 ce 2.3998 hid 0.0000 |g| 1.58 10974 tok/s
+step 180/3051 loss 0.5519 kl 0.3398 ce 2.4614 hid 0.0000 |g| 1.45 10974 tok/s
+step 190/3051 loss 0.5432 kl 0.3341 ce 2.4251 hid 0.0000 |g| 1.71 10972 tok/s
+step 200/3051 loss 0.5418 kl 0.3331 ce 2.4203 hid 0.0000 |g| 1.64 10973 tok/s
+step 210/3051 loss 0.5493 kl 0.3373 ce 2.4573 hid 0.0000 |g| 1.42 10974 tok/s
+step 220/3051 loss 0.5411 kl 0.3327 ce 2.4169 hid 0.0000 |g| 1.40 10972 tok/s
+step 230/3051 loss 0.5431 kl 0.3356 ce 2.4100 hid 0.0000 |g| 1.84 10973 tok/s
+step 240/3051 loss 0.5544 kl 0.3462 ce 2.4286 hid 0.0000 |g| 1.43 10974 tok/s
+step 250/3051 loss 0.5698 kl 0.3593 ce 2.4647 hid 0.0000 |g| 1.61 10975 tok/s
+step 260/3051 loss 0.5432 kl 0.3338 ce 2.4273 hid 0.0000 |g| 1.56 10974 tok/s
+step 270/3051 loss 0.5331 kl 0.3271 ce 2.3874 hid 0.0000 |g| 1.53 10974 tok/s
+step 280/3051 loss 0.5416 kl 0.3450 ce 2.3108 hid 0.0000 |g| 1.49 10971 tok/s
+step 290/3051 loss 0.5440 kl 0.3399 ce 2.3815 hid 0.0000 |g| 1.47 10975 tok/s
+step 300/3051 loss 0.5262 kl 0.3294 ce 2.2978 hid 0.0000 |g| 1.45 10973 tok/s
+step 310/3051 loss 0.5689 kl 0.3494 ce 2.5445 hid 0.0000 |g| 1.49 10975 tok/s
+step 320/3051 loss 0.5498 kl 0.3379 ce 2.4561 hid 0.0000 |g| 1.52 10975 tok/s
+step 330/3051 loss 0.5274 kl 0.3230 ce 2.3672 hid 0.0000 |g| 1.49 10974 tok/s
+step 340/3051 loss 0.5328 kl 0.3334 ce 2.3281 hid 0.0000 |g| 1.39 10974 tok/s
+step 350/3051 loss 0.5393 kl 0.3351 ce 2.3769 hid 0.0000 |g| 1.41 10974 tok/s
+step 360/3051 loss 0.5336 kl 0.3296 ce 2.3699 hid 0.0000 |g| 1.34 10973 tok/s
+step 370/3051 loss 0.5460 kl 0.3418 ce 2.3843 hid 0.0000 |g| 1.57 10973 tok/s
+step 380/3051 loss 0.5244 kl 0.3228 ce 2.3395 hid 0.0000 |g| 1.49 10973 tok/s
+step 390/3051 loss 0.5488 kl 0.3397 ce 2.4306 hid 0.0000 |g| 1.96 10972 tok/s
+step 400/3051 loss 0.5522 kl 0.3481 ce 2.3892 hid 0.0000 |g| 1.65 10973 tok/s
+step 410/3051 loss 0.5383 kl 0.3326 ce 2.3894 hid 0.0000 |g| 1.67 10974 tok/s
+step 420/3051 loss 0.5274 kl 0.3222 ce 2.3740 hid 0.0000 |g| 1.89 10931 tok/s
+step 430/3051 loss 0.5463 kl 0.3375 ce 2.4254 hid 0.0000 |g| 1.49 10976 tok/s
+step 440/3051 loss 0.5408 kl 0.3324 ce 2.4168 hid 0.0000 |g| 1.46 10976 tok/s
+step 450/3051 loss 0.5191 kl 0.3212 ce 2.2997 hid 0.0000 |g| 1.67 10976 tok/s
+step 460/3051 loss 0.5522 kl 0.3442 ce 2.4241 hid 0.0000 |g| 1.46 10976 tok/s
+step 470/3051 loss 0.5363 kl 0.3334 ce 2.3624 hid 0.0000 |g| 1.34 10976 tok/s
+step 480/3051 loss 0.5457 kl 0.3390 ce 2.4055 hid 0.0000 |g| 1.71 10974 tok/s
+step 490/3051 loss 0.6116 kl 0.4045 ce 2.4758 hid 0.0000 |g| 1.72 10974 tok/s
+step 500/3051 loss 0.5800 kl 0.3745 ce 2.4302 hid 0.0000 |g| 1.49 10974 tok/s
+step 510/3051 loss 0.5677 kl 0.3605 ce 2.4332 hid 0.0000 |g| 1.55 10974 tok/s
+step 520/3051 loss 0.5659 kl 0.3629 ce 2.3936 hid 0.0000 |g| 1.48 10975 tok/s
+step 530/3051 loss 0.5659 kl 0.3577 ce 2.4401 hid 0.0000 |g| 1.44 10974 tok/s
+step 540/3051 loss 0.5721 kl 0.3593 ce 2.4875 hid 0.0000 |g| 1.70 10975 tok/s
+step 550/3051 loss 0.5616 kl 0.3547 ce 2.4239 hid 0.0000 |g| 1.51 10975 tok/s
+step 560/3051 loss 0.5654 kl 0.3581 ce 2.4312 hid 0.0000 |g| 1.72 10974 tok/s
+step 570/3051 loss 0.5625 kl 0.3518 ce 2.4591 hid 0.0000 |g| 1.37 10976 tok/s
+step 580/3051 loss 0.5607 kl 0.3522 ce 2.4379 hid 0.0000 |g| 1.38 10974 tok/s
+step 590/3051 loss 0.5827 kl 0.3738 ce 2.4632 hid 0.0000 |g| 1.30 10976 tok/s
+step 600/3051 loss 0.5403 kl 0.3395 ce 2.3473 hid 0.0000 |g| 1.42 10977 tok/s
+step 610/3051 loss 0.5851 kl 0.3745 ce 2.4806 hid 0.0000 |g| 1.50 10973 tok/s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.17it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.16it/s]
+snapshot ckpt_20M at step 610 (19,988,480 tokens)
+step 620/3051 loss 0.5791 kl 0.3690 ce 2.4702 hid 0.0000 |g| 1.50 10181 tok/s
+step 630/3051 loss 0.5771 kl 0.3751 ce 2.3943 hid 0.0000 |g| 1.35 10970 tok/s
+step 640/3051 loss 0.5524 kl 0.3473 ce 2.3981 hid 0.0000 |g| 1.41 10977 tok/s
+step 650/3051 loss 0.5732 kl 0.3666 ce 2.4331 hid 0.0000 |g| 1.28 10974 tok/s
+step 660/3051 loss 0.5664 kl 0.3586 ce 2.4371 hid 0.0000 |g| 1.41 10968 tok/s
+step 670/3051 loss 0.5436 kl 0.3370 ce 2.4030 hid 0.0000 |g| 1.32 10972 tok/s
+step 680/3051 loss 0.5620 kl 0.3563 ce 2.4132 hid 0.0000 |g| 1.56 10972 tok/s
+step 690/3051 loss 0.5449 kl 0.3398 ce 2.3907 hid 0.0000 |g| 1.32 10975 tok/s
+step 700/3051 loss 0.5549 kl 0.3529 ce 2.3723 hid 0.0000 |g| 1.49 10974 tok/s
+step 710/3051 loss 0.5840 kl 0.3737 ce 2.4773 hid 0.0000 |g| 1.42 10974 tok/s
+step 720/3051 loss 0.5584 kl 0.3481 ce 2.4511 hid 0.0000 |g| 1.54 10974 tok/s
+step 730/3051 loss 0.5364 kl 0.3339 ce 2.3585 hid 0.0000 |g| 1.31 10971 tok/s
+step 740/3051 loss 0.5629 kl 0.3564 ce 2.4213 hid 0.0000 |g| 1.55 10971 tok/s
+step 750/3051 loss 0.5837 kl 0.3709 ce 2.4989 hid 0.0000 |g| 1.90 10971 tok/s
+step 760/3051 loss 0.5667 kl 0.3589 ce 2.4363 hid 0.0000 |g| 1.35 10976 tok/s
+step 770/3051 loss 0.5655 kl 0.3521 ce 2.4867 hid 0.0000 |g| 1.43 10974 tok/s
+step 780/3051 loss 0.5481 kl 0.3483 ce 2.3461 hid 0.0000 |g| 1.62 10971 tok/s
+step 790/3051 loss 0.5909 kl 0.3805 ce 2.4839 hid 0.0000 |g| 1.99 10973 tok/s
+step 800/3051 loss 0.5471 kl 0.3381 ce 2.4284 hid 0.0000 |g| 1.36 10974 tok/s
+step 810/3051 loss 0.5652 kl 0.3557 ce 2.4506 hid 0.0000 |g| 1.60 10928 tok/s
+step 820/3051 loss 0.5582 kl 0.3477 ce 2.4533 hid 0.0000 |g| 1.22 10971 tok/s
+step 830/3051 loss 0.5628 kl 0.3500 ce 2.4775 hid 0.0000 |g| 1.40 10970 tok/s
+step 840/3051 loss 0.5811 kl 0.3700 ce 2.4809 hid 0.0000 |g| 1.46 10973 tok/s
+step 850/3051 loss 0.5559 kl 0.3509 ce 2.4010 hid 0.0000 |g| 1.31 10972 tok/s
+step 860/3051 loss 0.5690 kl 0.3581 ce 2.4674 hid 0.0000 |g| 1.94 10973 tok/s
+step 870/3051 loss 0.5603 kl 0.3532 ce 2.4249 hid 0.0000 |g| 1.38 10972 tok/s
+step 880/3051 loss 0.5430 kl 0.3400 ce 2.3700 hid 0.0000 |g| 1.35 10972 tok/s
+step 890/3051 loss 0.5539 kl 0.3411 ce 2.4696 hid 0.0000 |g| 1.30 10972 tok/s
+step 900/3051 loss 0.5671 kl 0.3519 ce 2.5035 hid 0.0000 |g| 1.36 10972 tok/s
+step 910/3051 loss 0.5529 kl 0.3439 ce 2.4337 hid 0.0000 |g| 1.47 10971 tok/s
+step 920/3051 loss 0.5687 kl 0.3594 ce 2.4515 hid 0.0000 |g| 1.49 10972 tok/s
+step 930/3051 loss 0.5492 kl 0.3395 ce 2.4365 hid 0.0000 |g| 1.49 10973 tok/s
+step 940/3051 loss 0.5753 kl 0.3613 ce 2.5014 hid 0.0000 |g| 1.58 10971 tok/s
+step 950/3051 loss 0.5735 kl 0.3620 ce 2.4773 hid 0.0000 |g| 3.61 10969 tok/s
+step 960/3051 loss 0.5606 kl 0.3578 ce 2.3858 hid 0.0000 |g| 1.40 10972 tok/s
+step 970/3051 loss 0.5423 kl 0.3341 ce 2.4157 hid 0.0000 |g| 1.30 10974 tok/s
+step 980/3051 loss 0.5583 kl 0.3493 ce 2.4390 hid 0.0000 |g| 1.42 10973 tok/s
+step 990/3051 loss 0.5339 kl 0.3275 ce 2.3913 hid 0.0000 |g| 1.43 10973 tok/s
+step 1000/3051 loss 0.5424 kl 0.3340 ce 2.4178 hid 0.0000 |g| 1.44 10973 tok/s
+step 1010/3051 loss 0.5679 kl 0.3564 ce 2.4721 hid 0.0000 |g| 1.34 10975 tok/s
+step 1020/3051 loss 0.5574 kl 0.3575 ce 2.3566 hid 0.0000 |g| 1.41 10974 tok/s
+step 1030/3051 loss 0.5734 kl 0.3662 ce 2.4380 hid 0.0000 |g| 1.35 10975 tok/s
+step 1040/3051 loss 0.5450 kl 0.3370 ce 2.4174 hid 0.0000 |g| 1.28 10973 tok/s
+step 1050/3051 loss 0.5468 kl 0.3392 ce 2.4153 hid 0.0000 |g| 1.33 10975 tok/s
+step 1060/3051 loss 0.5503 kl 0.3480 ce 2.3712 hid 0.0000 |g| 1.39 10972 tok/s
+step 1070/3051 loss 0.5594 kl 0.3513 ce 2.4325 hid 0.0000 |g| 1.43 10972 tok/s
+step 1080/3051 loss 0.5662 kl 0.3529 ce 2.4863 hid 0.0000 |g| 1.40 10972 tok/s
+step 1090/3051 loss 0.5403 kl 0.3300 ce 2.4331 hid 0.0000 |g| 1.29 10971 tok/s
+step 1100/3051 loss 0.5518 kl 0.3419 ce 2.4409 hid 0.0000 |g| 1.29 10973 tok/s
+step 1110/3051 loss 0.5639 kl 0.3570 ce 2.4262 hid 0.0000 |g| 1.33 10972 tok/s
+step 1120/3051 loss 0.5417 kl 0.3331 ce 2.4194 hid 0.0000 |g| 1.37 10973 tok/s
+step 1130/3051 loss 0.5287 kl 0.3226 ce 2.3833 hid 0.0000 |g| 1.37 10971 tok/s
+step 1140/3051 loss 0.5543 kl 0.3435 ce 2.4515 hid 0.0000 |g| 1.42 10973 tok/s
+step 1150/3051 loss 0.5274 kl 0.3262 ce 2.3383 hid 0.0000 |g| 1.44 10972 tok/s
+step 1160/3051 loss 0.5348 kl 0.3286 ce 2.3915 hid 0.0000 |g| 1.40 10973 tok/s
+step 1170/3051 loss 0.5414 kl 0.3375 ce 2.3762 hid 0.0000 |g| 1.34 10972 tok/s
+step 1180/3051 loss 0.5310 kl 0.3260 ce 2.3759 hid 0.0000 |g| 1.14 10973 tok/s
+step 1190/3051 loss 0.5495 kl 0.3377 ce 2.4556 hid 0.0000 |g| 1.19 10976 tok/s
+step 1200/3051 loss 0.5289 kl 0.3249 ce 2.3648 hid 0.0000 |g| 1.25 10976 tok/s
+step 1210/3051 loss 0.5349 kl 0.3276 ce 2.4007 hid 0.0000 |g| 1.67 10975 tok/s
+step 1220/3051 loss 0.5343 kl 0.3320 ce 2.3555 hid 0.0000 |g| 2.13 10975 tok/s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.20it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.19it/s]
+snapshot ckpt_40M at step 1220 (39,976,960 tokens)
+step 1230/3051 loss 0.5362 kl 0.3342 ce 2.3536 hid 0.0000 |g| 1.49 9840 tok/s
+step 1240/3051 loss 0.5292 kl 0.3257 ce 2.3611 hid 0.0000 |g| 1.33 10976 tok/s
+step 1250/3051 loss 0.5432 kl 0.3351 ce 2.4155 hid 0.0000 |g| 1.36 10977 tok/s
+step 1260/3051 loss 0.5279 kl 0.3322 ce 2.2892 hid 0.0000 |g| 1.27 10974 tok/s
+step 1270/3051 loss 0.5269 kl 0.3253 ce 2.3411 hid 0.0000 |g| 1.31 10976 tok/s
+step 1280/3051 loss 0.5314 kl 0.3242 ce 2.3965 hid 0.0000 |g| 1.47 10975 tok/s
+step 1290/3051 loss 0.5306 kl 0.3262 ce 2.3702 hid 0.0000 |g| 1.21 10975 tok/s
+step 1300/3051 loss 0.5280 kl 0.3227 ce 2.3762 hid 0.0000 |g| 1.19 10973 tok/s
+step 1310/3051 loss 0.5317 kl 0.3310 ce 2.3385 hid 0.0000 |g| 1.28 10974 tok/s
+step 1320/3051 loss 0.5383 kl 0.3376 ce 2.3439 hid 0.0000 |g| 1.23 10975 tok/s
+step 1330/3051 loss 0.5378 kl 0.3329 ce 2.3819 hid 0.0000 |g| 1.26 10972 tok/s
+step 1340/3051 loss 0.5514 kl 0.3479 ce 2.3821 hid 0.0000 |g| 1.33 10973 tok/s
+step 1350/3051 loss 0.5141 kl 0.3104 ce 2.3473 hid 0.0000 |g| 1.24 10972 tok/s
+step 1360/3051 loss 0.5343 kl 0.3273 ce 2.3974 hid 0.0000 |g| 1.29 10974 tok/s
+step 1370/3051 loss 0.5625 kl 0.3504 ce 2.4714 hid 0.0000 |g| 1.44 10974 tok/s
+step 1380/3051 loss 0.5506 kl 0.3384 ce 2.4601 hid 0.0000 |g| 1.40 10971 tok/s
+step 1390/3051 loss 0.5549 kl 0.3479 ce 2.4176 hid 0.0000 |g| 1.42 10973 tok/s
+step 1400/3051 loss 0.5535 kl 0.3486 ce 2.3982 hid 0.0000 |g| 1.50 10973 tok/s
+step 1410/3051 loss 0.5479 kl 0.3357 ce 2.4575 hid 0.0000 |g| 1.43 10972 tok/s
+step 1420/3051 loss 0.5434 kl 0.3351 ce 2.4176 hid 0.0000 |g| 1.22 10973 tok/s
+step 1430/3051 loss 0.5395 kl 0.3371 ce 2.3610 hid 0.0000 |g| 1.42 10974 tok/s
+step 1440/3051 loss 0.5439 kl 0.3415 ce 2.3661 hid 0.0000 |g| 1.34 10972 tok/s
+step 1450/3051 loss 0.5447 kl 0.3399 ce 2.3880 hid 0.0000 |g| 1.34 10973 tok/s
+step 1460/3051 loss 0.5725 kl 0.3708 ce 2.3881 hid 0.0000 |g| 1.25 10973 tok/s
+step 1470/3051 loss 0.5487 kl 0.3424 ce 2.4060 hid 0.0000 |g| 1.30 10972 tok/s
+step 1480/3051 loss 0.5479 kl 0.3330 ce 2.4823 hid 0.0000 |g| 1.20 10972 tok/s
+step 1490/3051 loss 0.5493 kl 0.3449 ce 2.3894 hid 0.0000 |g| 1.22 10973 tok/s
+step 1500/3051 loss 0.5423 kl 0.3377 ce 2.3830 hid 0.0000 |g| 1.11 10971 tok/s
+step 1510/3051 loss 0.5399 kl 0.3306 ce 2.4238 hid 0.0000 |g| 1.43 10973 tok/s
+step 1520/3051 loss 0.5597 kl 0.3537 ce 2.4140 hid 0.0000 |g| 1.38 10973 tok/s
+step 1530/3051 loss 0.5404 kl 0.3304 ce 2.4305 hid 0.0000 |g| 1.35 10973 tok/s
+step 1540/3051 loss 0.5736 kl 0.3640 ce 2.4604 hid 0.0000 |g| 2.01 10973 tok/s
+step 1550/3051 loss 0.5576 kl 0.3513 ce 2.4149 hid 0.0000 |g| 1.63 10972 tok/s
+step 1560/3051 loss 0.5504 kl 0.3484 ce 2.3678 hid 0.0000 |g| 1.28 10972 tok/s
+step 1570/3051 loss 0.5441 kl 0.3325 ce 2.4490 hid 0.0000 |g| 1.19 10972 tok/s
+step 1580/3051 loss 0.5417 kl 0.3290 ce 2.4557 hid 0.0000 |g| 1.31 10973 tok/s
+step 1590/3051 loss 0.5282 kl 0.3216 ce 2.3875 hid 0.0000 |g| 1.34 10971 tok/s
+step 1600/3051 loss 0.5294 kl 0.3240 ce 2.3782 hid 0.0000 |g| 1.27 10972 tok/s
+step 1610/3051 loss 0.5413 kl 0.3343 ce 2.4045 hid 0.0000 |g| 1.15 10974 tok/s
+step 1620/3051 loss 0.5429 kl 0.3310 ce 2.4498 hid 0.0000 |g| 1.18 10973 tok/s
+step 1630/3051 loss 0.5388 kl 0.3280 ce 2.4357 hid 0.0000 |g| 1.15 10973 tok/s
+step 1640/3051 loss 0.5339 kl 0.3245 ce 2.4179 hid 0.0000 |g| 1.20 10930 tok/s
+step 1650/3051 loss 0.5508 kl 0.3375 ce 2.4704 hid 0.0000 |g| 1.18 10974 tok/s
+step 1660/3051 loss 0.5310 kl 0.3218 ce 2.4132 hid 0.0000 |g| 1.17 10972 tok/s
+step 1670/3051 loss 0.5652 kl 0.3548 ce 2.4590 hid 0.0000 |g| 1.57 10973 tok/s
+step 1680/3051 loss 0.5453 kl 0.3364 ce 2.4261 hid 0.0000 |g| 1.59 10974 tok/s
+step 1690/3051 loss 0.5537 kl 0.3439 ce 2.4420 hid 0.0000 |g| 1.24 10973 tok/s
+step 1700/3051 loss 0.5407 kl 0.3325 ce 2.4147 hid 0.0000 |g| 1.19 10972 tok/s
+step 1710/3051 loss 0.5306 kl 0.3249 ce 2.3823 hid 0.0000 |g| 1.23 10974 tok/s
+step 1720/3051 loss 0.5501 kl 0.3371 ce 2.4674 hid 0.0000 |g| 1.21 10972 tok/s
+step 1730/3051 loss 0.5498 kl 0.3289 ce 2.5379 hid 0.0000 |g| 1.26 10973 tok/s
+step 1740/3051 loss 0.5407 kl 0.3353 ce 2.3892 hid 0.0000 |g| 1.34 10975 tok/s
+step 1750/3051 loss 0.5381 kl 0.3290 ce 2.4192 hid 0.0000 |g| 1.17 10972 tok/s
+step 1760/3051 loss 0.5475 kl 0.3355 ce 2.4557 hid 0.0000 |g| 1.26 10972 tok/s
+step 1770/3051 loss 0.5554 kl 0.3519 ce 2.3869 hid 0.0000 |g| 1.39 10972 tok/s
+step 1780/3051 loss 0.5408 kl 0.3335 ce 2.4065 hid 0.0000 |g| 1.40 10969 tok/s
+step 1790/3051 loss 0.5367 kl 0.3263 ce 2.4297 hid 0.0000 |g| 1.22 10972 tok/s
+step 1800/3051 loss 0.5270 kl 0.3147 ce 2.4380 hid 0.0000 |g| 1.19 10975 tok/s
+step 1810/3051 loss 0.5291 kl 0.3242 ce 2.3736 hid 0.0000 |g| 1.21 10974 tok/s
+step 1820/3051 loss 0.5355 kl 0.3298 ce 2.3876 hid 0.0000 |g| 1.10 10974 tok/s
+step 1830/3051 loss 0.5377 kl 0.3302 ce 2.4053 hid 0.0000 |g| 1.93 10974 tok/s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.21it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.20it/s]
+snapshot ckpt_60M at step 1831 (59,998,208 tokens)
+step 1840/3051 loss 0.5543 kl 0.3456 ce 2.4320 hid 0.0000 |g| 1.38 9888 tok/s
+step 1850/3051 loss 0.5352 kl 0.3234 ce 2.4407 hid 0.0000 |g| 1.33 10973 tok/s
+step 1860/3051 loss 0.5293 kl 0.3265 ce 2.3547 hid 0.0000 |g| 1.17 10973 tok/s
+step 1870/3051 loss 0.5252 kl 0.3147 ce 2.4199 hid 0.0000 |g| 1.12 10974 tok/s
+step 1880/3051 loss 0.5427 kl 0.3356 ce 2.4068 hid 0.0000 |g| 1.25 10972 tok/s
+step 1890/3051 loss 0.5247 kl 0.3185 ce 2.3802 hid 0.0000 |g| 1.17 10972 tok/s
+step 1900/3051 loss 0.5208 kl 0.3143 ce 2.3796 hid 0.0000 |g| 1.19 10973 tok/s
+step 1910/3051 loss 0.5743 kl 0.3613 ce 2.4911 hid 0.0000 |g| 1.23 10974 tok/s
+step 1920/3051 loss 0.5296 kl 0.3216 ce 2.4015 hid 0.0000 |g| 1.22 10973 tok/s
+step 1930/3051 loss 0.5254 kl 0.3215 ce 2.3600 hid 0.0000 |g| 1.11 10972 tok/s
+step 1940/3051 loss 0.5197 kl 0.3124 ce 2.3859 hid 0.0000 |g| 1.17 10971 tok/s
+step 1950/3051 loss 0.5328 kl 0.3286 ce 2.3709 hid 0.0000 |g| 1.21 10970 tok/s
+step 1960/3051 loss 0.5248 kl 0.3172 ce 2.3926 hid 0.0000 |g| 1.25 10971 tok/s
+step 1970/3051 loss 0.5354 kl 0.3232 ce 2.4451 hid 0.0000 |g| 1.28 10974 tok/s
+step 1980/3051 loss 0.5220 kl 0.3171 ce 2.3659 hid 0.0000 |g| 1.25 10971 tok/s
+step 1990/3051 loss 0.5246 kl 0.3155 ce 2.4061 hid 0.0000 |g| 1.31 10971 tok/s
+step 2000/3051 loss 0.5331 kl 0.3236 ce 2.4183 hid 0.0000 |g| 1.16 10972 tok/s
+step 2010/3051 loss 0.5146 kl 0.3017 ce 2.4308 hid 0.0000 |g| 1.11 10971 tok/s
+step 2020/3051 loss 0.5481 kl 0.3346 ce 2.4701 hid 0.0000 |g| 1.22 10981 tok/s
+step 2030/3051 loss 0.5166 kl 0.3091 ce 2.3845 hid 0.0000 |g| 1.35 10973 tok/s
+step 2040/3051 loss 0.5195 kl 0.3172 ce 2.3399 hid 0.0000 |g| 1.30 10930 tok/s
+step 2050/3051 loss 0.5351 kl 0.3319 ce 2.3641 hid 0.0000 |g| 1.16 10976 tok/s
+step 2060/3051 loss 0.5233 kl 0.3165 ce 2.3840 hid 0.0000 |g| 1.34 10975 tok/s
+step 2070/3051 loss 0.4961 kl 0.3016 ce 2.2459 hid 0.0000 |g| 1.17 10977 tok/s
+step 2080/3051 loss 0.5170 kl 0.3117 ce 2.3652 hid 0.0000 |g| 1.16 10973 tok/s
+step 2090/3051 loss 0.5291 kl 0.3191 ce 2.4187 hid 0.0000 |g| 1.21 10976 tok/s
+step 2100/3051 loss 0.5048 kl 0.3040 ce 2.3120 hid 0.0000 |g| 1.21 10975 tok/s
+step 2110/3051 loss 0.5028 kl 0.3006 ce 2.3222 hid 0.0000 |g| 1.13 10974 tok/s
+step 2120/3051 loss 0.5191 kl 0.3149 ce 2.3575 hid 0.0000 |g| 1.14 10974 tok/s
+step 2130/3051 loss 0.5109 kl 0.3091 ce 2.3263 hid 0.0000 |g| 1.08 10975 tok/s
+step 2140/3051 loss 0.5019 kl 0.3015 ce 2.3052 hid 0.0000 |g| 1.12 10977 tok/s
+step 2150/3051 loss 0.5114 kl 0.3093 ce 2.3305 hid 0.0000 |g| 1.25 10975 tok/s
+step 2160/3051 loss 0.5307 kl 0.3289 ce 2.3468 hid 0.0000 |g| 1.22 10975 tok/s
+step 2170/3051 loss 0.5066 kl 0.3020 ce 2.3484 hid 0.0000 |g| 1.23 10975 tok/s
+step 2180/3051 loss 0.5188 kl 0.3151 ce 2.3518 hid 0.0000 |g| 1.82 10975 tok/s
+step 2190/3051 loss 0.5056 kl 0.3081 ce 2.2833 hid 0.0000 |g| 1.14 10976 tok/s
+step 2200/3051 loss 0.5141 kl 0.3106 ce 2.3457 hid 0.0000 |g| 1.21 10974 tok/s
+step 2210/3051 loss 0.5022 kl 0.2952 ce 2.3649 hid 0.0000 |g| 1.24 10977 tok/s
+step 2220/3051 loss 0.5209 kl 0.3124 ce 2.3970 hid 0.0000 |g| 1.17 10976 tok/s
+step 2230/3051 loss 0.5161 kl 0.3097 ce 2.3739 hid 0.0000 |g| 1.58 10976 tok/s
+step 2240/3051 loss 0.5412 kl 0.3296 ce 2.4461 hid 0.0000 |g| 1.21 10975 tok/s
+step 2250/3051 loss 0.5332 kl 0.3193 ce 2.4587 hid 0.0000 |g| 1.22 10972 tok/s
+step 2260/3051 loss 0.5497 kl 0.3288 ce 2.5373 hid 0.0000 |g| 1.17 10973 tok/s
+step 2270/3051 loss 0.5300 kl 0.3227 ce 2.3957 hid 0.0000 |g| 1.26 10974 tok/s
+step 2280/3051 loss 0.5530 kl 0.3355 ce 2.5104 hid 0.0000 |g| 1.35 10975 tok/s
+step 2290/3051 loss 0.5307 kl 0.3257 ce 2.3754 hid 0.0000 |g| 1.28 10974 tok/s
+step 2300/3051 loss 0.5290 kl 0.3197 ce 2.4127 hid 0.0000 |g| 1.45 10974 tok/s
+step 2310/3051 loss 0.5706 kl 0.3642 ce 2.4290 hid 0.0000 |g| 1.25 10976 tok/s
+step 2320/3051 loss 0.5397 kl 0.3325 ce 2.4037 hid 0.0000 |g| 1.10 10973 tok/s
+step 2330/3051 loss 0.5135 kl 0.3024 ce 2.4130 hid 0.0000 |g| 1.13 10974 tok/s
+step 2340/3051 loss 0.5250 kl 0.3174 ce 2.3929 hid 0.0000 |g| 1.20 10972 tok/s
+step 2350/3051 loss 0.5250 kl 0.3201 ce 2.3698 hid 0.0000 |g| 1.24 10972 tok/s
+step 2360/3051 loss 0.5319 kl 0.3223 ce 2.4181 hid 0.0000 |g| 1.35 10974 tok/s
+step 2370/3051 loss 0.5300 kl 0.3302 ce 2.3274 hid 0.0000 |g| 1.09 10974 tok/s
+step 2380/3051 loss 0.5513 kl 0.3383 ce 2.4687 hid 0.0000 |g| 1.18 10972 tok/s
+step 2390/3051 loss 0.5365 kl 0.3299 ce 2.3960 hid 0.0000 |g| 1.46 10973 tok/s
+step 2400/3051 loss 0.5492 kl 0.3390 ce 2.4411 hid 0.0000 |g| 1.18 10972 tok/s
+step 2410/3051 loss 0.5239 kl 0.3138 ce 2.4151 hid 0.0000 |g| 1.26 10972 tok/s
+step 2420/3051 loss 0.5283 kl 0.3172 ce 2.4288 hid 0.0000 |g| 1.11 10973 tok/s
+step 2430/3051 loss 0.5124 kl 0.3114 ce 2.3217 hid 0.0000 |g| 1.18 10975 tok/s
+step 2440/3051 loss 0.5120 kl 0.3109 ce 2.3222 hid 0.0000 |g| 1.11 10975 tok/s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.21it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.20it/s]
+snapshot ckpt_80M at step 2441 (79,986,688 tokens)
+step 2450/3051 loss 0.5209 kl 0.3136 ce 2.3870 hid 0.0000 |g| 1.25 9841 tok/s
+step 2460/3051 loss 0.5430 kl 0.3188 ce 2.5603 hid 0.0000 |g| 1.11 10974 tok/s
+step 2470/3051 loss 0.5344 kl 0.3180 ce 2.4829 hid 0.0000 |g| 1.42 10972 tok/s
+step 2480/3051 loss 0.5137 kl 0.3048 ce 2.3943 hid 0.0000 |g| 1.24 10973 tok/s
+step 2490/3051 loss 0.5285 kl 0.3202 ce 2.4028 hid 0.0000 |g| 1.14 10973 tok/s
+step 2500/3051 loss 0.5144 kl 0.3063 ce 2.3881 hid 0.0000 |g| 1.13 10974 tok/s
+step 2510/3051 loss 0.5182 kl 0.3181 ce 2.3189 hid 0.0000 |g| 1.28 10974 tok/s
+step 2520/3051 loss 0.5223 kl 0.3133 ce 2.4033 hid 0.0000 |g| 1.37 10975 tok/s
+step 2530/3051 loss 0.5096 kl 0.2968 ce 2.4246 hid 0.0000 |g| 1.11 10974 tok/s
+step 2540/3051 loss 0.5228 kl 0.3135 ce 2.4061 hid 0.0000 |g| 1.07 10973 tok/s
+step 2550/3051 loss 0.4730 kl 0.2763 ce 2.2430 hid 0.0000 |g| 1.10 10975 tok/s
+step 2560/3051 loss 0.5160 kl 0.2994 ce 2.4656 hid 0.0000 |g| 1.03 10975 tok/s
+step 2570/3051 loss 0.5195 kl 0.3064 ce 2.4368 hid 0.0000 |g| 1.32 10974 tok/s
+step 2580/3051 loss 0.5214 kl 0.3067 ce 2.4537 hid 0.0000 |g| 1.12 10974 tok/s
+step 2590/3051 loss 0.5051 kl 0.2990 ce 2.3594 hid 0.0000 |g| 1.22 10974 tok/s
+step 2600/3051 loss 0.5249 kl 0.3133 ce 2.4297 hid 0.0000 |g| 1.04 10974 tok/s
+step 2610/3051 loss 0.5218 kl 0.3092 ce 2.4350 hid 0.0000 |g| 1.14 10973 tok/s
+step 2620/3051 loss 0.5185 kl 0.3058 ce 2.4323 hid 0.0000 |g| 1.03 10974 tok/s
+step 2630/3051 loss 0.5323 kl 0.3188 ce 2.4544 hid 0.0000 |g| 1.24 10975 tok/s
+step 2640/3051 loss 0.5130 kl 0.2989 ce 2.4402 hid 0.0000 |g| 1.13 10975 tok/s
+step 2650/3051 loss 0.5091 kl 0.2979 ce 2.4101 hid 0.0000 |g| 1.05 10973 tok/s
+step 2660/3051 loss 0.5236 kl 0.3186 ce 2.3680 hid 0.0000 |g| 1.28 10974 tok/s
+step 2670/3051 loss 0.5088 kl 0.2995 ce 2.3928 hid 0.0000 |g| 1.21 10973 tok/s
+step 2680/3051 loss 0.5079 kl 0.3060 ce 2.3252 hid 0.0000 |g| 1.06 10973 tok/s
+step 2690/3051 loss 0.5249 kl 0.3133 ce 2.4298 hid 0.0000 |g| 1.12 10972 tok/s
+step 2700/3051 loss 0.5045 kl 0.2978 ce 2.3648 hid 0.0000 |g| 1.13 10973 tok/s
+step 2710/3051 loss 0.4927 kl 0.2884 ce 2.3317 hid 0.0000 |g| 1.20 10973 tok/s
+step 2720/3051 loss 0.5137 kl 0.3024 ce 2.4156 hid 0.0000 |g| 1.12 10974 tok/s
+step 2730/3051 loss 0.5113 kl 0.2996 ce 2.4170 hid 0.0000 |g| 1.07 10974 tok/s
+step 2740/3051 loss 0.4996 kl 0.2888 ce 2.3971 hid 0.0000 |g| 1.07 10973 tok/s
+step 2750/3051 loss 0.5135 kl 0.3078 ce 2.3654 hid 0.0000 |g| 1.13 10973 tok/s
+step 2760/3051 loss 0.5000 kl 0.2901 ce 2.3891 hid 0.0000 |g| 1.05 10973 tok/s
+step 2770/3051 loss 0.5448 kl 0.3303 ce 2.4752 hid 0.0000 |g| 1.18 10973 tok/s
+step 2780/3051 loss 0.5002 kl 0.2931 ce 2.3645 hid 0.0000 |g| 1.38 10973 tok/s
+step 2790/3051 loss 0.4951 kl 0.2866 ce 2.3714 hid 0.0000 |g| 1.07 10974 tok/s
+step 2800/3051 loss 0.5367 kl 0.3321 ce 2.3777 hid 0.0000 |g| 1.07 10973 tok/s
+step 2810/3051 loss 0.5109 kl 0.2978 ce 2.4287 hid 0.0000 |g| 1.05 10972 tok/s
+step 2820/3051 loss 0.5047 kl 0.2965 ce 2.3782 hid 0.0000 |g| 1.06 10974 tok/s
+step 2830/3051 loss 0.5075 kl 0.3003 ce 2.3717 hid 0.0000 |g| 1.14 10973 tok/s
+step 2840/3051 loss 0.5431 kl 0.3273 ce 2.4854 hid 0.0000 |g| 1.08 10974 tok/s
+step 2850/3051 loss 0.5323 kl 0.3152 ce 2.4860 hid 0.0000 |g| 1.09 10974 tok/s
+step 2860/3051 loss 0.5064 kl 0.2974 ce 2.3873 hid 0.0000 |g| 1.06 10928 tok/s
+step 2870/3051 loss 0.5011 kl 0.2914 ce 2.3881 hid 0.0000 |g| 1.12 10973 tok/s
+step 2880/3051 loss 0.5065 kl 0.2913 ce 2.4434 hid 0.0000 |g| 1.24 10972 tok/s
+step 2890/3051 loss 0.4981 kl 0.2946 ce 2.3299 hid 0.0000 |g| 1.12 10973 tok/s
+step 2900/3051 loss 0.4963 kl 0.2929 ce 2.3276 hid 0.0000 |g| 1.24 10974 tok/s
+step 2910/3051 loss 0.4995 kl 0.3021 ce 2.2762 hid 0.0000 |g| 1.06 10972 tok/s
+step 2920/3051 loss 0.4921 kl 0.2936 ce 2.2783 hid 0.0000 |g| 1.12 10973 tok/s
+step 2930/3051 loss 0.4996 kl 0.2939 ce 2.3510 hid 0.0000 |g| 1.11 10972 tok/s
+step 2940/3051 loss 0.5123 kl 0.3069 ce 2.3611 hid 0.0000 |g| 1.35 10973 tok/s
+step 2950/3051 loss 0.4822 kl 0.2815 ce 2.2882 hid 0.0000 |g| 1.03 10973 tok/s
+step 2960/3051 loss 0.4954 kl 0.2942 ce 2.3062 hid 0.0000 |g| 1.08 10973 tok/s
+step 2970/3051 loss 0.4878 kl 0.2896 ce 2.2713 hid 0.0000 |g| 1.16 10974 tok/s
+step 2980/3051 loss 0.4946 kl 0.2934 ce 2.3050 hid 0.0000 |g| 1.01 10975 tok/s
+step 2990/3051 loss 0.4997 kl 0.2950 ce 2.3423 hid 0.0000 |g| 1.12 10975 tok/s
+step 3000/3051 loss 0.5006 kl 0.3010 ce 2.2970 hid 0.0000 |g| 1.19 10974 tok/s
+step 3010/3051 loss 0.4971 kl 0.3001 ce 2.2699 hid 0.0000 |g| 1.51 10974 tok/s
+step 3020/3051 loss 0.4959 kl 0.3032 ce 2.2305 hid 0.0000 |g| 1.17 10973 tok/s
+step 3030/3051 loss 0.4889 kl 0.2883 ce 2.2939 hid 0.0000 |g| 1.29 10975 tok/s
+step 3040/3051 loss 0.4932 kl 0.2940 ce 2.2852 hid 0.0000 |g| 1.06 10972 tok/s
+step 3050/3051 loss 0.4760 kl 0.2860 ce 2.1867 hid 0.0000 |g| 1.02 10973 tok/s
+step 3051/3051 loss 0.5355 kl 0.3402 ce 2.2935 hid 0.0000 |g| 1.32 5684 tok/s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.71it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.70it/s]
+saved models/heal_fw_C1_s0

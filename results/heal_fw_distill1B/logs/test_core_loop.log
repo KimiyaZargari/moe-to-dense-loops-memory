@@ -1,0 +1,51 @@
+ok test_t1_identity
+ok test_t1_identity_keeps_fp32_rope_buffers
+ok test_no_new_params_and_call_counts
+ok test_semantics_plain_repetition
+ok test_kv_cache_equivalence
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 1016.06it/s]
+Loading weights:   0%|          | 0/56 [00:00<?, ?it/s]Loading weights: 100%|██████████| 56/56 [00:00<00:00, 19950.82it/s]
+ok test_kv_cache_more_passes_than_config
+ok test_grads_nonzero
+ok test_grad_checkpointing_same_gradients
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 1453.33it/s]
+Loading weights:   0%|          | 0/56 [00:00<?, ?it/s]Loading weights: 100%|██████████| 56/56 [00:00<00:00, 21024.08it/s]
+ok test_roundtrip_and_verify
+ok test_flop_ratio
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 1427.61it/s]
+Loading weights:   0%|          | 0/56 [00:00<?, ?it/s]Loading weights: 100%|██████████| 56/56 [00:00<00:00, 22410.17it/s]
+ok test_old_checkpoint_config_and_unsupported_mechanism
+ok test_t1_identity
+ok test_t1_identity_keeps_fp32_rope_buffers
+ok test_no_new_params_and_call_counts
+ok test_semantics_plain_repetition
+ok test_kv_cache_equivalence
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 966.65it/s]
+Loading weights:   0%|          | 0/56 [00:00<?, ?it/s]Loading weights: 100%|██████████| 56/56 [00:00<00:00, 21823.01it/s]
+ok test_kv_cache_more_passes_than_config
+ok test_grads_nonzero
+ok test_grad_checkpointing_same_gradients
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 1421.32it/s]
+Loading weights:   0%|          | 0/56 [00:00<?, ?it/s]Loading weights: 100%|██████████| 56/56 [00:00<00:00, 23730.15it/s]
+ok test_roundtrip_and_verify
+ok test_flop_ratio
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 1352.56it/s]
+Loading weights:   0%|          | 0/56 [00:00<?, ?it/s]Loading weights: 100%|██████████| 56/56 [00:00<00:00, 23104.57it/s]
+ok test_old_checkpoint_config_and_unsupported_mechanism
+ok test_t1_identity
+ok test_t1_identity_keeps_fp32_rope_buffers
+ok test_no_new_params_and_call_counts
+ok test_semantics_plain_repetition
+ok test_kv_cache_equivalence
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 1144.42it/s]
+Loading weights:   0%|          | 0/56 [00:00<?, ?it/s]Loading weights: 100%|██████████| 56/56 [00:00<00:00, 21604.21it/s]
+ok test_kv_cache_more_passes_than_config
+ok test_grads_nonzero
+ok test_grad_checkpointing_same_gradients
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 1350.39it/s]
+Loading weights:   0%|          | 0/56 [00:00<?, ?it/s]Loading weights: 100%|██████████| 56/56 [00:00<00:00, 23763.76it/s]
+ok test_roundtrip_and_verify
+ok test_flop_ratio
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 1348.22it/s]
+Loading weights:   0%|          | 0/56 [00:00<?, ?it/s]Loading weights: 100%|██████████| 56/56 [00:00<00:00, 22502.49it/s]
+ok test_old_checkpoint_config_and_unsupported_mechanism

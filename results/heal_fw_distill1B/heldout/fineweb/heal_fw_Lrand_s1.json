@@ -1,0 +1,22 @@
+{
+ "model": "models/heal_fw_Lrand_s1",
+ "type": "LoopedGraniteForCausalLM",
+ "set": "fineweb",
+ "kl": 0.30462454082375606,
+ "nll": 2.3683267547801274,
+ "ppl": 10.679507890267468,
+ "kl_seqmean": 0.30462454082375606,
+ "nll_seqmean": 2.3683267547801274,
+ "kl_se": 0.002489375423084046,
+ "n_seq": 1953,
+ "n_scored_tokens": 1997919,
+ "set_sha256": "c30460d10d8bec8e85a7a7cd76654383847517c63cc6c22dde35f1b1bfce5306",
+ "looped_check": {
+  "type": "LoopedGraniteForCausalLM",
+  "looped_layers": 8,
+  "T": 3,
+  "max_abs_logit_diff_vs_training_side": 0.0,
+  "max_abs_logit_diff_T1_vs_stock": 0.0,
+  "max_abs_logit_change_if_T1": 4.908343315124512
+ }
+}

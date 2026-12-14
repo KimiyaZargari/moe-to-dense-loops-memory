@@ -1,0 +1,25 @@
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 22578.98it/s]
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 2231.60it/s]
+  looped-model check OK: {'type': 'LoopedGraniteForCausalLM', 'looped_layers': 8, 'T': 3, 'max_abs_logit_diff_vs_training_side': 0.0, 'max_abs_logit_diff_T1_vs_stock': 0.0, 'max_abs_logit_change_if_T1': 4.60100793838501}
+  eval 0/1953
+  eval 200/1953
+  eval 400/1953
+  eval 600/1953
+  eval 800/1953
+  eval 1000/1953
+  eval 1200/1953
+  eval 1400/1953
+  eval 1600/1953
+  eval 1800/1953
+heal_fw_Lrand_s0 finemath {'kl': 0.7703282900615103, 'nll': 2.2529634778011993, 'ppl': 9.515894233678184}
+  eval 0/1953
+  eval 200/1953
+  eval 400/1953
+  eval 600/1953
+  eval 800/1953
+  eval 1000/1953
+  eval 1200/1953
+  eval 1400/1953
+  eval 1600/1953
+  eval 1800/1953
+heal_fw_Lrand_s0 fineweb {'kl': 0.30746430950115144, 'nll': 2.371411194780359, 'ppl': 10.71249904504988}

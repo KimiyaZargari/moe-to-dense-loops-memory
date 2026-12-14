@@ -1,0 +1,7 @@
+{
+ "python": "3.12.3",
+ "torch": "2.11.0+cu128",
+ "transformers": "5.22.1",
+ "gpu": "NVIDIA GeForce RTX 5080",
+ "git": "c944d65db9c29ac4b8955365d7d58178e601805e"
+}
