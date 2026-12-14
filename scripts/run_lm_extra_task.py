@@ -11,6 +11,7 @@ ap.add_argument("--model", required=True); ap.add_argument("--name", required=Tr
 ap.add_argument("--task", default="asdiv_spaced"); ap.add_argument("--limit", type=int, default=None)
 ap.add_argument("--out-dir", default=None, help="default: results/reasoning_eval/lm_eval")
 ap.add_argument("--num-fewshot", type=int, default=5); ap.add_argument("--batch-size", type=int, default=16)
+ap.add_argument("--T", type=int, default=None, help="core_loop checkpoints only: test-time passes over the core block")
 a = ap.parse_args()
 import loops  # noqa: F401  (registers the looped Granite classes, so looped checkpoints load)
 from lm_eval.api.registry import get_model
@@ -25,6 +26,12 @@ if looped:  # evaluate looped checkpoints AS looped
     print("looped model check:", type(lm.model).__name__, lm.model.config.loop, flush=True)
 else:
     assert type(lm.model).__name__ != "LoopedGraniteForCausalLM"
+if a.T is not None:  # no parameters depend on T, so any T can be run on a core_loop checkpoint
+    lc = lm.model.config.loop_cfg if looped else None
+    assert a.T >= 1 and lc and lc.mechanism == "core_loop" and lc.T > 1, "--T needs a core_loop checkpoint"
+    lm.model.model.set_passes(a.T)
+    assert lm.model.model.passes == a.T
+    print("test-time T:", a.T, flush=True)
 res = lm_eval.simple_evaluate(model=lm, tasks=[a.task], num_fewshot=a.num_fewshot, limit=a.limit, task_manager=tm,
                               log_samples=True, random_seed=0, numpy_random_seed=0, torch_random_seed=0,
                               fewshot_random_seed=0)
