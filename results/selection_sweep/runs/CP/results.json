@@ -1,0 +1,116 @@
+{
+ "name": "CP",
+ "model": "models/selection_sweep/CP/run",
+ "lm_eval_limit": null,
+ "method": "CP",
+ "selection_file": "results/selection_sweep/selections/full/cp.json",
+ "train_ids": "data/phase2_train_fineweb_100M_s4096.pt",
+ "steps": 1526,
+ "seqs_per_step": 16,
+ "seq_len": 4096,
+ "heldout_fineweb": {
+  "n_seq": 1953,
+  "n_scored_tokens": 1997919,
+  "set_sha256": "c30460d10d8bec8e85a7a7cd76654383847517c63cc6c22dde35f1b1bfce5306",
+  "nll": {
+   "value": 2.6954252555897082,
+   "lo95": 2.68030469939564,
+   "hi95": 2.710518046557541
+  },
+  "kl": {
+   "value": 0.6124785632018321,
+   "lo95": 0.6061447681338544,
+   "hi95": 0.6188586862072575
+  },
+  "ppl": 14.811816221818034,
+  "bootstrap": "sequences, 10000 resamples, seed 0"
+ },
+ "wikitext2": {
+  "ppl": 16.136426308609614,
+  "nll": 2.781079220023393,
+  "n_pred_tokens": 355718,
+  "n_windows": 174
+ },
+ "lm_eval": {
+  "winogrande": {
+   "shots": 5,
+   "chance": 0.5,
+   "seconds": 12,
+   "n_samples": {
+    "original": 1267,
+    "effective": 1267
+   },
+   "acc": 0.4956590370955012,
+   "acc_stderr": 0.014051956064076884,
+   "primary_metric": "acc",
+   "primary": 0.4956590370955012,
+   "primary_stderr": 0.014051956064076884,
+   "within_2se_of_chance": true
+  },
+  "hellaswag": {
+   "shots": 10,
+   "chance": 0.25,
+   "seconds": 560,
+   "n_samples": {
+    "original": 10042,
+    "effective": 10042
+   },
+   "acc": 0.2975502887870942,
+   "acc_stderr": 0.0045624626655050215,
+   "acc_norm": 0.336885082652858,
+   "acc_norm_stderr": 0.004716792874432825,
+   "primary_metric": "acc_norm",
+   "primary": 0.336885082652858,
+   "primary_stderr": 0.004716792874432825,
+   "within_2se_of_chance": false
+  },
+  "arc_easy": {
+   "shots": 25,
+   "chance": 0.25,
+   "seconds": 152,
+   "n_samples": {
+    "original": 2376,
+    "effective": 2376
+   },
+   "acc": 0.5025252525252525,
+   "acc_stderr": 0.010259652668783547,
+   "acc_norm": 0.49957912457912457,
+   "acc_norm_stderr": 0.01025977988609441,
+   "primary_metric": "acc_norm",
+   "primary": 0.49957912457912457,
+   "primary_stderr": 0.01025977988609441,
+   "within_2se_of_chance": false
+  },
+  "arc_challenge": {
+   "shots": 25,
+   "chance": 0.25,
+   "seconds": 89,
+   "n_samples": {
+    "original": 1172,
+    "effective": 1172
+   },
+   "acc": 0.20392491467576793,
+   "acc_stderr": 0.011774262478702316,
+   "acc_norm": 0.2363481228668942,
+   "acc_norm_stderr": 0.012414960524301884,
+   "primary_metric": "acc_norm",
+   "primary": 0.2363481228668942,
+   "primary_stderr": 0.012414960524301884,
+   "within_2se_of_chance": true
+  },
+  "mmlu": {
+   "shots": 5,
+   "chance": 0.25,
+   "seconds": 298,
+   "n_samples": null,
+   "acc": 0.2352229027204102,
+   "acc_stderr": 0.0035767767519255577,
+   "primary_metric": "acc",
+   "primary": 0.2352229027204102,
+   "primary_stderr": 0.0035767767519255577,
+   "within_2se_of_chance": false
+  }
+ },
+ "lm_eval_mean_primary": 0.36073885398295763,
+ "eval_seconds": 1281
+}

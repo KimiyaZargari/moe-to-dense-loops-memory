@@ -1,0 +1,9 @@
+{
+ "selection_equals_student_selection_json": true,
+ "selection_equals_select_experts": true,
+ "selection_equals_cli_selection_json": true,
+ "weights_bit_identical_to_cli_checkpoint": true,
+ "ppl_new_pipeline": 4217.91175571147,
+ "ppl_cli_checkpoint": 4217.91175571147,
+ "ppl_abs_diff": 0.0
+}

@@ -1,0 +1,18 @@
+{
+ "model": "ibm-granite/granite-3.1-1b-a400m-base",
+ "dataset": "Salesforce/wikitext wikitext-103-raw-v1 train",
+ "n_seq": 443,
+ "tokens": 85524,
+ "max_len": 2048,
+ "min_chars": 100,
+ "tokens_cap": 85352,
+ "dtype": "bfloat16",
+ "num_layers": 24,
+ "num_experts": 32,
+ "top_k": 8,
+ "expert_intermediate": 512,
+ "seconds": 17,
+ "torch": "2.11.0+cu128",
+ "transformers": "5.22.1",
+ "python": "3.12.3"
+}

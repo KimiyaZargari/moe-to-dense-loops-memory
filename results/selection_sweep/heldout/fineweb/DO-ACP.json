@@ -1,0 +1,15 @@
+{
+ "model": "models/selection_sweep/DO-ACP/run",
+ "type": "GraniteForCausalLM",
+ "set": "fineweb",
+ "kl": 0.5384107652484394,
+ "nll": 2.6192473649844628,
+ "ppl": 13.725389487933557,
+ "kl_seqmean": 0.5384107652484396,
+ "nll_seqmean": 2.6192473649844628,
+ "kl_se": 0.003214147557155051,
+ "n_seq": 1953,
+ "n_scored_tokens": 1997919,
+ "set_sha256": "c30460d10d8bec8e85a7a7cd76654383847517c63cc6c22dde35f1b1bfce5306",
+ "looped_check": null
+}

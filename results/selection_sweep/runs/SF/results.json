@@ -1,0 +1,116 @@
+{
+ "name": "SF",
+ "model": "models/selection_sweep/SF/run",
+ "lm_eval_limit": null,
+ "method": "SF",
+ "selection_file": "results/selection_sweep/selections/full/sf.json",
+ "train_ids": "data/phase2_train_fineweb_100M_s4096.pt",
+ "steps": 1526,
+ "seqs_per_step": 16,
+ "seq_len": 4096,
+ "heldout_fineweb": {
+  "n_seq": 1953,
+  "n_scored_tokens": 1997919,
+  "set_sha256": "c30460d10d8bec8e85a7a7cd76654383847517c63cc6c22dde35f1b1bfce5306",
+  "nll": {
+   "value": 2.5850232397751634,
+   "lo95": 2.570096647516048,
+   "hi95": 2.599877442641269
+  },
+  "kl": {
+   "value": 0.5047952075378328,
+   "lo95": 0.4984850761804812,
+   "hi95": 0.5111488115795985
+  },
+  "ppl": 13.263597329406114,
+  "bootstrap": "sequences, 10000 resamples, seed 0"
+ },
+ "wikitext2": {
+  "ppl": 14.100014739136387,
+  "nll": 2.646175842712398,
+  "n_pred_tokens": 355718,
+  "n_windows": 174
+ },
+ "lm_eval": {
+  "winogrande": {
+   "shots": 5,
+   "chance": 0.5,
+   "seconds": 12,
+   "n_samples": {
+    "original": 1267,
+    "effective": 1267
+   },
+   "acc": 0.5185477505919495,
+   "acc_stderr": 0.014042813708888347,
+   "primary_metric": "acc",
+   "primary": 0.5185477505919495,
+   "primary_stderr": 0.014042813708888347,
+   "within_2se_of_chance": true
+  },
+  "hellaswag": {
+   "shots": 10,
+   "chance": 0.25,
+   "seconds": 560,
+   "n_samples": {
+    "original": 10042,
+    "effective": 10042
+   },
+   "acc": 0.32204740091615214,
+   "acc_stderr": 0.00466306082837709,
+   "acc_norm": 0.3783110934076877,
+   "acc_norm_stderr": 0.004839746491523875,
+   "primary_metric": "acc_norm",
+   "primary": 0.3783110934076877,
+   "primary_stderr": 0.004839746491523875,
+   "within_2se_of_chance": false
+  },
+  "arc_easy": {
+   "shots": 25,
+   "chance": 0.25,
+   "seconds": 154,
+   "n_samples": {
+    "original": 2376,
+    "effective": 2376
+   },
+   "acc": 0.5521885521885522,
+   "acc_stderr": 0.010203742451111547,
+   "acc_norm": 0.539983164983165,
+   "acc_norm_stderr": 0.010226927233491397,
+   "primary_metric": "acc_norm",
+   "primary": 0.539983164983165,
+   "primary_stderr": 0.010226927233491397,
+   "within_2se_of_chance": false
+  },
+  "arc_challenge": {
+   "shots": 25,
+   "chance": 0.25,
+   "seconds": 89,
+   "n_samples": {
+    "original": 1172,
+    "effective": 1172
+   },
+   "acc": 0.24061433447098976,
+   "acc_stderr": 0.012491468532390682,
+   "acc_norm": 0.26791808873720135,
+   "acc_norm_stderr": 0.012942030195136482,
+   "primary_metric": "acc_norm",
+   "primary": 0.26791808873720135,
+   "primary_stderr": 0.012942030195136482,
+   "within_2se_of_chance": true
+  },
+  "mmlu": {
+   "shots": 5,
+   "chance": 0.25,
+   "seconds": 303,
+   "n_samples": null,
+   "acc": 0.2455490670844609,
+   "acc_stderr": 0.0036155408051346373,
+   "primary_metric": "acc",
+   "primary": 0.2455490670844609,
+   "primary_stderr": 0.0036155408051346373,
+   "within_2se_of_chance": true
+  }
+ },
+ "lm_eval_mean_primary": 0.39006183296089286,
+ "eval_seconds": 1288
+}

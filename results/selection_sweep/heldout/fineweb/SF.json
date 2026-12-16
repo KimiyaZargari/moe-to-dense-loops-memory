@@ -1,0 +1,15 @@
+{
+ "model": "models/selection_sweep/SF/run",
+ "type": "GraniteForCausalLM",
+ "set": "fineweb",
+ "kl": 0.5047952075378328,
+ "nll": 2.5850232397751634,
+ "ppl": 13.263597329406114,
+ "kl_seqmean": 0.5047952075378328,
+ "nll_seqmean": 2.585023239775163,
+ "kl_se": 0.003238247938983725,
+ "n_seq": 1953,
+ "n_scored_tokens": 1997919,
+ "set_sha256": "c30460d10d8bec8e85a7a7cd76654383847517c63cc6c22dde35f1b1bfce5306",
+ "looped_check": null
+}

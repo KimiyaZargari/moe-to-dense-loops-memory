@@ -29,14 +29,14 @@ METHODS = [("sf", 0), ("pp", 0), ("ps", 0), ("cp", 0), ("acp", 0), ("do-cp", 0),
            ("random", 0), ("random", 1), ("repo-cp", 0), ("repo-acp", 0), ("repo-do-cp", 0), ("repo-do-acp", 0)]
 
 
-def build_dense(moe, sel):
+def build_dense(moe, sel, k=K):
     """compress.convert.convert (unmodified) + the rotary buffer in fp32.
 
     convert() casts the freshly built model with .to(bf16), which also truncates the non-persistent rotary inv_freq buffer
     to bf16; a checkpoint loaded with from_pretrained keeps it in fp32. Without this fix an in-memory model differs from
     its saved checkpoint by ~1e-3 relative in PPL.
     """
-    dense, _ = convert(moe, sel, K)
+    dense, _ = convert(moe, sel, k)
     dense.model.rotary_emb = type(dense.model.rotary_emb)(config=dense.config)
     return dense
 
