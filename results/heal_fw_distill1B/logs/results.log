@@ -202,3 +202,227 @@ A  results/heal_fw_distill1B/train/heal_fw_Lrand_s0/train_log.jsonl
 A  results/heal_fw_distill1B/train/heal_fw_Lrand_s1/environment.json
 A  results/heal_fw_distill1B/train/heal_fw_Lrand_s1/train_args.json
 A  results/heal_fw_distill1B/train/heal_fw_Lrand_s1/train_log.jsonl
+[loop 0f69e59] Report the FineWeb-Edu healing of Lrand-fw
+ 204 files changed, 33479 insertions(+)
+ create mode 100644 results/heal_fw_distill1B/RESULTS.md
+ create mode 100644 results/heal_fw_distill1B/heldout/finemath/distill_1B.json
+ create mode 100644 results/heal_fw_distill1B/heldout/finemath/distill_1B.npz
+ create mode 100644 results/heal_fw_distill1B/heldout/finemath/heal_fw_C1_s0.json
+ create mode 100644 results/heal_fw_distill1B/heldout/finemath/heal_fw_C1_s0.npz
+ create mode 100644 results/heal_fw_distill1B/heldout/finemath/heal_fw_C1_s1.json
+ create mode 100644 results/heal_fw_distill1B/heldout/finemath/heal_fw_C1_s1.npz
+ create mode 100644 results/heal_fw_distill1B/heldout/finemath/heal_fw_Lrand_s0.json
+ create mode 100644 results/heal_fw_distill1B/heldout/finemath/heal_fw_Lrand_s0.npz
+ create mode 100644 results/heal_fw_distill1B/heldout/finemath/heal_fw_Lrand_s1.json
+ create mode 100644 results/heal_fw_distill1B/heldout/finemath/heal_fw_Lrand_s1.npz
+ create mode 100644 results/heal_fw_distill1B/heldout/fineweb/distill_1B.json
+ create mode 100644 results/heal_fw_distill1B/heldout/fineweb/distill_1B.npz
+ create mode 100644 results/heal_fw_distill1B/heldout/fineweb/heal_fw_C1_s0.json
+ create mode 100644 results/heal_fw_distill1B/heldout/fineweb/heal_fw_C1_s0.npz
+ create mode 100644 results/heal_fw_distill1B/heldout/fineweb/heal_fw_C1_s1.json
+ create mode 100644 results/heal_fw_distill1B/heldout/fineweb/heal_fw_C1_s1.npz
+ create mode 100644 results/heal_fw_distill1B/heldout/fineweb/heal_fw_Lrand_s0.json
+ create mode 100644 results/heal_fw_distill1B/heldout/fineweb/heal_fw_Lrand_s0.npz
+ create mode 100644 results/heal_fw_distill1B/heldout/fineweb/heal_fw_Lrand_s1.json
+ create mode 100644 results/heal_fw_distill1B/heldout/fineweb/heal_fw_Lrand_s1.npz
+ create mode 100644 results/heal_fw_distill1B/logs/arc_challenge_distill_1B.log
+ create mode 100644 results/heal_fw_distill1B/logs/arc_challenge_heal_fw_C1_s0.log
+ create mode 100644 results/heal_fw_distill1B/logs/arc_challenge_heal_fw_C1_s1.log
+ create mode 100644 results/heal_fw_distill1B/logs/arc_challenge_heal_fw_Lrand_s0.log
+ create mode 100644 results/heal_fw_distill1B/logs/arc_challenge_heal_fw_Lrand_s1.log
+ create mode 100644 results/heal_fw_distill1B/logs/babi_qa1_distill_1B.log
+ create mode 100644 results/heal_fw_distill1B/logs/babi_qa1_heal_fw_C1_s0.log
+ create mode 100644 results/heal_fw_distill1B/logs/babi_qa1_heal_fw_C1_s1.log
+ create mode 100644 results/heal_fw_distill1B/logs/babi_qa1_heal_fw_Lrand_s0.log
+ create mode 100644 results/heal_fw_distill1B/logs/babi_qa1_heal_fw_Lrand_s1.log
+ create mode 100644 results/heal_fw_distill1B/logs/babi_qa2_distill_1B.log
+ create mode 100644 results/heal_fw_distill1B/logs/babi_qa2_heal_fw_C1_s0.log
+ create mode 100644 results/heal_fw_distill1B/logs/babi_qa2_heal_fw_C1_s1.log
+ create mode 100644 results/heal_fw_distill1B/logs/babi_qa2_heal_fw_Lrand_s0.log
+ create mode 100644 results/heal_fw_distill1B/logs/babi_qa2_heal_fw_Lrand_s1.log
+ create mode 100644 results/heal_fw_distill1B/logs/babi_qa3_distill_1B.log
+ create mode 100644 results/heal_fw_distill1B/logs/babi_qa3_heal_fw_C1_s0.log
+ create mode 100644 results/heal_fw_distill1B/logs/babi_qa3_heal_fw_C1_s1.log
+ create mode 100644 results/heal_fw_distill1B/logs/babi_qa3_heal_fw_Lrand_s0.log
+ create mode 100644 results/heal_fw_distill1B/logs/babi_qa3_heal_fw_Lrand_s1.log
+ create mode 100644 results/heal_fw_distill1B/logs/check_heal_fw_Lrand_s0.log
+ create mode 100644 results/heal_fw_distill1B/logs/check_heal_fw_Lrand_s1.log
+ create mode 100644 results/heal_fw_distill1B/logs/collect.log
+ create mode 100644 results/heal_fw_distill1B/logs/commit.log
+ create mode 100644 results/heal_fw_distill1B/logs/env_heal_fw_C1_s0.log
+ create mode 100644 results/heal_fw_distill1B/logs/env_heal_fw_C1_s1.log
+ create mode 100644 results/heal_fw_distill1B/logs/env_heal_fw_Lrand_s0.log
+ create mode 100644 results/heal_fw_distill1B/logs/env_heal_fw_Lrand_s1.log
+ create mode 100644 results/heal_fw_distill1B/logs/failed.log
+ create mode 100644 results/heal_fw_distill1B/logs/kl_distill_1B.log
+ create mode 100644 results/heal_fw_distill1B/logs/kl_heal_fw_C1_s0.log
+ create mode 100644 results/heal_fw_distill1B/logs/kl_heal_fw_C1_s1.log
+ create mode 100644 results/heal_fw_distill1B/logs/kl_heal_fw_Lrand_s0.log
+ create mode 100644 results/heal_fw_distill1B/logs/kl_heal_fw_Lrand_s1.log
+ create mode 100644 results/heal_fw_distill1B/logs/leaderboard_bbh_boolean_expressions_distill_1B.log
+ create mode 100644 results/heal_fw_distill1B/logs/leaderboard_bbh_boolean_expressions_heal_fw_C1_s0.log
+ create mode 100644 results/heal_fw_distill1B/logs/leaderboard_bbh_boolean_expressions_heal_fw_C1_s1.log
+ create mode 100644 results/heal_fw_distill1B/logs/leaderboard_bbh_boolean_expressions_heal_fw_Lrand_s0.log
+ create mode 100644 results/heal_fw_distill1B/logs/leaderboard_bbh_boolean_expressions_heal_fw_Lrand_s1.log
+ create mode 100644 results/heal_fw_distill1B/logs/per_item.log
+ create mode 100644 results/heal_fw_distill1B/logs/piqa_distill_1B.log
+ create mode 100644 results/heal_fw_distill1B/logs/piqa_heal_fw_C1_s0.log
+ create mode 100644 results/heal_fw_distill1B/logs/piqa_heal_fw_C1_s1.log
+ create mode 100644 results/heal_fw_distill1B/logs/piqa_heal_fw_Lrand_s0.log
+ create mode 100644 results/heal_fw_distill1B/logs/piqa_heal_fw_Lrand_s1.log
+ create mode 100644 results/heal_fw_distill1B/logs/preflight_data.log
+ create mode 100644 results/heal_fw_distill1B/logs/preflight_refs.log
+ create mode 100644 results/heal_fw_distill1B/logs/preflight_start.log
+ create mode 100644 results/heal_fw_distill1B/logs/push.log
+ create mode 100644 results/heal_fw_distill1B/logs/results.log
+ create mode 100644 results/heal_fw_distill1B/logs/start_values.log
+ create mode 100644 results/heal_fw_distill1B/logs/test_collect.log
+ create mode 100644 results/heal_fw_distill1B/logs/test_core_loop.log
+ create mode 100644 results/heal_fw_distill1B/logs/train_heal_fw_C1_s0.log
+ create mode 100644 results/heal_fw_distill1B/logs/train_heal_fw_C1_s1.log
+ create mode 100644 results/heal_fw_distill1B/logs/train_heal_fw_Lrand_s0.log
+ create mode 100644 results/heal_fw_distill1B/logs/train_heal_fw_Lrand_s1.log
+ create mode 100644 results/heal_fw_distill1B/runs/distill_1B_arc_challenge_20261213T103438Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/distill_1B_arc_challenge_20261213T103438Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/distill_1B_arc_challenge_20261213T103438Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/distill_1B_babi_qa1_20261213T103335Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/distill_1B_babi_qa1_20261213T103335Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/distill_1B_babi_qa1_20261213T103335Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/distill_1B_babi_qa2_20261213T103401Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/distill_1B_babi_qa2_20261213T103401Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/distill_1B_babi_qa2_20261213T103401Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/distill_1B_babi_qa3_20261213T103613Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/distill_1B_babi_qa3_20261213T103613Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/distill_1B_babi_qa3_20261213T103613Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/distill_1B_leaderboard_bbh_boolean_expressions_20261213T103410Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/distill_1B_leaderboard_bbh_boolean_expressions_20261213T103410Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/distill_1B_leaderboard_bbh_boolean_expressions_20261213T103410Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/distill_1B_piqa_20261213T103503Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/distill_1B_piqa_20261213T103503Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/distill_1B_piqa_20261213T103503Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s0_arc_challenge_20261214T022355Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s0_arc_challenge_20261214T022355Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s0_arc_challenge_20261214T022355Z/per_item.jsonl
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s0_arc_challenge_20261214T022355Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s0_babi_qa1_20261214T022252Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s0_babi_qa1_20261214T022252Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s0_babi_qa1_20261214T022252Z/per_item.jsonl
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s0_babi_qa1_20261214T022252Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s0_babi_qa2_20261214T022318Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s0_babi_qa2_20261214T022318Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s0_babi_qa2_20261214T022318Z/per_item.jsonl
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s0_babi_qa2_20261214T022318Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s0_babi_qa3_20261214T022530Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s0_babi_qa3_20261214T022530Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s0_babi_qa3_20261214T022530Z/per_item.jsonl
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s0_babi_qa3_20261214T022530Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s0_leaderboard_bbh_boolean_expressions_20261214T022327Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s0_leaderboard_bbh_boolean_expressions_20261214T022327Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s0_leaderboard_bbh_boolean_expressions_20261214T022327Z/per_item.jsonl
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s0_leaderboard_bbh_boolean_expressions_20261214T022327Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s0_piqa_20261214T022420Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s0_piqa_20261214T022420Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s0_piqa_20261214T022420Z/per_item.jsonl
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s0_piqa_20261214T022420Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s1_arc_challenge_20261214T024345Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s1_arc_challenge_20261214T024345Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s1_arc_challenge_20261214T024345Z/per_item.jsonl
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s1_arc_challenge_20261214T024345Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s1_babi_qa1_20261214T024242Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s1_babi_qa1_20261214T024242Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s1_babi_qa1_20261214T024242Z/per_item.jsonl
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s1_babi_qa1_20261214T024242Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s1_babi_qa2_20261214T024308Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s1_babi_qa2_20261214T024308Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s1_babi_qa2_20261214T024308Z/per_item.jsonl
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s1_babi_qa2_20261214T024308Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s1_babi_qa3_20261214T024520Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s1_babi_qa3_20261214T024520Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s1_babi_qa3_20261214T024520Z/per_item.jsonl
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s1_babi_qa3_20261214T024520Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s1_leaderboard_bbh_boolean_expressions_20261214T024317Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s1_leaderboard_bbh_boolean_expressions_20261214T024317Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s1_leaderboard_bbh_boolean_expressions_20261214T024317Z/per_item.jsonl
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s1_leaderboard_bbh_boolean_expressions_20261214T024317Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s1_piqa_20261214T024410Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s1_piqa_20261214T024410Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s1_piqa_20261214T024410Z/per_item.jsonl
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_C1_s1_piqa_20261214T024410Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s0_arc_challenge_20261214T023450Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s0_arc_challenge_20261214T023450Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s0_arc_challenge_20261214T023450Z/per_item.jsonl
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s0_arc_challenge_20261214T023450Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s0_babi_qa1_20261214T023328Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s0_babi_qa1_20261214T023328Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s0_babi_qa1_20261214T023328Z/per_item.jsonl
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s0_babi_qa1_20261214T023328Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s0_babi_qa2_20261214T023404Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s0_babi_qa2_20261214T023404Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s0_babi_qa2_20261214T023404Z/per_item.jsonl
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s0_babi_qa2_20261214T023404Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s0_babi_qa3_20261214T023708Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s0_babi_qa3_20261214T023708Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s0_babi_qa3_20261214T023708Z/per_item.jsonl
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s0_babi_qa3_20261214T023708Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s0_leaderboard_bbh_boolean_expressions_20261214T023414Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s0_leaderboard_bbh_boolean_expressions_20261214T023414Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s0_leaderboard_bbh_boolean_expressions_20261214T023414Z/per_item.jsonl
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s0_leaderboard_bbh_boolean_expressions_20261214T023414Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s0_piqa_20261214T023521Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s0_piqa_20261214T023521Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s0_piqa_20261214T023521Z/per_item.jsonl
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s0_piqa_20261214T023521Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s1_arc_challenge_20261214T025440Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s1_arc_challenge_20261214T025440Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s1_arc_challenge_20261214T025440Z/per_item.jsonl
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s1_arc_challenge_20261214T025440Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s1_babi_qa1_20261214T025318Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s1_babi_qa1_20261214T025318Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s1_babi_qa1_20261214T025318Z/per_item.jsonl
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s1_babi_qa1_20261214T025318Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s1_babi_qa2_20261214T025355Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s1_babi_qa2_20261214T025355Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s1_babi_qa2_20261214T025355Z/per_item.jsonl
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s1_babi_qa2_20261214T025355Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s1_babi_qa3_20261214T025658Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s1_babi_qa3_20261214T025658Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s1_babi_qa3_20261214T025658Z/per_item.jsonl
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s1_babi_qa3_20261214T025658Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s1_leaderboard_bbh_boolean_expressions_20261214T025404Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s1_leaderboard_bbh_boolean_expressions_20261214T025404Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s1_leaderboard_bbh_boolean_expressions_20261214T025404Z/per_item.jsonl
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s1_leaderboard_bbh_boolean_expressions_20261214T025404Z/results.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s1_piqa_20261214T025511Z/config.yaml
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s1_piqa_20261214T025511Z/environment.json
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s1_piqa_20261214T025511Z/per_item.jsonl
+ create mode 100644 results/heal_fw_distill1B/runs/heal_fw_Lrand_s1_piqa_20261214T025511Z/results.json
+ create mode 100644 results/heal_fw_distill1B/train/heal_fw_C1_s0/environment.json
+ create mode 100644 results/heal_fw_distill1B/train/heal_fw_C1_s0/train_args.json
+ create mode 100644 results/heal_fw_distill1B/train/heal_fw_C1_s0/train_log.jsonl
+ create mode 100644 results/heal_fw_distill1B/train/heal_fw_C1_s1/environment.json
+ create mode 100644 results/heal_fw_distill1B/train/heal_fw_C1_s1/train_args.json
+ create mode 100644 results/heal_fw_distill1B/train/heal_fw_C1_s1/train_log.jsonl
+ create mode 100644 results/heal_fw_distill1B/train/heal_fw_Lrand_s0/environment.json
+ create mode 100644 results/heal_fw_distill1B/train/heal_fw_Lrand_s0/train_args.json
+ create mode 100644 results/heal_fw_distill1B/train/heal_fw_Lrand_s0/train_log.jsonl
+ create mode 100644 results/heal_fw_distill1B/train/heal_fw_Lrand_s1/environment.json
+ create mode 100644 results/heal_fw_distill1B/train/heal_fw_Lrand_s1/train_args.json
+ create mode 100644 results/heal_fw_distill1B/train/heal_fw_Lrand_s1/train_log.jsonl
+Missing or invalid credentials.
+Error: connect ECONNREFUSED /run/user/24849/vscode-git-3f8b40aaf2.sock
+    at PipeConnectWrap.afterConnect [as oncomplete] (node:net:2083:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '/run/user/24849/vscode-git-3f8b40aaf2.sock'
+}
+Missing or invalid credentials.
+Error: connect ECONNREFUSED /run/user/24849/vscode-git-3f8b40aaf2.sock
+    at PipeConnectWrap.afterConnect [as oncomplete] (node:net:2083:16) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '/run/user/24849/vscode-git-3f8b40aaf2.sock'
+}
+remote: No anonymous write access.
+fatal: Authentication failed for 'https://github.com/KimiyaZargari/moe-to-dense-loops-memory.git/'
